@@ -1,10 +1,10 @@
 // ---------- CONFIGURACIÓN DE TANOSOFT ----------
-// Este es el único lugar donde cambias precios, plazos y condiciones.
+// Este es el único lugar donde cambias precios, plazos, condiciones y proyectos.
 // Si un campo queda vacío ("") la página muestra un texto por defecto,
 // así no se promete nada que todavía no esté definido.
-// Más adelante aquí también irán tus enlaces (GitHub, LinkedIn, WhatsApp...).
+// "export": permite que los componentes lo importen con  import { CONFIG } from "@/datos/config";
 
-const CONFIG = {
+export const CONFIG = {
   planes: {
     basico: {
       precio: "$459.000 COP",           // Ejemplo: "Desde $XXX.XXX COP"
@@ -37,7 +37,7 @@ const CONFIG = {
     // {
     //   nombre: "Tienda de ropa",
     //   descripcion: "Catálogo en línea con pedidos por WhatsApp.",
-    //   imagen: "img/tienda.jpg",               // ruta dentro de /Public
+    //   imagen: "/img/tienda.jpg",               // ruta dentro de /public, ej: "/img/tienda.jpg"
     //   tecnologias: ["HTML", "CSS", "JavaScript"],
     //   demo: "https://...",                    // enlace al sitio en vivo
     //   codigo: "https://github.com/..."        // enlace al repositorio

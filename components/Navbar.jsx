@@ -1,0 +1,109 @@
+"use client";
+// Corre en el navegador: usa estado (menú abierto, scroll, enlace activo).
+
+import { useEffect, useState } from "react";
+
+// Los enlaces del menú. Cada href="#algo" apunta a una sección con ese id.
+const ENLACES = [
+  { href: "#inicio", texto: "Inicio" },
+  { href: "#servicios", texto: "Servicios" },
+  { href: "#planes", texto: "Planes" },
+  { href: "#proyectos", texto: "Proyectos" },
+  { href: "#sobre-mi", texto: "Sobre mí" },
+  { href: "#tecnologias", texto: "Tecnologías" },
+  { href: "#contacto", texto: "Contacto" },
+];
+
+export default function Navbar() {
+  // useState: una variable que, al cambiar, hace que React vuelva a dibujar el componente
+  const [abierto, setAbierto] = useState(false);   // ¿menú del celular abierto?
+  const [conFondo, setConFondo] = useState(false); // ¿ya bajó la página?
+  const [activo, setActivo] = useState("#inicio"); // sección visible ahora
+
+  // ---------- BARRA: FONDO MÁS FIRME AL DESPLAZARSE ----------
+  useEffect(() => {
+    const actualizar = () => setConFondo(window.scrollY > 20);
+    actualizar(); // por si la página abre ya desplazada
+    window.addEventListener("scroll", actualizar, { passive: true });
+    return () => window.removeEventListener("scroll", actualizar);
+  }, []);
+
+  // ---------- CERRAR CON ESCAPE ----------
+  // Depende de "abierto": se vuelve a conectar cada vez que cambia
+  useEffect(() => {
+    if (!abierto) return;
+    const alPresionar = (evento) => {
+      if (evento.key === "Escape") {
+        setAbierto(false);
+        document.getElementById("boton-menu")?.focus();
+      }
+    };
+    document.addEventListener("keydown", alPresionar);
+    return () => document.removeEventListener("keydown", alPresionar);
+  }, [abierto]);
+
+  // ---------- ENLACE ACTIVO SEGÚN LA SECCIÓN VISIBLE ----------
+  useEffect(() => {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) setActivo("#" + entrada.target.id);
+        });
+      },
+      // Franja delgada en el centro de la pantalla: la sección que la cruza es la activa
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    document.querySelectorAll("main section[id]").forEach((s) => observador.observe(s));
+    return () => observador.disconnect();
+  }, []);
+
+  const cerrar = () => setAbierto(false);
+
+  return (
+    // className con plantilla `${}`: agrega "con-fondo" solo si conFondo es true
+    <header className={`barra ${conFondo ? "con-fondo" : ""}`}>
+      <nav className="contenedor barra-interior" aria-label="Navegación principal">
+
+        <a href="#inicio" className="logo" aria-label="TANOSOFT, ir al inicio">
+          <span className="logo-marca" aria-hidden="true">TS</span>
+          <span className="logo-texto">TANO<span>SOFT</span></span>
+        </a>
+
+        {/* Botón hamburguesa: solo se ve en pantallas pequeñas (lo controla el CSS) */}
+        <button
+          className={`hamburguesa ${abierto ? "abierto" : ""}`}
+          id="boton-menu"
+          type="button"
+          aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={abierto}
+          aria-controls="menu"
+          onClick={() => setAbierto(!abierto)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul className={`menu ${abierto ? "abierto" : ""}`} id="menu">
+          {ENLACES.map((enlace) => (
+            <li key={enlace.href}>
+              <a
+                href={enlace.href}
+                className={activo === enlace.href ? "activo" : undefined}
+                // aria-current: le dice al lector de pantalla "estás en esta sección"
+                aria-current={activo === enlace.href ? "location" : undefined}
+                onClick={cerrar}
+              >
+                {enlace.texto}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="#contacto" className="boton" onClick={cerrar}>Crear mi página web</a>
+          </li>
+        </ul>
+
+      </nav>
+    </header>
+  );
+}

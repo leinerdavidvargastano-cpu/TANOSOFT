@@ -1,0 +1,30 @@
+import "./globals.css";
+import Revelador from "@/components/Revelador";
+
+// metadata: Next la convierte en <title> y <meta name="description"> automáticamente
+export const metadata = {
+  title: "TANOSOFT | Desarrollamos soluciones, construimos futuro",
+  description:
+    "TANOSOFT crea páginas web modernas, rápidas y funcionales para empresas y emprendedores.",
+};
+
+// El layout envuelve TODAS las páginas. "children" es la página que se está mostrando.
+export default function RootLayout({ children }) {
+  return (
+    // suppressHydrationWarning: el script de abajo agrega la clase "js" antes de que
+    // React cargue; esto le dice a React que esa diferencia es intencional.
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        {/* Marca que hay JavaScript, antes de pintar la página.
+            El CSS solo oculta los elementos .revelar si existe esta clase. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }}
+        />
+      </head>
+      <body>
+        {children}
+        <Revelador />
+      </body>
+    </html>
+  );
+}

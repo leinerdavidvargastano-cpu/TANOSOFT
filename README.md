@@ -53,6 +53,25 @@ Algunas de las tecnologías con las que podemos trabajar incluyen:
 
 *La selección tecnológica depende de los requisitos de cada solución.*
 
+## ▶️ Cómo correr el proyecto
+
+Hecho con **Next.js + React**. Necesitas [Node.js](https://nodejs.org) instalado.
+
+```bash
+npm install      # instala las dependencias (solo la primera vez)
+npm run dev      # abre http://localhost:3000 y se recarga al guardar
+npm run build    # genera la versión final en la carpeta /out
+```
+
+**Dónde editar:**
+
+- `app/page.js` → orden de las secciones
+- `components/` → una sección por archivo (Navbar, Hero, Servicios, Planes, Proyectos...)
+- `datos/config.js` → precios de los planes y lista de proyectos
+- `app/globals.css` → estilos y paleta de colores
+
+**Render (sitio estático):** Build Command `npm install && npm run build` · Publish Directory `out`
+
 ## 📂 Proyectos
 
 En TANOSOFT trabajamos en la creación de productos digitales, plataformas web y herramientas que buscan resolver problemas reales.
