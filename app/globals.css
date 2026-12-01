@@ -1056,3 +1056,82 @@ button:focus-visible {
   .il-linea { animation: none; }
   .tarjeta:hover .ilustracion { scale: 1; }
 }
+
+
+
+/* ---------- TECNOLOGÍAS: TABLA PERIÓDICA ---------- */
+/* Cada categoría define su color en una variable (--tec). Los elementos y la
+   leyenda usan esa variable, así el color se cambia en un solo lugar. */
+.tec-frontend { --tec: var(--rojo-vino); }
+.tec-backend { --tec: var(--acento-claro); }
+.tec-datos { --tec: var(--rosa-suave); }
+.tec-herramientas { --tec: var(--gris-claro); }
+
+.tec-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.4rem;
+  margin-bottom: 2rem;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+.tec-leyenda li::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.5rem;
+  border-radius: 3px;
+  background: var(--tec);
+  vertical-align: -1px;
+}
+
+/* 14 tecnologías = 2 filas de 7 en pantallas grandes */
+.tec-tabla {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.9rem;
+  list-style: none;
+}
+
+.tec-elemento {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+  aspect-ratio: 1;                     /* cuadrado, como en la tabla periódica */
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(207, 204, 205, 0.14);
+  border-top: 4px solid var(--tec);   /* franja con el color de la categoría */
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(26, 26, 26, 0.9), rgba(10, 10, 10, 0.9));
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.tec-elemento:hover {
+  transform: translateY(-6px);
+  border-color: var(--tec);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 30px color-mix(in srgb, var(--tec) 30%, transparent);
+}
+
+.tec-numero { font-family: var(--mono); font-size: 0.75rem; color: var(--texto-suave); }
+.tec-simbolo {
+  font-family: var(--mono);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--tec);
+}
+.tec-elemento:hover .tec-simbolo { text-shadow: 0 0 18px var(--tec); }
+.tec-nombre { font-size: 1rem; align-self: end; }
+.tec-uso { font-size: 0.78rem; color: var(--texto-suave); }
+
+/* auto-fill + minmax: en tablet caben tantas columnas como quepan de mínimo 130px */
+@media (max-width: 1100px) {
+  .tec-tabla { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}
+@media (max-width: 560px) {
+  .tec-tabla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tec-simbolo { font-size: 2.2rem; }
+}
