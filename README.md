@@ -3,7 +3,7 @@
 
 En **TANOSOFT** desarrollamos soluciones tecnológicas enfocadas en crear experiencias digitales modernas, funcionales y eficientes. Nuestro objetivo es ayudar a empresas, emprendedores y organizaciones a llevar sus ideas al mundo digital mediante software y aplicaciones web.
 
-🌐 **Sitio web:** [tano.onrender.com](https://tano.onrender.com)
+🌐 **Sitio web:** [tanosoft.onrender.com](https://tanosoft.onrender.com)
 
 ---
 
@@ -59,7 +59,7 @@ En TANOSOFT trabajamos en la creación de productos digitales, plataformas web y
 
 Visita nuestro sitio web para conocer más sobre nuestra propuesta:
 
-👉 [tano.onrender.com](https://tano.onrender.com)
+👉 [tanosoft.onrender.com](https://tanosoft.onrender.com)
 
 ## 📬 Contacto
 
@@ -67,7 +67,7 @@ Visita nuestro sitio web para conocer más sobre nuestra propuesta:
 
 Visita nuestro sitio web y conoce más sobre TANOSOFT:
 
-🌐 **Web:** https://tano.onrender.com
+🌐 **Web:** https://tanosoft.onrender.com
 
 ---
 
