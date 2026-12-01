@@ -270,7 +270,7 @@ button:focus-visible {
 /* ---------- SECCIONES PROVISIONALES (TEMPORAL) ---------- */
 /* min-height: cada marcador ocupa al menos el 80% de la pantalla, para poder desplazarse */
 .marcador { min-height: 80vh; padding-top: 7rem; }
-.marcador:nth-child(even) { background: var(--fondo-profundo); }  /* alterna el fondo para distinguirlas */
+.marcador:nth-child(even) { background: rgba(0, 0, 0, 0.35); }  /* alterna el fondo para distinguirlas */
 .marcador h2 { margin-bottom: 0.5rem; }
 .marcador p { color: var(--texto-suave); }
 
@@ -288,7 +288,7 @@ button:focus-visible {
   background:
     radial-gradient(ellipse 60% 50% at 15% 20%, rgba(94, 1, 20, 0.6), transparent 70%),
     radial-gradient(circle at 85% 85%, rgba(161, 23, 53, 0.25), transparent 55%),
-    linear-gradient(180deg, var(--fondo-profundo), var(--fondo));
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);   /* semitransparente: deja ver el collage */
 }
 
 .hero-interior { width: min(100% - 2 * var(--margen), var(--ancho-maximo)); }
@@ -344,7 +344,7 @@ button:focus-visible {
 
 /* ---------- INDICADORES ---------- */
 .indicadores {
-  background: var(--fondo);
+  background: rgba(26, 26, 26, 0.6);   /* semitransparente: deja ver el collage */
   border-top: 1px solid rgba(207, 204, 205, 0.12);
   border-bottom: 1px solid rgba(207, 204, 205, 0.12);
 }
@@ -820,4 +820,31 @@ button:focus-visible {
 }
 @media (max-width: 560px) {
   .proyectos-grid { grid-template-columns: 1fr; }
+}
+
+
+
+/* ---------- FONDO: COLLAGE DE SIGNOS DE PROGRAMACIÓN ---------- */
+/* position: fixed + inset: 0 -> cubre toda la pantalla y se queda quieto al bajar.
+   z-index: -1 -> queda detrás del contenido.
+   pointer-events: none -> los clics lo atraviesan, no estorba. */
+.fondo-simbolos {
+  --escala-simbolos: 1;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.fondo-simbolos span {
+  position: absolute;
+  font-family: var(--mono);
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1;
+}
+/* En celular los signos son más pequeños para que no se amontonen */
+@media (max-width: 560px) {
+  .fondo-simbolos { --escala-simbolos: 0.55; }
 }

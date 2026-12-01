@@ -1,5 +1,6 @@
 import "./globals.css";
 import Revelador from "@/components/Revelador";
+import FondoSimbolos from "@/components/FondoSimbolos";
 
 // metadata: Next la convierte en <title> y <meta name="description"> automáticamente
 export const metadata = {
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <FondoSimbolos />
         {children}
         <Revelador />
       </body>
