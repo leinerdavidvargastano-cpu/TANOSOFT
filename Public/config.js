@@ -27,5 +27,20 @@ const CONFIG = {
       mantenimiento: "si",
       revisiones: "si"
     }
-  }
+  },
+
+  // ---------- PROYECTOS ----------
+  // Agrega un objeto { } por proyecto, separados por coma.
+  // Solo "nombre" es obligatorio; si un campo queda vacío, no se muestra.
+  // Si la lista está vacía [], la página muestra tarjetas de "Próximamente".
+  proyectos: [
+    // {
+    //   nombre: "Tienda de ropa",
+    //   descripcion: "Catálogo en línea con pedidos por WhatsApp.",
+    //   imagen: "img/tienda.jpg",               // ruta dentro de /Public
+    //   tecnologias: ["HTML", "CSS", "JavaScript"],
+    //   demo: "https://...",                    // enlace al sitio en vivo
+    //   codigo: "https://github.com/..."        // enlace al repositorio
+    // },
+  ]
 };

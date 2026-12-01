@@ -745,3 +745,78 @@ button:focus-visible {
   .plan-recomendado:hover { transform: none; }
   .plan-recomendado:hover { transform: translateY(-6px); }
 }
+
+
+/* ---------- PROYECTOS ---------- */
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.proyecto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;          /* la imagen respeta las esquinas redondeadas */
+  background: linear-gradient(160deg, rgba(94, 1, 20, 0.22), rgba(26, 26, 26, 0.7));
+  border: 1px solid rgba(207, 204, 205, 0.14);
+  border-radius: var(--radio);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.proyecto:hover {
+  transform: translateY(-6px);
+  border-color: rgba(161, 23, 53, 0.8);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 40px rgba(161, 23, 53, 0.18);
+}
+
+/* aspect-ratio: la portada siempre mide 16:9, tenga o no imagen */
+.proyecto-portada {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--rojo-vino), var(--vino-oscuro));
+}
+/* object-fit: cover recorta la imagen para llenar el cuadro sin deformarla */
+.proyecto-portada img { width: 100%; height: 100%; object-fit: cover; }
+.proyecto-iniciales {
+  font-family: var(--mono);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.proyecto-cuerpo {
+  flex: 1;                   /* ocupa el alto que sobra: las tarjetas quedan parejas */
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.4rem 1.6rem 1.6rem;
+}
+.proyecto h3 { font-size: 1.15rem; line-height: 1.3; }
+.proyecto p { flex: 1; color: var(--texto-suave); font-size: 0.95rem; }
+
+/* Etiquetas de tecnologías: pequeñas "pastillas" */
+.proyecto-tecnologias { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; }
+.proyecto-tecnologias li {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(232, 112, 138, 0.4);
+  border-radius: 999px;
+  color: var(--rosa-suave);
+  font-size: 0.78rem;
+}
+
+.proyecto-enlaces { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.proyecto-enlaces .boton { font-size: 0.88rem; padding: 0.5rem 1rem; }
+
+/* Tarjetas de "Próximamente": más apagadas y sin efecto hover */
+.proyecto-vacio { border-style: dashed; }
+.proyecto-vacio .proyecto-portada { opacity: 0.45; }
+.proyecto-vacio:hover { transform: none; box-shadow: none; border-color: rgba(207, 204, 205, 0.14); }
+
+@media (max-width: 900px) {
+  .proyectos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .proyectos-grid { grid-template-columns: 1fr; }
+}

@@ -272,6 +272,100 @@ secciones.forEach(function (seccion) {
 
 
 
+// ---------- PROYECTOS: CREAR TARJETAS DESDE config.js ----------
+// Va ANTES de "aparecer al desplazarse": así las tarjetas ya existen
+// cuando ese código busca los elementos con la clase "revelar".
+(function () {
+  const lista = document.getElementById("lista-proyectos");
+  if (!lista) return;
+
+  // Si config.js no cargó o no tiene proyectos, usamos una lista vacía
+  const proyectos = (typeof CONFIG !== "undefined" && CONFIG.proyectos) || [];
+
+  // Función pequeña para crear un elemento con clase y texto en una línea.
+  // Usamos textContent (no innerHTML): el texto se muestra tal cual y nunca
+  // se interpreta como código, aunque tenga símbolos como < o >.
+  function crear(etiqueta, clase, texto) {
+    const el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    if (texto) el.textContent = texto;
+    return el;
+  }
+
+  // Crea un enlace que abre en otra pestaña
+  function enlace(url, texto, clase) {
+    const a = crear("a", clase, texto);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";   // seguridad: la otra página no puede controlar esta
+    return a;
+  }
+
+  // Sin proyectos: 3 tarjetas de "Próximamente"
+  if (proyectos.length === 0) {
+    for (let i = 0; i < 3; i++) {
+      const tarjeta = crear("li", "proyecto proyecto-vacio revelar");
+      tarjeta.style.setProperty("--i", i);
+      const portada = crear("div", "proyecto-portada");
+      portada.appendChild(crear("span", "proyecto-iniciales", "?"));
+      const cuerpo = crear("div", "proyecto-cuerpo");
+      cuerpo.appendChild(crear("h3", "", "Próximamente"));
+      cuerpo.appendChild(crear("p", "", "Estamos preparando este proyecto para mostrártelo."));
+      tarjeta.append(portada, cuerpo);
+      lista.appendChild(tarjeta);
+    }
+    return;
+  }
+
+  proyectos.forEach(function (proyecto, i) {
+    if (!proyecto.nombre) return;   // sin nombre no se muestra
+
+    const tarjeta = crear("li", "proyecto revelar");
+    tarjeta.style.setProperty("--i", i);
+
+    // Portada: la imagen, o las iniciales del nombre si no hay imagen
+    const portada = crear("div", "proyecto-portada");
+    if (proyecto.imagen) {
+      const img = document.createElement("img");
+      img.src = proyecto.imagen;
+      img.alt = "Captura del proyecto " + proyecto.nombre;
+      img.loading = "lazy";   // la imagen carga solo cuando se acerca a la pantalla
+      portada.appendChild(img);
+    } else {
+      const iniciales = proyecto.nombre.split(" ").slice(0, 2)
+        .map(function (palabra) { return palabra[0]; }).join("").toUpperCase();
+      portada.appendChild(crear("span", "proyecto-iniciales", iniciales));
+    }
+
+    const cuerpo = crear("div", "proyecto-cuerpo");
+    cuerpo.appendChild(crear("h3", "", proyecto.nombre));
+    if (proyecto.descripcion) cuerpo.appendChild(crear("p", "", proyecto.descripcion));
+
+    // Etiquetas de tecnologías
+    if (proyecto.tecnologias && proyecto.tecnologias.length) {
+      const chips = crear("ul", "proyecto-tecnologias");
+      chips.setAttribute("aria-label", "Tecnologías usadas");
+      proyecto.tecnologias.forEach(function (tec) {
+        chips.appendChild(crear("li", "", tec));
+      });
+      cuerpo.appendChild(chips);
+    }
+
+    // Enlaces: demo y código
+    if (proyecto.demo || proyecto.codigo) {
+      const enlaces = crear("div", "proyecto-enlaces");
+      if (proyecto.demo) enlaces.appendChild(enlace(proyecto.demo, "Ver sitio", "boton"));
+      if (proyecto.codigo) enlaces.appendChild(enlace(proyecto.codigo, "Ver código", "boton boton-secundario"));
+      cuerpo.appendChild(enlaces);
+    }
+
+    tarjeta.append(portada, cuerpo);
+    lista.appendChild(tarjeta);
+  });
+})();
+
+
+
 // ---------- APARECER AL DESPLAZARSE ----------
 // Cualquier elemento con la clase "revelar" aparece al entrar en pantalla.
 const elementosRevelar = document.querySelectorAll(".revelar");
