@@ -558,6 +558,7 @@ button:focus-visible {
   flex-direction: column;
   gap: 0.8rem;
   padding: 1.6rem;
+  overflow: hidden;          /* la ilustración respeta las esquinas redondeadas */
   background: linear-gradient(160deg, rgba(94, 1, 20, 0.28), rgba(26, 26, 26, 0.6));
   border: 1px solid rgba(207, 204, 205, 0.14);
   border-radius: var(--radio);
@@ -996,4 +997,62 @@ button:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .carrusel img { transition: none; scale: 1; }
+}
+
+
+
+/* ---------- ILUSTRACIONES DE SERVICIOS ---------- */
+/* La franja de arriba de cada tarjeta. Los márgenes negativos la estiran
+   hasta los bordes, "comiéndose" el padding de la tarjeta. */
+.tarjeta-imagen {
+  margin: -1.6rem -1.6rem 0;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(161, 23, 53, 0.35), transparent 60%),
+    linear-gradient(160deg, #141414, #0b0b0b);
+  border-bottom: 1px solid rgba(207, 204, 205, 0.1);
+}
+.ilustracion {
+  width: 100%;
+  height: 100%;
+  max-width: 320px;
+  padding: 0.6rem;
+  transition: scale 0.4s ease;
+}
+.tarjeta:hover .ilustracion { scale: 1.06; }
+
+/* El icono queda montado sobre el borde de la ilustración */
+.tarjeta-imagen + .tarjeta-icono {
+  margin-top: -2.3rem;
+  box-shadow: 0 0 0 4px var(--fondo);
+}
+
+/* Colores de los dibujos: siempre de la paleta */
+.il-1 { fill: var(--rojo-vino); }
+.il-2 { fill: var(--vino-oscuro); }
+.il-3 { fill: var(--acento-claro); }
+.il-4 { fill: var(--rosa-suave); }
+.il-5 { fill: var(--blanco-rosado); }
+.il-7 { fill: rgba(207, 204, 205, 0.35); }
+.il-panel { fill: #232323; }
+.il-barra { fill: #343434; }
+.il-borde { stroke: var(--acento-claro); stroke-width: 1.5; }
+.il-linea { fill: none; stroke: var(--acento-claro); stroke-width: 2; stroke-dasharray: 5 4; }
+.il-trazo-claro { fill: none; stroke: var(--blanco-rosado); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.il-arco-fondo { fill: none; stroke: #343434; stroke-width: 14; stroke-linecap: round; }
+.il-arco { fill: none; stroke: var(--rojo-vino); stroke-width: 14; stroke-linecap: round; }
+.il-aguja { stroke: var(--blanco-rosado); stroke-width: 4; stroke-linecap: round; }
+.il-texto { font-family: var(--mono); font-size: 12px; font-weight: 700; }
+.il-texto-claro { fill: var(--blanco-rosado); }
+.il-texto-oscuro { fill: var(--vino-oscuro); }
+.il-texto-acento { fill: var(--acento-claro); }
+
+/* Las líneas punteadas "fluyen" como datos en movimiento */
+.il-linea { animation: flujo 1.2s linear infinite; }
+@keyframes flujo { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) {
+  .il-linea { animation: none; }
+  .tarjeta:hover .ilustracion { scale: 1; }
 }
