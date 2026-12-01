@@ -41,7 +41,11 @@ export const CONFIG = {
     // Fotos del carrusel: guárdalas en public/img/ con estos nombres.
     // Puedes agregar o quitar las que quieras. Las que no existan se saltan;
     // si no hay ninguna, se ven tus iniciales.
-    fotos: ["/img/yo-1.jpg", "/img/yo-2.jpg"],
+    // "alt": describe la foto para quien no puede verla (lectores de pantalla y Google)
+    fotos: [
+      { src: "/img/yo-1.jpg", alt: "Leiner Vargas de pie, con camisa vinotinto de TANOSOFT, frente a una cortina azul" },
+      { src: "/img/yo-2.jpg", alt: "Leiner Vargas sentado, con camisa vinotinto de TANOSOFT y las manos entrelazadas" },
+    ],
     github: "https://github.com/leinerdavidvargastano-cpu",
     linkedin: "",          // ej: "https://www.linkedin.com/in/tu-usuario"
   },

@@ -124,16 +124,12 @@ button:focus-visible {
   font-weight: 700;
   letter-spacing: 0.12em;   /* separa las letras, da aspecto de marca */
 }
+/* El logo de TANOSOFT: círculo blanco con la marca "TS" */
 .logo-marca {
-  display: grid;
-  place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 10px;
-  /* degradado en diagonal entre dos tonos vino */
-  background: linear-gradient(135deg, var(--rojo-vino), var(--vino-oscuro));
-  font-size: 0.9rem;
-  letter-spacing: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(161, 23, 53, 0.6), 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 .logo-texto span { font-weight: 300; }   /* "SOFT" más delgado que "TANO" */
 
@@ -1214,4 +1210,44 @@ button:focus-visible {
 }
 @media (max-width: 560px) {
   .campos-fila { grid-template-columns: 1fr; }
+}
+
+
+
+/* ---------- PIE DE PÁGINA ---------- */
+.pie {
+  margin-top: 3rem;
+  padding: 3.5rem 0 1.5rem;
+  border-top: 1px solid rgba(207, 204, 205, 0.12);
+  background: rgba(0, 0, 0, 0.55);
+}
+.pie-interior {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2.5rem;
+  align-items: center;
+}
+.pie-logo { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 40px rgba(161, 23, 53, 0.35); }
+.pie-marca p { color: var(--texto-suave); max-width: 40ch; margin-top: 0.4rem; }
+.pie-marca strong { font-size: 1.2rem; letter-spacing: 0.15em; }
+.pie-enlaces { display: grid; grid-template-columns: repeat(2, auto); gap: 0.4rem 2rem; list-style: none; }
+.pie-enlaces a { color: var(--texto-suave); text-decoration: none; }
+.pie-enlaces a:hover { color: var(--acento-claro); }
+.pie-final {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(207, 204, 205, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+.pie-final a { color: var(--texto); }
+
+@media (max-width: 900px) {
+  .pie-interior { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .pie-marca p { margin-inline: auto; }
+  .pie-final { justify-content: center; text-align: center; }
 }

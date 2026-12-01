@@ -18,7 +18,7 @@ function TarjetaProyecto({ proyecto, i }) {
         {/* Operador ternario: condición ? si es verdad : si es falso */}
         {proyecto.imagen ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={proyecto.imagen} alt={`Captura del proyecto ${proyecto.nombre}`} loading="lazy" />
+          <img src={proyecto.imagen} alt={`Captura de la página de inicio de ${proyecto.nombre}`} loading="lazy" />
         ) : (
           <span className="proyecto-iniciales">{iniciales}</span>
         )}

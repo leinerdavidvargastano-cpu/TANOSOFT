@@ -40,9 +40,9 @@ export default function Carrusel({ fotos, nombre }) {
       {fotos.map((foto, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          key={foto}
-          src={foto}
-          alt={`Foto ${i + 1} de ${total} de ${nombre}`}
+          key={foto.src}
+          src={foto.src}
+          alt={foto.alt || `Foto ${i + 1} de ${nombre}`}
           className={i === actual ? "activa" : ""}
           aria-hidden={i !== actual}
           loading={i === 0 ? "eager" : "lazy"}
@@ -62,7 +62,7 @@ export default function Carrusel({ fotos, nombre }) {
           <div className="carrusel-puntos">
             {fotos.map((foto, i) => (
               <button
-                key={foto}
+                key={foto.src}
                 type="button"
                 className={i === actual ? "activo" : ""}
                 onClick={() => setActual(i)}

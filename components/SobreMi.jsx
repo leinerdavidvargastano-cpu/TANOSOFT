@@ -10,7 +10,7 @@ export default function SobreMi() {
   // Esto corre al construir la página (componente de servidor), por eso podemos
   // usar "fs" de Node.js para quedarnos solo con las fotos que existen en /public.
   const fotosQueExisten = fotos.filter((foto) =>
-    fs.existsSync(path.join(process.cwd(), "public", foto))
+    fs.existsSync(path.join(process.cwd(), "public", foto.src))
   );
 
   // "Leiner Vargas" -> "LV"

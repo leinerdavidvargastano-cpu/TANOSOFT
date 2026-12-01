@@ -65,7 +65,8 @@ export default function Navbar() {
       <nav className="contenedor barra-interior" aria-label="Navegación principal">
 
         <a href="#inicio" className="logo" aria-label="TANOSOFT, ir al inicio">
-          <span className="logo-marca" aria-hidden="true">TS</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/logo-icono.png" alt="Logo de TANOSOFT" className="logo-marca" width="40" height="40" />
           <span className="logo-texto">TANO<span>SOFT</span></span>
         </a>
 
