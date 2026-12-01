@@ -938,6 +938,7 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 20%;   /* recorta desde arriba: la cara siempre se ve */
   opacity: 0;
   scale: 1.05;
   transition: opacity 0.8s ease, scale 4s ease;
