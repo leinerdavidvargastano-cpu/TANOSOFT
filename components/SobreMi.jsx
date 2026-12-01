@@ -18,7 +18,7 @@ export default function SobreMi() {
 
   const datos = [
     { valor: totalProyectos, texto: "proyectos publicados" },
-    { valor: "Ing.", texto: "de Sistemas en curso" },
+    { valor: "Ing.", texto: "de Sistemas" },
     { valor: "100%", texto: "a la medida de cada cliente" },
   ];
 
@@ -42,7 +42,7 @@ export default function SobreMi() {
           <h2>Hola, soy <span className="resaltado">{nombre}</span></h2>
 
           <p>
-            Soy desarrollador web y estudiante de Ingeniería de Sistemas. Detrás de
+            Soy desarrollador web e ingeniero de sistemas. Detrás de
             TANOSOFT estoy yo: ayudo a negocios y emprendedores a tener una presencia
             digital con páginas rápidas, modernas y hechas a la medida.
           </p>
