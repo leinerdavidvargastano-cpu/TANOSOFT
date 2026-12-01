@@ -53,9 +53,9 @@ export const CONFIG = {
     {
       nombre: "IPUC Villanueva",
       descripcion: "Sistema web para la iglesia: registro de asistencia y ofrendas de los cultos, estadísticas, noticias y mapa.",
-      imagen: "",
+      imagen: "/img/ipuc.jpg",
       tecnologias: ["Next.js", "React", "Node.js", "Express", "PostgreSQL"],
-      demo: "",
+      demo: "https://villanueva.onrender.com",
       codigo: ""
     },
     {
