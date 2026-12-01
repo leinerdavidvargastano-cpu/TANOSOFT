@@ -31,7 +31,7 @@ export const CONFIG = {
 
   // ---------- CONTACTO ----------
   contacto: {
-    correo: "",      // ej: "tucorreo@gmail.com" -> el formulario abre el correo con el mensaje escrito
+    correo: "tanosoft2002@gmail.com",   // ej: "tucorreo@gmail.com" -> el formulario abre el correo con el mensaje escrito
     whatsapp: "",    // con indicativo y sin "+", ej: "573001234567" -> aparece el botón de WhatsApp
   },
 
