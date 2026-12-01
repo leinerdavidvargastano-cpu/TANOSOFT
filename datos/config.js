@@ -36,19 +36,19 @@ export const CONFIG = {
   proyectos: [
     {
       nombre: "Edaycopy Digital",
-      descripcion: "Página web para una empresa de fotocopiadoras: servicios, productos y contacto.",
-      imagen: "",
+      descripcion: "Página web para una empresa de alquiler, venta y servicio técnico de fotocopiadoras, con cotización por WhatsApp.",
+      imagen: "/img/edaycopy.jpg",
       tecnologias: ["HTML", "CSS", "JavaScript"],
-      demo: "",
+      demo: "https://edaycopydigital.com.co",
       codigo: ""
     },
     {
-      nombre: "Zentravelmed",
-      descripcion: "Página web para una agencia de viajes: destinos, planes y contacto.",
-      imagen: "",
+      nombre: "Zen Travel Medellín",
+      descripcion: "Página web para una agencia de viajes en Medellín: destinos, paquetes turísticos, mapa y cotización.",
+      imagen: "/img/zentravelmed.jpg",
       tecnologias: ["HTML", "CSS", "JavaScript"],
-      demo: "",
-      codigo: ""
+      demo: "https://zentravelmed.com",
+      codigo: "https://github.com/leinerdavidvargastano-cpu/zentravelmed"
     },
     {
       nombre: "IPUC Villanueva",
@@ -64,7 +64,7 @@ export const CONFIG = {
       imagen: "",
       tecnologias: ["Node.js", "Express", "PostgreSQL", "JavaScript"],
       demo: "",
-      codigo: ""
+      codigo: "https://github.com/leinerdavidvargastano-cpu/notas-app"
     },
     // {
     //   nombre: "Tienda de ropa",
