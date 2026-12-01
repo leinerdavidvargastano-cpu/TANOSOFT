@@ -33,6 +33,9 @@ export const CONFIG = {
   contacto: {
     correo: "tanosoft2002@gmail.com",   // ej: "tucorreo@gmail.com" -> el formulario abre el correo con el mensaje escrito
     whatsapp: "",    // con indicativo y sin "+", ej: "573001234567" -> aparece el botón de WhatsApp
+    // Llave de Web3Forms (gratis): entra a https://web3forms.com, escribe tu correo
+    // y te llega la llave. Pégala aquí. Es segura de poner en la página (es pública).
+    web3formsKey: "",
   },
 
   // ---------- SOBRE MÍ ----------

@@ -1,5 +1,5 @@
 "use client";
-// CONTACTO: formulario que envía el mensaje directo a tu correo usando FormSubmit
+// CONTACTO: formulario que envía el mensaje directo a tu correo usando Web3Forms
 // (un servicio gratuito que recibe los datos y te los reenvía por email).
 // También puede abrir WhatsApp con el mensaje escrito.
 // Corre en el navegador porque guarda lo que la persona escribe.
@@ -32,6 +32,9 @@ function validar(datos) {
   return errores;
 }
 
+// Si el servicio no responde en este tiempo, mostramos error (nunca se queda colgado)
+const TIEMPO_LIMITE = 15000; // 15 segundos
+
 // Arma el texto que llega al correo o a WhatsApp
 function armarMensaje(d) {
   const lineas = [
@@ -47,7 +50,7 @@ function armarMensaje(d) {
 }
 
 export default function Contacto() {
-  const { correo, whatsapp } = CONFIG.contacto;
+  const { correo, whatsapp, web3formsKey } = CONFIG.contacto;
   const [datos, setDatos] = useState(VACIO);
   const [errores, setErrores] = useState({});
   // "", "enviando", "exito", "error", "whatsapp" o "sin-config"
@@ -98,7 +101,7 @@ export default function Contacto() {
       return;
     }
 
-    if (!correo) {
+    if (!web3formsKey) {
       setEstado("sin-config");
       return;
     }
@@ -111,37 +114,47 @@ export default function Contacto() {
     }
 
     setEstado("enviando");
+
+    // AbortController: permite cancelar el fetch si tarda más de TIEMPO_LIMITE
+    const control = new AbortController();
+    const temporizador = setTimeout(() => control.abort(), TIEMPO_LIMITE);
+
     try {
-      // fetch: envía los datos a FormSubmit, que los reenvía a tu correo
-      const respuesta = await fetch(`https://formsubmit.co/ajax/${correo}`, {
+      // fetch: envía los datos a Web3Forms, que los reenvía a tu correo
+      const respuesta = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: control.signal,
         body: JSON.stringify({
+          access_key: web3formsKey,     // tu llave: le dice a Web3Forms a qué correo enviar
+          subject: `Nuevo proyecto: ${datos.servicio || "consulta"} - ${datos.nombre.trim()}`,
+          from_name: "Página web TANOSOFT",
+          replyto: datos.correo.trim(), // al darle "Responder", le respondes al cliente
+          // Estos campos salen en el correo tal cual:
           Nombre: datos.nombre.trim(),
           Correo: datos.correo.trim(),
           Teléfono: datos.telefono.trim() || "No lo escribió",
           "Tipo de proyecto": datos.servicio || "Sin especificar",
           "Plan de interés": datos.plan || "Sin especificar",
           Mensaje: datos.mensaje.trim(),
-          // Opciones de FormSubmit (empiezan con _ y no salen en el correo)
-          _subject: `Nuevo proyecto: ${datos.servicio || "consulta"} - ${datos.nombre.trim()}`,
-          _replyto: datos.correo.trim(), // al darle "Responder", le respondes al cliente
-          _template: "table",           // el correo llega como una tabla ordenada
-          _captcha: "false",
         }),
       });
       const resultado = await respuesta.json();
 
-      // FormSubmit responde success: "true" cuando el correo salió bien
-      if (respuesta.ok && String(resultado.success) === "true") {
+      // Web3Forms responde success: true cuando el correo salió bien
+      if (resultado.success) {
         setEstado("exito");
         setDatos(VACIO); // limpia el formulario
       } else {
+        console.error("Web3Forms:", resultado.message);
         setEstado("error");
       }
     } catch {
-      // Sin internet o el servicio no respondió
+      // Sin internet, el servicio no respondió o se pasó del tiempo límite
       setEstado("error");
+    } finally {
+      // finally: se ejecuta siempre, haya salido bien o mal
+      clearTimeout(temporizador);
     }
   }
 
@@ -247,7 +260,12 @@ export default function Contacto() {
           <p className="formulario-estado" aria-live="polite">
             {estado === "exito" && "✅ ¡Mensaje enviado! Te responderemos pronto a tu correo."}
             {estado === "whatsapp" && "¡Listo! Se abrió WhatsApp con tu mensaje. Solo dale “Enviar”."}
-            {estado === "sin-config" && "El formulario todavía no tiene un correo configurado."}
+            {estado === "sin-config" && (
+              <>
+                El formulario aún no está activado. Mientras tanto, escríbenos a{" "}
+                <a href={`mailto:${correo}`}>{correo}</a>.
+              </>
+            )}
             {estado === "error" && (
               <>
                 No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos a{" "}
