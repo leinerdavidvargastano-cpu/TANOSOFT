@@ -38,7 +38,7 @@ export const CONFIG = {
       nombre: "Edaycopy Digital",
       descripcion: "Página web para una empresa de fotocopiadoras: servicios, productos y contacto.",
       imagen: "",
-      tecnologias: [],
+      tecnologias: ["HTML", "CSS", "JavaScript"],
       demo: "",
       codigo: ""
     },
@@ -46,7 +46,7 @@ export const CONFIG = {
       nombre: "Zentravelmed",
       descripcion: "Página web para una agencia de viajes: destinos, planes y contacto.",
       imagen: "",
-      tecnologias: [],
+      tecnologias: ["HTML", "CSS", "JavaScript"],
       demo: "",
       codigo: ""
     },
