@@ -18,7 +18,8 @@
   --acento: var(--rojo-vino);        /* botones, enlaces activos, detalles */
 
   /* Medidas que se repiten */
-  --ancho-maximo: 1100px;
+  --ancho-maximo: 100%;                  /* el contenido usa todo el ancho */
+  --margen: clamp(1rem, 4vw, 4rem);       /* margen lateral: 1rem en celular, hasta 4rem en pantallas grandes */
   --radio: 14px;
   --acento-claro: #e8708a;
   --rosa-suave: #f2b5c3;
@@ -57,11 +58,11 @@ a { color: inherit; }
 
 
 /* ---------- 3. PIEZAS REUTILIZABLES ---------- */
-/* .contenedor: centra el contenido y limita su ancho en pantallas grandes.
-   min(100% - 2rem, 1100px) significa: usa el más pequeño de los dos valores,
-   así en el celular deja un margen de 1rem a cada lado. */
+/* .contenedor: centra el contenido y deja un margen a cada lado (--margen).
+   Con --ancho-maximo: 100% ocupa toda la pantalla. Si algún día quieres
+   limitarlo otra vez, cambia --ancho-maximo a, por ejemplo, 1100px. */
 .contenedor {
-  width: min(100% - 2rem, var(--ancho-maximo));
+  width: min(100% - 2 * var(--margen), var(--ancho-maximo));
   margin-inline: auto;
 }
 
@@ -290,7 +291,7 @@ button:focus-visible {
     linear-gradient(180deg, var(--fondo-profundo), var(--fondo));
 }
 
-.hero-interior { width: min(100% - 2rem, var(--ancho-maximo)); }
+.hero-interior { width: min(100% - 2 * var(--margen), var(--ancho-maximo)); }
 .hero-contenido { max-width: 640px; }
 
 /* El lema: letras pequeñas, mayúsculas y separadas */
