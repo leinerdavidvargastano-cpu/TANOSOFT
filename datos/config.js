@@ -32,7 +32,10 @@ export const CONFIG = {
   // ---------- SOBRE MÍ ----------
   sobreMi: {
     nombre: "Leiner Vargas",
-    foto: "/img/yo.jpg",   // pon tu foto en public/img/yo.jpg (si no existe, se ven tus iniciales)
+    // Fotos del carrusel: guárdalas en public/img/ con estos nombres.
+    // Puedes agregar o quitar las que quieras. Las que no existan se saltan;
+    // si no hay ninguna, se ven tus iniciales.
+    fotos: ["/img/yo-1.jpg", "/img/yo-2.jpg", "/img/yo-3.jpg"],
     github: "https://github.com/leinerdavidvargastano-cpu",
     linkedin: "",          // ej: "https://www.linkedin.com/in/tu-usuario"
   },

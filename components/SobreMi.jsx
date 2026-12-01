@@ -2,13 +2,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { CONFIG } from "@/datos/config";
+import Carrusel from "./Carrusel";
 
 export default function SobreMi() {
-  const { nombre, foto, github, linkedin } = CONFIG.sobreMi;
+  const { nombre, fotos = [], github, linkedin } = CONFIG.sobreMi;
 
   // Esto corre al construir la página (componente de servidor), por eso podemos
-  // usar "fs" de Node.js para revisar si la foto existe dentro de /public.
-  const hayFoto = foto && fs.existsSync(path.join(process.cwd(), "public", foto));
+  // usar "fs" de Node.js para quedarnos solo con las fotos que existen en /public.
+  const fotosQueExisten = fotos.filter((foto) =>
+    fs.existsSync(path.join(process.cwd(), "public", foto))
+  );
 
   // "Leiner Vargas" -> "LV"
   const iniciales = nombre.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
@@ -26,11 +29,10 @@ export default function SobreMi() {
     <section className="seccion" id="sobre-mi">
       <div className="contenedor sobre-mi">
 
-        {/* Columna 1: foto o iniciales */}
+        {/* Columna 1: carrusel de fotos, o iniciales si no hay fotos */}
         <div className="sobre-mi-foto revelar">
-          {hayFoto ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={foto} alt={`Foto de ${nombre}`} />
+          {fotosQueExisten.length > 0 ? (
+            <Carrusel fotos={fotosQueExisten} nombre={nombre} />
           ) : (
             <span className="sobre-mi-iniciales" aria-hidden="true">{iniciales}</span>
           )}
