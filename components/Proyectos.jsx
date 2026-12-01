@@ -3,9 +3,10 @@ import { CONFIG } from "@/datos/config";
 
 // Tarjeta de un proyecto. Es un componente pequeño dentro del mismo archivo.
 function TarjetaProyecto({ proyecto, i }) {
-  // Iniciales del nombre (máximo 2 palabras): "Tienda de ropa" -> "TD"
+  // Iniciales del nombre (máximo 2 palabras, sin "de", "la"...): "App de notas" -> "AN"
   const iniciales = proyecto.nombre
     .split(" ")
+    .filter((palabra) => palabra.length > 2)
     .slice(0, 2)
     .map((palabra) => palabra[0])
     .join("")

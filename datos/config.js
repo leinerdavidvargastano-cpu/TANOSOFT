@@ -34,6 +34,38 @@ export const CONFIG = {
   // Solo "nombre" es obligatorio; si un campo queda vacío, no se muestra.
   // Si la lista está vacía [], la página muestra tarjetas de "Próximamente".
   proyectos: [
+    {
+      nombre: "Edaycopy Digital",
+      descripcion: "Página web para una empresa de fotocopiadoras: servicios, productos y contacto.",
+      imagen: "",
+      tecnologias: [],
+      demo: "",
+      codigo: ""
+    },
+    {
+      nombre: "Zentravelmed",
+      descripcion: "Página web para una agencia de viajes: destinos, planes y contacto.",
+      imagen: "",
+      tecnologias: [],
+      demo: "",
+      codigo: ""
+    },
+    {
+      nombre: "IPUC Villanueva",
+      descripcion: "Sistema web para la iglesia: registro de asistencia y ofrendas de los cultos, estadísticas, noticias y mapa.",
+      imagen: "",
+      tecnologias: ["Next.js", "React", "Node.js", "Express", "PostgreSQL"],
+      demo: "",
+      codigo: ""
+    },
+    {
+      nombre: "App de notas",
+      descripcion: "Aplicación web con API para guardar notas, con registro, inicio de sesión y reacciones.",
+      imagen: "",
+      tecnologias: ["Node.js", "Express", "PostgreSQL", "JavaScript"],
+      demo: "",
+      codigo: ""
+    },
     // {
     //   nombre: "Tienda de ropa",
     //   descripcion: "Catálogo en línea con pedidos por WhatsApp.",
