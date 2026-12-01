@@ -1204,6 +1204,10 @@ button:focus-visible {
 .boton-whatsapp { background: #1f8f4e; }
 .boton-whatsapp:hover { background: #18733e; }
 .formulario-estado { min-height: 1.4em; font-size: 0.9rem; color: var(--rosa-suave); }
+.formulario-estado a { color: var(--texto); }
+.formulario .boton:disabled { opacity: 0.6; cursor: wait; }
+/* Campo trampa para robots: fuera de la pantalla, invisible para personas */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 @media (max-width: 900px) {
   .contacto { grid-template-columns: 1fr; }

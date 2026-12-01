@@ -1,6 +1,8 @@
 "use client";
-// CONTACTO: formulario que arma el mensaje y lo envía por correo (mailto)
-// o por WhatsApp. Corre en el navegador porque guarda lo que la persona escribe.
+// CONTACTO: formulario que envía el mensaje directo a tu correo usando FormSubmit
+// (un servicio gratuito que recibe los datos y te los reenvía por email).
+// También puede abrir WhatsApp con el mensaje escrito.
+// Corre en el navegador porque guarda lo que la persona escribe.
 
 import { useEffect, useState } from "react";
 import { CONFIG } from "@/datos/config";
@@ -48,7 +50,8 @@ export default function Contacto() {
   const { correo, whatsapp } = CONFIG.contacto;
   const [datos, setDatos] = useState(VACIO);
   const [errores, setErrores] = useState({});
-  const [estado, setEstado] = useState(""); // "", "correo", "whatsapp" o "sin-config"
+  // "", "enviando", "exito", "error", "whatsapp" o "sin-config"
+  const [estado, setEstado] = useState("");
 
   // Un solo manejador para todos los campos: usa el atributo "name" del input
   function alEscribir(evento) {
@@ -77,7 +80,8 @@ export default function Contacto() {
   }, []);
 
   // ----- ENVIAR -----
-  function enviar(por) {
+  // "async": la función puede esperar (await) la respuesta del servidor sin congelar la página
+  async function enviar(por, evento) {
     const encontrados = validar(datos);
     setErrores(encontrados);
     if (Object.keys(encontrados).length > 0) {
@@ -86,17 +90,58 @@ export default function Contacto() {
       return;
     }
 
-    const texto = armarMensaje(datos);
-    // encodeURIComponent: convierte espacios, tildes y saltos de línea a formato de enlace
-    if (por === "whatsapp" && whatsapp) {
-      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    // WhatsApp: abre el chat con el mensaje ya escrito
+    if (por === "whatsapp") {
+      // encodeURIComponent: convierte espacios, tildes y saltos de línea a formato de enlace
+      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(armarMensaje(datos))}`, "_blank", "noopener");
       setEstado("whatsapp");
-    } else if (correo) {
-      const asunto = `Nuevo proyecto: ${datos.servicio || "consulta"} - ${datos.nombre.trim()}`;
-      window.location.href = `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto)}`;
-      setEstado("correo");
-    } else {
+      return;
+    }
+
+    if (!correo) {
       setEstado("sin-config");
+      return;
+    }
+
+    // Trampa para robots (honeypot): una persona nunca ve ni llena este campo.
+    // Si viene lleno, es spam: fingimos éxito y no enviamos nada.
+    if (evento?.target.elements._honey?.value) {
+      setEstado("exito");
+      return;
+    }
+
+    setEstado("enviando");
+    try {
+      // fetch: envía los datos a FormSubmit, que los reenvía a tu correo
+      const respuesta = await fetch(`https://formsubmit.co/ajax/${correo}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          Nombre: datos.nombre.trim(),
+          Correo: datos.correo.trim(),
+          Teléfono: datos.telefono.trim() || "No lo escribió",
+          "Tipo de proyecto": datos.servicio || "Sin especificar",
+          "Plan de interés": datos.plan || "Sin especificar",
+          Mensaje: datos.mensaje.trim(),
+          // Opciones de FormSubmit (empiezan con _ y no salen en el correo)
+          _subject: `Nuevo proyecto: ${datos.servicio || "consulta"} - ${datos.nombre.trim()}`,
+          _replyto: datos.correo.trim(), // al darle "Responder", le respondes al cliente
+          _template: "table",           // el correo llega como una tabla ordenada
+          _captcha: "false",
+        }),
+      });
+      const resultado = await respuesta.json();
+
+      // FormSubmit responde success: "true" cuando el correo salió bien
+      if (respuesta.ok && String(resultado.success) === "true") {
+        setEstado("exito");
+        setDatos(VACIO); // limpia el formulario
+      } else {
+        setEstado("error");
+      }
+    } catch {
+      // Sin internet o el servicio no respondió
+      setEstado("error");
     }
   }
 
@@ -140,7 +185,7 @@ export default function Contacto() {
           noValidate
           onSubmit={(evento) => {
             evento.preventDefault(); // evita que la página se recargue
-            enviar("correo");
+            enviar("correo", evento);
           }}
         >
           <div className="campo">
@@ -184,8 +229,13 @@ export default function Contacto() {
             {error("mensaje")}
           </div>
 
+          {/* Honeypot: invisible para personas (lo oculta el CSS), los robots sí lo llenan */}
+          <input type="text" name="_honey" className="trampa" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
           <div className="formulario-botones">
-            <button type="submit" className="boton">Enviar por correo</button>
+            <button type="submit" className="boton" disabled={estado === "enviando"}>
+              {estado === "enviando" ? "Enviando…" : "Enviar mensaje"}
+            </button>
             {whatsapp && (
               <button type="button" className="boton boton-whatsapp" onClick={() => enviar("whatsapp")}>
                 Enviar por WhatsApp
@@ -195,9 +245,15 @@ export default function Contacto() {
 
           {/* aria-live: el lector de pantalla anuncia este mensaje cuando aparece */}
           <p className="formulario-estado" aria-live="polite">
-            {estado === "correo" && "¡Listo! Se abrió tu correo con el mensaje escrito. Solo dale “Enviar”."}
+            {estado === "exito" && "✅ ¡Mensaje enviado! Te responderemos pronto a tu correo."}
             {estado === "whatsapp" && "¡Listo! Se abrió WhatsApp con tu mensaje. Solo dale “Enviar”."}
             {estado === "sin-config" && "El formulario todavía no tiene un correo configurado."}
+            {estado === "error" && (
+              <>
+                No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos a{" "}
+                <a href={`mailto:${correo}`}>{correo}</a>.
+              </>
+            )}
           </p>
         </form>
 
