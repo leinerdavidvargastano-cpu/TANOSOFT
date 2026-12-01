@@ -6,6 +6,7 @@ import Indicadores from "@/components/Indicadores";
 import Servicios from "@/components/Servicios";
 import Planes from "@/components/Planes";
 import Proyectos from "@/components/Proyectos";
+import SobreMi from "@/components/SobreMi";
 import Marcador from "@/components/Marcador";
 
 export default function Inicio() {
@@ -19,7 +20,7 @@ export default function Inicio() {
         <Planes />
         <Proyectos />
         {/* Secciones provisionales: se reemplazan en los próximos pasos */}
-        <Marcador id="sobre-mi" titulo="Sobre mí" texto="Aquí irá mi presentación." />
+        <SobreMi />
         <Marcador id="tecnologias" titulo="Tecnologías" texto="Aquí irán mis tecnologías." />
         <Marcador id="contacto" titulo="Contacto" texto="Aquí irá el formulario." />
       </main>

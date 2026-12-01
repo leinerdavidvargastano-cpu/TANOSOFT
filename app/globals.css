@@ -848,3 +848,79 @@ button:focus-visible {
 @media (max-width: 560px) {
   .fondo-simbolos { --escala-simbolos: 0.55; }
 }
+
+
+
+/* ---------- SOBRE MÍ ---------- */
+.sobre-mi {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);   /* foto más angosta que el texto */
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+/* Marco de la foto: borde con degradado de la paleta */
+.sobre-mi-foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 420px;
+  width: 100%;
+  justify-self: center;
+  padding: 6px;                          /* el grosor del "borde" de degradado */
+  border-radius: calc(var(--radio) * 2);
+  background: linear-gradient(135deg, var(--rojo-vino), var(--vino-oscuro) 60%, var(--acento-claro));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(161, 23, 53, 0.25);
+  rotate: -2deg;                          /* una inclinación leve, más natural */
+}
+.sobre-mi-foto img,
+.sobre-mi-iniciales {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radio) * 2 - 6px);
+}
+.sobre-mi-foto img { object-fit: cover; }
+.sobre-mi-iniciales {
+  display: grid;
+  place-items: center;
+  background: var(--fondo);
+  font-family: var(--mono);
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 700;
+  color: var(--acento-claro);
+}
+
+.sobre-mi-texto { display: grid; gap: 1.1rem; justify-items: start; }
+.sobre-mi-texto h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+.sobre-mi-texto p { color: var(--texto-suave); max-width: 62ch; }
+
+/* Tres datos cortos en fila */
+.sobre-mi-datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));   /* 3 cajas iguales */
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 40rem;
+  list-style: none;
+  margin: 0.4rem 0;
+}
+.sobre-mi-datos li {
+  display: grid;
+  align-content: start;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(207, 204, 205, 0.14);
+  border-radius: var(--radio);
+  background: rgba(94, 1, 20, 0.2);
+}
+.sobre-mi-datos strong { font-size: 1.6rem; color: var(--acento-claro); line-height: 1.2; }
+.sobre-mi-datos span { font-size: 0.85rem; color: var(--texto-suave); }
+
+/* Celular y tablet: una sola columna, foto arriba */
+@media (max-width: 900px) {
+  .sobre-mi { grid-template-columns: 1fr; }
+  .sobre-mi-foto { max-width: 300px; }
+}
+@media (max-width: 560px) {
+  .sobre-mi-datos li { padding: 0.7rem; }
+  .sobre-mi-datos strong { font-size: 1.3rem; }
+  .sobre-mi-datos span { font-size: 0.78rem; }
+}

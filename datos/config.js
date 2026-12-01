@@ -29,6 +29,14 @@ export const CONFIG = {
     }
   },
 
+  // ---------- SOBRE MÍ ----------
+  sobreMi: {
+    nombre: "Leiner Vargas",
+    foto: "/img/yo.jpg",   // pon tu foto en public/img/yo.jpg (si no existe, se ven tus iniciales)
+    github: "https://github.com/leinerdavidvargastano-cpu",
+    linkedin: "",          // ej: "https://www.linkedin.com/in/tu-usuario"
+  },
+
   // ---------- PROYECTOS ----------
   // Agrega un objeto { } por proyecto, separados por coma.
   // Solo "nombre" es obligatorio; si un campo queda vacío, no se muestra.
