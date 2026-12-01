@@ -29,6 +29,12 @@ export const CONFIG = {
     }
   },
 
+  // ---------- CONTACTO ----------
+  contacto: {
+    correo: "",      // ej: "tucorreo@gmail.com" -> el formulario abre el correo con el mensaje escrito
+    whatsapp: "",    // con indicativo y sin "+", ej: "573001234567" -> aparece el botón de WhatsApp
+  },
+
   // ---------- SOBRE MÍ ----------
   sobreMi: {
     nombre: "Leiner Vargas",

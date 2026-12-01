@@ -267,13 +267,6 @@ button:focus-visible {
   border-color: var(--acento);
 }
 
-/* ---------- SECCIONES PROVISIONALES (TEMPORAL) ---------- */
-/* min-height: cada marcador ocupa al menos el 80% de la pantalla, para poder desplazarse */
-.marcador { min-height: 80vh; padding-top: 7rem; }
-.marcador:nth-child(even) { background: rgba(0, 0, 0, 0.35); }  /* alterna el fondo para distinguirlas */
-.marcador h2 { margin-bottom: 0.5rem; }
-.marcador p { color: var(--texto-suave); }
-
 /* ---------- HERO ---------- */
 .hero {
   min-height: 100vh;
@@ -1134,4 +1127,87 @@ button:focus-visible {
 @media (max-width: 560px) {
   .tec-tabla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tec-simbolo { font-size: 2.2rem; }
+}
+
+
+
+/* ---------- CONTACTO ---------- */
+.contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.contacto-info { display: grid; gap: 1.1rem; justify-items: start; }
+.contacto-info h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+.contacto-info p { color: var(--texto-suave); max-width: 46ch; }
+
+.contacto-pasos { display: grid; gap: 0.7rem; list-style: none; }
+.contacto-pasos li {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(207, 204, 205, 0.14);
+  border-left: 3px solid var(--acento);
+  border-radius: 8px;
+  background: rgba(94, 1, 20, 0.15);
+}
+.contacto-pasos strong { color: var(--acento-claro); margin-right: 0.3rem; }
+.contacto-dato a { color: var(--texto); }
+
+/* La "tarjeta" del formulario */
+.formulario {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid rgba(207, 204, 205, 0.14);
+  border-radius: calc(var(--radio) * 1.4);
+  background: linear-gradient(160deg, rgba(94, 1, 20, 0.25), rgba(20, 20, 20, 0.85));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+.campos-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.campo { display: grid; gap: 0.4rem; align-content: start; }   /* no estirar si el vecino muestra error */
+.campo label { font-size: 0.9rem; font-weight: 600; }
+.campo label span { font-weight: 400; color: var(--texto-suave); }
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(207, 204, 205, 0.2);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--texto);
+  font: inherit;                 /* usa la misma fuente de la página */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.campo textarea { resize: vertical; min-height: 7.5rem; }
+.campo input::placeholder,
+.campo textarea::placeholder { color: rgba(207, 204, 205, 0.45); }
+.campo select option { background: var(--gris-oscuro); }
+
+/* Al escribir en un campo: borde y halo con el color de acento */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--acento-claro);
+  box-shadow: 0 0 0 3px rgba(232, 112, 138, 0.25);
+}
+
+/* Campo con error: [aria-invalid="true"] lo pone React cuando hay un error */
+.campo [aria-invalid="true"] { border-color: var(--acento-claro); background: rgba(161, 23, 53, 0.15); }
+.campo-error { font-size: 0.82rem; color: var(--rosa-suave); }
+.campo-error::before { content: "⚠ "; }
+
+.formulario-botones { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.formulario-botones .boton { padding: 0.8rem 1.5rem; }
+.boton-whatsapp { background: #1f8f4e; }
+.boton-whatsapp:hover { background: #18733e; }
+.formulario-estado { min-height: 1.4em; font-size: 0.9rem; color: var(--rosa-suave); }
+
+@media (max-width: 900px) {
+  .contacto { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .campos-fila { grid-template-columns: 1fr; }
 }

@@ -8,7 +8,7 @@ import Planes from "@/components/Planes";
 import Proyectos from "@/components/Proyectos";
 import SobreMi from "@/components/SobreMi";
 import Tecnologias from "@/components/Tecnologias";
-import Marcador from "@/components/Marcador";
+import Contacto from "@/components/Contacto";
 
 export default function Inicio() {
   return (
@@ -20,10 +20,9 @@ export default function Inicio() {
         <Servicios />
         <Planes />
         <Proyectos />
-        {/* Secciones provisionales: se reemplazan en los próximos pasos */}
         <SobreMi />
         <Tecnologias />
-        <Marcador id="contacto" titulo="Contacto" texto="Aquí irá el formulario." />
+        <Contacto />
       </main>
     </>
   );
