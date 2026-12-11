@@ -1251,3 +1251,287 @@ button:focus-visible {
   .pie-marca p { margin-inline: auto; }
   .pie-final { justify-content: center; text-align: center; }
 }
+
+
+/* ---------- ASISTENTE VIRTUAL ---------- */
+/* Texto solo para lectores de pantalla: invisible en pantalla, pero se lee en voz alta */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Contenedor fijo en la esquina inferior derecha, encima de todo */
+.asistente {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+/* El personaje: sin fondo, con un círculo de luz detrás */
+.asistente-boton {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.asistente-boton::before {
+  content: "";
+  position: absolute;
+  inset: 18% 10% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(161, 23, 53, 0.55), transparent 70%);
+  z-index: -1;
+}
+.asistente-boton img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  animation: asistente-entra 0.4s ease, asistente-flota 3.5s ease-in-out 0.4s infinite;
+  transition: transform 0.2s ease;
+}
+.asistente-boton:hover img { transform: scale(1.06) rotate(-3deg); }
+
+@keyframes asistente-entra {
+  from { opacity: 0; transform: translateY(12px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes asistente-flota {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+/* Globito de saludo sobre el personaje */
+.asistente-globo {
+  position: relative;
+  max-width: 230px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(232, 112, 138, 0.4);
+  border-radius: var(--radio) var(--radio) 4px var(--radio);
+  background: var(--blanco-rosado);
+  color: var(--vino-oscuro);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  animation: asistente-entra 0.35s ease;
+}
+
+/* Ventana del chat */
+.asistente-panel {
+  width: min(380px, calc(100vw - 1.5rem));
+  height: min(560px, calc(100dvh - 10rem));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(207, 204, 205, 0.15);
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(20, 20, 20, 0.97);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(161, 23, 53, 0.25);
+  animation: asistente-entra 0.25s ease;
+}
+
+.asistente-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: linear-gradient(135deg, var(--vino-oscuro), var(--rojo-vino));
+}
+.asistente-cara {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: rgba(0, 0, 0, 0.25);
+}
+.asistente-cabecera strong { display: block; line-height: 1.2; }
+.asistente-estado { font-size: 0.78rem; color: var(--rosa-suave); }
+.asistente-estado::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: #4ade80;
+}
+.asistente-cerrar {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.asistente-cerrar:hover { background: rgba(0, 0, 0, 0.45); }
+
+/* Lista de mensajes */
+.asistente-mensajes {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  padding: 1rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.mensaje { display: flex; align-items: flex-end; gap: 0.4rem; animation: asistente-entra 0.3s ease; }
+.mensaje-persona { justify-content: flex-end; }
+.mensaje-pose { width: 64px; height: 64px; flex-shrink: 0; object-fit: contain; }
+.mensaje-burbuja {
+  max-width: 78%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(243, 238, 239, 0.08);
+  border: 1px solid rgba(207, 204, 205, 0.1);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.mensaje-persona .mensaje-burbuja {
+  border-radius: 14px 14px 4px 14px;
+  background: var(--rojo-vino);
+  border-color: transparent;
+  color: #fff;
+}
+.mensaje-accion {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--acento-claro);
+  border-radius: 999px;
+  background: none;
+  color: var(--acento-claro);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mensaje-accion:hover { background: var(--acento-claro); color: var(--negro); }
+
+/* Tres puntos de "escribiendo…" */
+.escribiendo { display: flex; gap: 0.3rem; padding: 0.8rem; }
+.escribiendo span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--texto-suave);
+  animation: asistente-punto 1s ease-in-out infinite;
+}
+.escribiendo span:nth-child(2) { animation-delay: 0.15s; }
+.escribiendo span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes asistente-punto {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Botones de respuesta rápida: una fila que se desliza de lado */
+.asistente-sugerencias {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  overflow-x: auto;
+  border-top: 1px solid rgba(207, 204, 205, 0.08);
+}
+.asistente-sugerencias button {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(207, 204, 205, 0.2);
+  border-radius: 999px;
+  background: rgba(243, 238, 239, 0.05);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.asistente-sugerencias button:hover:not(:disabled) { border-color: var(--acento-claro); color: var(--acento-claro); }
+.asistente-sugerencias button:disabled { opacity: 0.5; cursor: default; }
+
+/* Campo para escribir */
+.asistente-formulario {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem 0.8rem;
+}
+.asistente-formulario input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(207, 204, 205, 0.2);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.92rem;
+}
+.asistente-formulario input:focus { outline: none; border-color: var(--acento-claro); }
+.asistente-formulario button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.asistente-formulario button:disabled { opacity: 0.45; cursor: default; }
+
+/* Barras de desplazamiento del chat: delgadas, oscuras y con el color de la marca.
+   scrollbar-width / scrollbar-color: Firefox y Chrome/Edge modernos.
+   ::-webkit-scrollbar: Safari y navegadores más viejos. */
+.asistente-mensajes,
+.asistente-sugerencias {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 23, 53, 0.75) transparent;
+}
+.asistente-mensajes::-webkit-scrollbar { width: 6px; }
+.asistente-sugerencias::-webkit-scrollbar { height: 4px; }
+.asistente-mensajes::-webkit-scrollbar-track,
+.asistente-sugerencias::-webkit-scrollbar-track { background: transparent; }
+.asistente-mensajes::-webkit-scrollbar-thumb,
+.asistente-sugerencias::-webkit-scrollbar-thumb {
+  background: rgba(161, 23, 53, 0.75);
+  border-radius: 999px;
+}
+.asistente-mensajes::-webkit-scrollbar-thumb:hover,
+.asistente-sugerencias::-webkit-scrollbar-thumb:hover { background: var(--acento-claro); }
+.asistente-mensajes::-webkit-scrollbar-button,
+.asistente-sugerencias::-webkit-scrollbar-button { display: none; } /* sin flechitas */
+
+/* Con el chat abierto, el personaje se achica para dejar espacio */
+.asistente.abierto .asistente-boton { width: 72px; height: 72px; }
+
+@media (max-width: 560px) {
+  .asistente-boton { width: 88px; height: 88px; }
+  .asistente-panel { height: min(520px, calc(100dvh - 7.5rem)); }
+  .asistente.abierto .asistente-boton { width: 60px; height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asistente-boton img,
+  .asistente-globo,
+  .asistente-panel,
+  .mensaje,
+  .escribiendo span { animation: none; }
+}

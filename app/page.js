@@ -10,6 +10,7 @@ import SobreMi from "@/components/SobreMi";
 import Tecnologias from "@/components/Tecnologias";
 import Contacto from "@/components/Contacto";
 import Pie from "@/components/Pie";
+import Asistente from "@/components/Asistente";
 
 export default function Inicio() {
   return (
@@ -26,6 +27,7 @@ export default function Inicio() {
         <Contacto />
       </main>
       <Pie />
+      <Asistente />
     </>
   );
 }
