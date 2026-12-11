@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CONFIG } from "@/datos/config";
 
-const NOMBRE = CONFIG.asistente?.nombre || "Tano";
+const NOMBRE = CONFIG.asistente?.nombre || "Tanix";
 const pose = (nombre) => `/img/asistente/${nombre}.webp`;
 
 // Pose del botón flotante según la sección visible (id de la sección -> pose)
@@ -175,7 +175,7 @@ export default function Asistente() {
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState([BIENVENIDA]);
   const [texto, setTexto] = useState("");
-  const [escribiendo, setEscribiendo] = useState(false); // "Tano está escribiendo…"
+  const [escribiendo, setEscribiendo] = useState(false); // "Tanix está escribiendo…"
   const [poseFlotante, setPoseFlotante] = useState("de-pie");
   const [globo, setGlobo] = useState(false); // globito de saludo sobre el botón
 

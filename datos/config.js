@@ -8,7 +8,7 @@ export const CONFIG = {
   // ---------- ASISTENTE VIRTUAL ----------
   // El personaje que aparece en la esquina. Sus poses están en public/img/asistente/
   asistente: {
-    nombre: "Tano",
+    nombre: "Tanix",
   },
 
   planes: {
