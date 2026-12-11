@@ -5,6 +5,12 @@
 // "export": permite que los componentes lo importen con  import { CONFIG } from "@/datos/config";
 
 export const CONFIG = {
+  // ---------- ASISTENTE VIRTUAL ----------
+  // El personaje que aparece en la esquina. Sus poses están en public/img/asistente/
+  asistente: {
+    nombre: "Tano",
+  },
+
   planes: {
     basico: {
       precio: "$459.000 COP",           // Ejemplo: "Desde $XXX.XXX COP"
