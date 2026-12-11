@@ -30,6 +30,12 @@ export const COLORES = {
   U: "#9b4dff",
   u: "#5e23b3",
   q: "#e0b8ff",
+  // Poderes
+  C: "#e0233f", // capa
+  c: "#8f0f26", // sombra de la capa
+  A: "#7b808c", // metal del arma
+  a: "#2b2d33", // metal oscuro
+  Y: "#ffd23f", // punta dorada
   // Piso
   T: "#c2264a", // borde de arriba
   L: "#7a0a22", // ladrillo
@@ -73,6 +79,19 @@ const CUERPO = {
     "...rRRRRRRRR..",
     "....kkkkkkk...",
   ],
+  // parado sobre un menú: brazos abajo, y saludando con la mano
+  abajo: [
+    "....rRRRRRr...",
+    "...SRRRRWRRS..",
+    "...SRRRRRRRS..",
+    "....kkkkkkk...",
+  ],
+  saludo: [
+    "....rRRRRRr.SS",
+    "...SRRRRWRRR..",
+    "...SRRRRRRRR..",
+    "....kkkkkkk...",
+  ],
 };
 
 const PIERNAS = {
@@ -80,6 +99,7 @@ const PIERNAS = {
   abierta: ["..KKK....KKK..", ".NNn......NNNn"],
   cruce: ["....KKKKKK....", "....NNNNnn...."],
   salto: ["...KKK.KKK....", "..NNn..NNNn..."],
+  parado: ["....KK..KK....", "...NNn..NNNn.."],
 };
 
 const tanix = (brazos, piernas) => [...CABEZA, ...CUERPO[brazos], ...PIERNAS[piernas]];
@@ -92,6 +112,8 @@ export const TANIX = {
     tanix("atras", "abierta"),
   ],
   salto: tanix("arriba", "salto"),
+  // posado sobre el menú elegido: alterna entre quieto y saludando
+  posado: [tanix("abajo", "parado"), tanix("saludo", "parado")],
 };
 
 // ---------- VIRUS (11 x 11) ----------
@@ -137,6 +159,45 @@ const virus = (c, sombra, punta) => {
 };
 
 export const VIRUS = [virus("V", "v", "p"), virus("U", "u", "q")];
+
+// ---------- PODERES (se dibujan pegados a Tanix) ----------
+export const PODER = {
+  // Jetpack en la espalda (4 x 7)
+  jetpack: [
+    ".TT.",
+    "GGGG",
+    "GkkG",
+    "GGGG",
+    "GkkG",
+    "GGGG",
+    ".kk.",
+  ],
+  // Capa ondeando hacia atrás (9 x 6), dos cuadros
+  capa: [
+    [
+      "......cCC",
+      "....cCCCC",
+      "..cCCCCCC",
+      "cCCCCCCC.",
+      ".CCCCC...",
+      "..CC.....",
+    ],
+    [
+      "......cCC",
+      "...cCCCCC",
+      ".cCCCCCCC",
+      "..CCCCCCC",
+      "CCCCCC...",
+      "...C.....",
+    ],
+  ],
+  // Pistola apuntando hacia adelante (6 x 3)
+  pistola: [
+    "AAAAAY",
+    "Aaa...",
+    "Aa....",
+  ],
+};
 
 // ---------- PISO (8 x 5, se repite a lo ancho) ----------
 export const PISO = [

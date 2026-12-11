@@ -23,7 +23,7 @@
   --radio: 14px;
   --acento-claro: #e8708a;
   --rosa-suave: #f2b5c3;
-  --alto-juego: 66px;   /* franja del juego de píxeles debajo del menú (en celular: 46px) */
+  --alto-juego: 0px;  /* espacio extra para el juego de píxeles: 0 = Tanix corre por el borde de abajo de la barra, sin alargarla */
   --mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
 }
 
@@ -252,9 +252,6 @@ button:focus-visible {
    El canvas cubre toda la barra, pero queda DETRÁS del menú y no recibe clics.
    En celular el menú desplegable cae debajo de toda la barra (top: 100%). */
 .barra { padding-bottom: var(--alto-juego); }
-@media (max-width: 900px) {
-  :root { --alto-juego: 46px; } /* en celular los píxeles son más pequeños (P = 2) */
-}
 .juego-barra {
   position: absolute;
   z-index: -1;   /* detrás del menú (la barra tiene backdrop-filter, así que no se va detrás de la página) */
