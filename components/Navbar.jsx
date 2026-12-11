@@ -2,6 +2,7 @@
 // Corre en el navegador: usa estado (menú abierto, scroll, enlace activo).
 
 import { useEffect, useState } from "react";
+import JuegoBarra from "./JuegoBarra";
 
 // Los enlaces del menú. Cada href="#algo" apunta a una sección con ese id.
 const ENLACES = [
@@ -62,6 +63,8 @@ export default function Navbar() {
   return (
     // className con plantilla `${}`: agrega "con-fondo" solo si conFondo es true
     <header className={`barra ${conFondo ? "con-fondo" : ""}`}>
+      {/* Fondo animado: Tanix persiguiendo virus en la franja de abajo */}
+      <JuegoBarra />
       <nav className="contenedor barra-interior" aria-label="Navegación principal">
 
         <a href="#inicio" className="logo" aria-label="TANOSOFT, ir al inicio">

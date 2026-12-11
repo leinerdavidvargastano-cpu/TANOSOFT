@@ -23,6 +23,7 @@
   --radio: 14px;
   --acento-claro: #e8708a;
   --rosa-suave: #f2b5c3;
+  --alto-juego: 66px;   /* franja del juego de píxeles debajo del menú (en celular: 46px) */
   --mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
 }
 
@@ -42,7 +43,7 @@ html {
   /* Al hacer clic en un enlace como #servicios, la página se desliza suave */
   scroll-behavior: smooth;
   /* Deja espacio arriba para que la barra fija no tape el título de la sección */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(5rem + var(--alto-juego));
 }
 
 body {
@@ -212,7 +213,7 @@ button:focus-visible {
   /* El menú pasa a ser un panel que cae debajo de la barra */
   .menu {
     position: absolute;
-    top: 4.5rem;              /* justo debajo de la barra (que mide 4.5rem) */
+    top: 100%;                /* justo debajo de la barra (incluida la franja del juego) */
     left: 0;
     width: 100%;
     flex-direction: column;   /* los enlaces se apilan uno debajo de otro */
@@ -246,6 +247,25 @@ button:focus-visible {
 
 
 
+/* ---------- BARRA: JUEGO DE PÍXELES ---------- */
+/* La barra deja una franja libre abajo (--alto-juego) donde corre Tanix.
+   El canvas cubre toda la barra, pero queda DETRÁS del menú y no recibe clics.
+   En celular el menú desplegable cae debajo de toda la barra (top: 100%). */
+.barra { padding-bottom: var(--alto-juego); }
+@media (max-width: 900px) {
+  :root { --alto-juego: 46px; } /* en celular los píxeles son más pequeños (P = 2) */
+}
+.juego-barra {
+  position: absolute;
+  z-index: -1;   /* detrás del menú (la barra tiene backdrop-filter, así que no se va detrás de la página) */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+
 /* ---------- BARRA: ESTADO AL DESPLAZARSE ---------- */
 /* Al hacer scroll, JavaScript le agrega la clase "con-fondo" a la barra.
    Se vuelve más opaca y gana una sombra, para que el contenido que pasa
@@ -268,7 +288,7 @@ button:focus-visible {
   min-height: 100vh;
   display: flex;
   align-items: center;     /* centra el contenido verticalmente */
-  padding: 7rem 0 4rem;    /* el espacio de arriba evita que la barra fija tape el contenido */
+  padding: calc(7rem + var(--alto-juego)) 0 4rem;    /* el espacio de arriba evita que la barra fija tape el contenido */
   /* Tres fondos apilados, de arriba hacia abajo:
      1. un resplandor vino oscuro arriba a la izquierda
      2. un resplandor rojo vino suave abajo a la derecha
