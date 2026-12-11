@@ -1451,7 +1451,6 @@ button:focus-visible {
   padding: 0.5rem 0.8rem;
   overflow-x: auto;
   border-top: 1px solid rgba(207, 204, 205, 0.08);
-  scrollbar-width: thin;
 }
 .asistente-sugerencias button {
   flex-shrink: 0;
@@ -1497,6 +1496,28 @@ button:focus-visible {
   cursor: pointer;
 }
 .asistente-formulario button:disabled { opacity: 0.45; cursor: default; }
+
+/* Barras de desplazamiento del chat: delgadas, oscuras y con el color de la marca.
+   scrollbar-width / scrollbar-color: Firefox y Chrome/Edge modernos.
+   ::-webkit-scrollbar: Safari y navegadores más viejos. */
+.asistente-mensajes,
+.asistente-sugerencias {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 23, 53, 0.75) transparent;
+}
+.asistente-mensajes::-webkit-scrollbar { width: 6px; }
+.asistente-sugerencias::-webkit-scrollbar { height: 4px; }
+.asistente-mensajes::-webkit-scrollbar-track,
+.asistente-sugerencias::-webkit-scrollbar-track { background: transparent; }
+.asistente-mensajes::-webkit-scrollbar-thumb,
+.asistente-sugerencias::-webkit-scrollbar-thumb {
+  background: rgba(161, 23, 53, 0.75);
+  border-radius: 999px;
+}
+.asistente-mensajes::-webkit-scrollbar-thumb:hover,
+.asistente-sugerencias::-webkit-scrollbar-thumb:hover { background: var(--acento-claro); }
+.asistente-mensajes::-webkit-scrollbar-button,
+.asistente-sugerencias::-webkit-scrollbar-button { display: none; } /* sin flechitas */
 
 /* Con el chat abierto, el personaje se achica para dejar espacio */
 .asistente.abierto .asistente-boton { width: 72px; height: 72px; }
