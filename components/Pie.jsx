@@ -1,4 +1,5 @@
 // PIE DE PÁGINA: logo completo, enlaces rápidos y datos de contacto.
+import Link from "next/link";
 import { CONFIG } from "@/datos/config";
 
 const ENLACES = [
@@ -10,7 +11,8 @@ const ENLACES = [
   { href: "#contacto", texto: "Contacto" },
 ];
 
-export default function Pie() {
+// prefijo: "/" en páginas que no son la portada, para que los enlaces lleven a ella
+export default function Pie({ prefijo = "" }) {
   const { correo } = CONFIG.contacto;
   const { github } = CONFIG.sobreMi;
   // Se calcula al construir la página: siempre muestra el año actual
@@ -38,14 +40,17 @@ export default function Pie() {
           <nav aria-label="Enlaces del pie de página">
             <ul className="pie-enlaces">
               {ENLACES.map((e) => (
-                <li key={e.href}><a href={e.href}>{e.texto}</a></li>
+                <li key={e.href}><a href={prefijo + e.href}>{e.texto}</a></li>
               ))}
             </ul>
           </nav>
         </div>
 
         <div className="pie-final">
-          <span>© {anio} TANOSOFT. Todos los derechos reservados.</span>
+          <span>
+            © {anio} TANOSOFT. Todos los derechos reservados. ·{" "}
+            <Link href="/terminos">Términos y condiciones</Link>
+          </span>
           <span>
             {correo && <a href={`mailto:${correo}`}>{correo}</a>}
             {correo && github && " · "}

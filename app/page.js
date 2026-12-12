@@ -3,6 +3,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Indicadores from "@/components/Indicadores";
+import Bienvenida from "@/components/Bienvenida";
 import Servicios from "@/components/Servicios";
 import Planes from "@/components/Planes";
 import Proyectos from "@/components/Proyectos";
@@ -19,6 +20,7 @@ export default function Inicio() {
       <main>
         <Hero />
         <Indicadores />
+        <Bienvenida />
         <Servicios />
         <Planes />
         <Proyectos />

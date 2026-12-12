@@ -2,11 +2,16 @@
 // "use client": este componente corre en el navegador (usa useEffect e IntersectionObserver).
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 // Hace aparecer al desplazarse cualquier elemento con la clase "revelar".
 // No dibuja nada (devuelve null): solo agrega el comportamiento.
 export default function Revelador() {
-  // useEffect corre DESPUÉS de que la página se muestra, una sola vez ([] vacío)
+  // La dirección actual: al cambiar de página (por ejemplo, de un servicio a la portada)
+  // el efecto vuelve a correr y vigila los elementos .revelar de la página nueva
+  const ruta = usePathname();
+
+  // useEffect corre DESPUÉS de que la página se muestra, y otra vez cada vez que cambia la ruta
   useEffect(() => {
     const observador = new IntersectionObserver(
       (entradas, obs) => {
@@ -23,7 +28,7 @@ export default function Revelador() {
 
     // Limpieza: si el componente desaparece, apagamos el observador
     return () => observador.disconnect();
-  }, []);
+  }, [ruta]);
 
   return null;
 }

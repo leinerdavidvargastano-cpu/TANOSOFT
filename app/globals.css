@@ -2,9 +2,15 @@
 /* Un color se define una sola vez aquí y se usa en todo el proyecto con var(--nombre).
    Si algún día cambias un tono, cambia en todas partes a la vez. */
 :root {
-  /* Los 6 colores de la marca */
-  --vino-oscuro: #5e0114;
-  --rojo-vino: #a11735;
+  /* Paleta de la marca */
+  --vinotinto: #701f36;     /* PRIMARIO: fondos de marca, íconos, tarjetas */
+  --beige: #e8dcc8;         /* SECUNDARIO: títulos y texto principal */
+  --dorado: #f2b705;        /* ACENTO / CTA: SOLO para lo que debe mirarse primero (botones de acción) */
+  --dorado-hover: #ffc929;  /* el dorado un poco más brillante al pasar el mouse */
+  --texto-sobre-dorado: #1a1406;  /* texto oscuro: sobre el dorado se lee mejor que el blanco */
+
+  --vino-oscuro: #3f0f1d;   /* versión oscura del vinotinto para degradados */
+  --rojo-vino: var(--vinotinto);
   --negro: #000000;
   --gris-oscuro: #1a1a1a;
   --blanco-rosado: #f3eeef;
@@ -13,9 +19,10 @@
   /* Nombres por uso: así sabes para qué sirve cada color, no solo cómo se ve */
   --fondo: var(--gris-oscuro);       /* fondo principal de la página */
   --fondo-profundo: var(--negro);    /* secciones más oscuras */
-  --texto: var(--blanco-rosado);     /* títulos y texto principal */
+  --texto: var(--beige);             /* títulos y texto principal */
   --texto-suave: var(--gris-claro);  /* texto secundario y bordes */
-  --acento: var(--rojo-vino);        /* botones, enlaces activos, detalles */
+  --acento: var(--rojo-vino);        /* detalles de marca (íconos, bordes, viñetas) */
+  --cta: var(--dorado);              /* botones de acción: lo que el ojo debe ver primero */
 
   /* Medidas que se repiten */
   --ancho-maximo: 100%;                  /* el contenido usa todo el ancho */
@@ -74,17 +81,19 @@ a { color: inherit; }
   display: inline-block;
   padding: 0.65rem 1.2rem;
   border-radius: 999px;            /* bordes totalmente redondeados */
-  background: var(--acento);
-  color: #fff;
-  font-weight: 600;
+  background: var(--cta);
+  color: var(--texto-sobre-dorado);
+  font-weight: 700;
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 0 0 rgba(242, 183, 5, 0), 0 4px 18px rgba(242, 183, 5, 0.25);  /* leve halo dorado */
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 .boton:hover {
   transform: translateY(-2px);                       /* sube un poco */
-  box-shadow: 0 6px 20px rgba(161, 23, 53, 0.5);     /* brillo rojo vino */
+  background: var(--dorado-hover);
+  box-shadow: 0 8px 26px rgba(242, 183, 5, 0.45);    /* brillo dorado */
 }
 
 /* ---------- FOCO VISIBLE (accesibilidad) ---------- */
@@ -130,7 +139,7 @@ button:focus-visible {
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(161, 23, 53, 0.6), 0 4px 14px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 2px rgba(140, 38, 67, 0.6), 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 .logo-texto span { font-weight: 300; }   /* "SOFT" más delgado que "TANO" */
 
@@ -153,7 +162,7 @@ button:focus-visible {
 }
 .menu a:not(.boton):hover {
   color: var(--texto);
-  border-color: var(--acento);
+  border-color: var(--acento-claro);
 }
 
 
@@ -277,7 +286,7 @@ button:focus-visible {
 /* Mismo aspecto que el hover, pero permanente en la sección donde estás */
 .menu a:not(.boton).activo {
   color: var(--texto);
-  border-color: var(--acento);
+  border-color: var(--acento-claro);
 }
 
 /* ---------- HERO ---------- */
@@ -293,14 +302,14 @@ button:focus-visible {
      Los dos primeros terminan en "transparent", así se funden con el tercero. */
   background:
     radial-gradient(ellipse 60% 50% at 15% 20%, rgba(94, 1, 20, 0.6), transparent 70%),
-    radial-gradient(circle at 85% 85%, rgba(161, 23, 53, 0.25), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(140, 38, 67, 0.25), transparent 55%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);   /* semitransparente: deja ver el collage */
 }
 
 /* Efecto "resaltador": una franja vino detrás de la palabra, sin tocar el color
    de la letra (el texto sigue claro, así se lee bien). Se usa en "Sobre mí" y "Contacto". */
 .resaltado {
-  background: linear-gradient(transparent 62%, rgba(161, 23, 53, 0.75) 62%);
+  background: linear-gradient(transparent 62%, rgba(140, 38, 67, 0.75) 62%);
   padding: 0 0.15em;
 }
 
@@ -314,7 +323,7 @@ button:focus-visible {
   color: var(--texto);
 }
 .boton-secundario:hover {
-  background: rgba(243, 238, 239, 0.08);
+  background: rgba(232, 220, 200, 0.08);
   box-shadow: none;
 }
 
@@ -367,7 +376,7 @@ button:focus-visible {
   line-height: 1.08;
   text-transform: uppercase;
   margin-bottom: 1.2rem;
-  text-shadow: 0 0 24px rgba(243, 238, 239, 0.25);
+  text-shadow: 0 0 24px rgba(232, 220, 200, 0.25);
 }
 /* "SITIOS WEB QUE VENDEN": degradado rojo encendido con resplandor */
 .hero-brillo {
@@ -459,7 +468,7 @@ button:focus-visible {
     repeating-linear-gradient(180deg, #2a292c 0 4px, transparent 4px 25px),
     repeating-linear-gradient(90deg, transparent 0 4px, #1a191c 4px 32px);
   background-color: #2a292c;
-  box-shadow: 0 0 22px rgba(161, 23, 53, 0.35), inset 0 0 0 1px rgba(232, 112, 138, 0.25);
+  box-shadow: 0 0 22px rgba(140, 38, 67, 0.35), inset 0 0 0 1px rgba(232, 112, 138, 0.25);
 }
 .pc3d-touchpad {
   position: absolute;
@@ -493,7 +502,7 @@ button:focus-visible {
   transform: rotateX(90deg) translateZ(-1px);
   translate: 0 -30px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(161, 23, 53, 0.7), transparent);
+  background: radial-gradient(closest-side, rgba(140, 38, 67, 0.7), transparent);
   filter: blur(18px);
 }
 
@@ -508,7 +517,7 @@ button:focus-visible {
   --g: 9px;
   --g-color: #2a282c;
   background: linear-gradient(160deg, #3a383d, #121114);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 60px rgba(161, 23, 53, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 60px rgba(140, 38, 67, 0.45);
 }
 .pc3d-pantalla {
   position: relative;
@@ -551,7 +560,7 @@ button:focus-visible {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .mini-logo { font-weight: 700; letter-spacing: 0.1em; font-size: 10px; margin-right: auto; }
-.mini-nav i { width: 28px; height: 4px; border-radius: 2px; background: rgba(243, 238, 239, 0.25); }
+.mini-nav i { width: 28px; height: 4px; border-radius: 2px; background: rgba(232, 220, 200, 0.25); }
 .mini-nav b { padding: 3px 8px; border-radius: 4px; background: var(--acento); font-size: 9px; }
 .mini-sitio { padding: 12px; }
 .mini-hero {
@@ -561,18 +570,18 @@ button:focus-visible {
   align-items: center;
   padding: 14px;
   border-radius: 8px;
-  background: radial-gradient(circle at 80% 30%, rgba(161, 23, 53, 0.55), transparent 60%), #1d1b1f;
+  background: radial-gradient(circle at 80% 30%, rgba(140, 38, 67, 0.55), transparent 60%), #1d1b1f;
 }
 .mini-hero strong { display: block; font-size: 15px; line-height: 1.15; margin-bottom: 6px; }
 .mini-hero p { color: var(--texto-suave); font-size: 9px; margin-bottom: 8px; }
-.mini-boton { display: inline-block; padding: 4px 10px; border-radius: 4px; background: var(--acento); font-size: 9px; }
+.mini-boton { display: inline-block; padding: 4px 10px; border-radius: 4px; background: var(--cta); color: var(--texto-sobre-dorado); font-weight: 700; font-size: 9px; }
 .mini-foto {
   height: 80px;
   border-radius: 8px;
   background:
     radial-gradient(circle at 50% 38%, var(--acento-claro) 0 14px, transparent 15px),
     linear-gradient(160deg, #4a1220, #1a0a0e);
-  box-shadow: 0 6px 18px rgba(161, 23, 53, 0.4);
+  box-shadow: 0 6px 18px rgba(140, 38, 67, 0.4);
 }
 .mini-titulo { margin: 14px 0 8px; font-weight: 700; font-size: 12px; text-align: center; }
 .mini-productos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -607,7 +616,7 @@ button:focus-visible {
   border-radius: 10px;
   background: rgba(26, 22, 26, 0.82);
   border: 1px solid rgba(232, 112, 138, 0.35);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(161, 23, 53, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(140, 38, 67, 0.3);
   /* Sin overflow: hidden ni backdrop-filter: cualquiera de los dos obliga al navegador
      a "aplanar" la pieza y se perdería su grosor 3D */
   --g: 5px;
@@ -624,7 +633,7 @@ button:focus-visible {
 .pc3d-tarjeta strong { font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 
 .pc3d-panel-barra { display: flex; gap: 4px; padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-.pc3d-panel-barra i { width: 6px; height: 6px; border-radius: 50%; background: rgba(243, 238, 239, 0.3); }
+.pc3d-panel-barra i { width: 6px; height: 6px; border-radius: 50%; background: rgba(232, 220, 200, 0.3); }
 .pc3d-panel-barra i:first-child { background: var(--acento-claro); }
 
 .pc3d-codigo {
@@ -637,16 +646,17 @@ button:focus-visible {
   line-height: 1.7;
   white-space: pre;
 }
-/* Cada línea "se escribe" de izquierda a derecha, una tras otra, y el ciclo se repite */
+/* Cada línea "se escribe" de izquierda a derecha, una tras otra, UNA sola vez y queda
+   quieta. (Antes se borraba y reescribía en bucle, y se veía como un parpadeo.)
+   "both": antes de empezar la línea ya está oculta y al terminar se queda escrita. */
 .pc3d-linea {
   padding: 0 10px;
-  animation: pc3d-escribe 7s steps(16) infinite;
-  animation-delay: calc(var(--n) * 0.5s);
+  animation: pc3d-escribe 0.8s steps(16) both;
+  animation-delay: calc(0.8s + var(--n) * 0.35s);
 }
 @keyframes pc3d-escribe {
-  0%       { clip-path: inset(0 100% 0 0); }
-  12%, 85% { clip-path: inset(0 0 0 0); }
-  100%     { clip-path: inset(0 100% 0 0); }
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
 }
 .t-p   { color: var(--texto-suave); }
 .t-tx  { color: var(--texto); }
@@ -668,9 +678,9 @@ button:focus-visible {
 }
 .pc3d-barras { display: grid; gap: 6px; padding: 10px; }
 .pc3d-barras i { height: 5px; border-radius: 3px; background: rgba(232, 112, 138, 0.55); }
-.pc3d-barras i:nth-child(2) { width: 70%; background: rgba(243, 238, 239, 0.3); }
+.pc3d-barras i:nth-child(2) { width: 70%; background: rgba(232, 220, 200, 0.3); }
 .pc3d-barras i:nth-child(3) { width: 85%; }
-.pc3d-barras i:nth-child(4) { width: 50%; background: rgba(243, 238, 239, 0.3); }
+.pc3d-barras i:nth-child(4) { width: 50%; background: rgba(232, 220, 200, 0.3); }
 
 .pc3d-celular {
   left: 400px; top: 250px;
@@ -681,7 +691,7 @@ button:focus-visible {
   --g: 8px;
   --g-color: #2c2a2f;
   background: linear-gradient(160deg, #4a484d, #141316);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(161, 23, 53, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(140, 38, 67, 0.4);
 }
 .pc3d-celular-pantalla { height: 100%; overflow: hidden; border-radius: 11px; background: #121114; font-size: 6px; }
 .pc3d-celular .mini-sitio { padding: 6px; }
@@ -750,8 +760,8 @@ button:focus-visible {
 }
 .tarjeta:hover {
   transform: translateY(-6px);
-  border-color: rgba(161, 23, 53, 0.8);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 40px rgba(161, 23, 53, 0.18);
+  border-color: rgba(140, 38, 67, 0.8);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 40px rgba(140, 38, 67, 0.18);
 }
 
 /* El cuadro del icono */
@@ -857,7 +867,7 @@ button:focus-visible {
 }
 .plan:hover {
   transform: translateY(-6px);
-  border-color: rgba(161, 23, 53, 0.8);
+  border-color: rgba(140, 38, 67, 0.8);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -897,14 +907,14 @@ button:focus-visible {
 
 /* ----- Plan recomendado: se ve más grande, con borde y resplandor vino ----- */
 .plan-recomendado {
-  background: linear-gradient(160deg, rgba(161, 23, 53, 0.35), rgba(26, 26, 26, 0.8));
+  background: linear-gradient(160deg, rgba(140, 38, 67, 0.35), rgba(26, 26, 26, 0.8));
   border: 2px solid var(--acento);
-  box-shadow: 0 0 50px rgba(161, 23, 53, 0.25);
+  box-shadow: 0 0 50px rgba(140, 38, 67, 0.25);
   transform: scale(1.03);
 }
 .plan-recomendado:hover {
   transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(161, 23, 53, 0.35);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(140, 38, 67, 0.35);
 }
 
 /* La insignia "Recomendado": pegada al borde superior, centrada */
@@ -914,8 +924,8 @@ button:focus-visible {
   left: 50%;
   translate: -50% 0;      /* se centra con "translate" para no chocar con el transform del hover */
   padding: 0.25rem 0.9rem;
-  background: var(--acento);
-  color: #fff;
+  background: var(--cta);
+  color: var(--texto-sobre-dorado);
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 700;
@@ -952,8 +962,8 @@ button:focus-visible {
 }
 .proyecto:hover {
   transform: translateY(-6px);
-  border-color: rgba(161, 23, 53, 0.8);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 40px rgba(161, 23, 53, 0.18);
+  border-color: rgba(140, 38, 67, 0.8);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 40px rgba(140, 38, 67, 0.18);
 }
 
 /* aspect-ratio: la portada siempre mide 16:9, tenga o no imagen */
@@ -1054,7 +1064,7 @@ button:focus-visible {
   padding: 6px;                          /* el grosor del "borde" de degradado */
   border-radius: calc(var(--radio) * 2);
   background: linear-gradient(135deg, var(--rojo-vino), var(--vino-oscuro) 60%, var(--acento-claro));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(161, 23, 53, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(140, 38, 67, 0.25);
   rotate: -2deg;                          /* una inclinación leve, más natural */
 }
 .carrusel,
@@ -1138,7 +1148,7 @@ button:focus-visible {
   height: 2.4rem;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(243, 238, 239, 0.25);
+  border: 1px solid rgba(232, 220, 200, 0.25);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.45);
   color: var(--texto);
@@ -1168,7 +1178,7 @@ button:focus-visible {
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: rgba(243, 238, 239, 0.5);
+  background: rgba(232, 220, 200, 0.5);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);   /* contorno: se ve sobre cualquier foto */
   cursor: pointer;
   transition: width 0.3s ease, background 0.3s ease;
@@ -1194,7 +1204,7 @@ button:focus-visible {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 30% 20%, rgba(161, 23, 53, 0.35), transparent 60%),
+    radial-gradient(circle at 30% 20%, rgba(140, 38, 67, 0.35), transparent 60%),
     linear-gradient(160deg, #141414, #0b0b0b);
   border-bottom: 1px solid rgba(207, 204, 205, 0.1);
 }
@@ -1386,14 +1396,14 @@ button:focus-visible {
 }
 
 /* Campo con error: [aria-invalid="true"] lo pone React cuando hay un error */
-.campo [aria-invalid="true"] { border-color: var(--acento-claro); background: rgba(161, 23, 53, 0.15); }
+.campo [aria-invalid="true"] { border-color: var(--acento-claro); background: rgba(140, 38, 67, 0.15); }
 .campo-error { font-size: 0.82rem; color: var(--rosa-suave); }
 .campo-error::before { content: "⚠ "; }
 
 .formulario-botones { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .formulario-botones .boton { padding: 0.8rem 1.5rem; }
-.boton-whatsapp { background: #1f8f4e; }
-.boton-whatsapp:hover { background: #18733e; }
+.boton-whatsapp { background: #1f8f4e; color: #fff; box-shadow: none; }
+.boton-whatsapp:hover { background: #18733e; box-shadow: 0 8px 22px rgba(31, 143, 78, 0.4); }
 .formulario-estado { min-height: 1.4em; font-size: 0.9rem; color: var(--rosa-suave); }
 .formulario-estado a { color: var(--texto); }
 .formulario .boton:disabled { opacity: 0.6; cursor: wait; }
@@ -1422,7 +1432,7 @@ button:focus-visible {
   gap: 2.5rem;
   align-items: center;
 }
-.pie-logo { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 40px rgba(161, 23, 53, 0.35); }
+.pie-logo { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 40px rgba(140, 38, 67, 0.35); }
 .pie-marca p { color: var(--texto-suave); max-width: 40ch; margin-top: 0.4rem; }
 .pie-marca strong { font-size: 1.2rem; letter-spacing: 0.15em; }
 .pie-enlaces { display: grid; grid-template-columns: repeat(2, auto); gap: 0.4rem 2rem; list-style: none; }
@@ -1487,7 +1497,7 @@ button:focus-visible {
   position: absolute;
   inset: 18% 10% 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(161, 23, 53, 0.55), transparent 70%);
+  background: radial-gradient(circle, rgba(140, 38, 67, 0.55), transparent 70%);
   z-index: -1;
 }
 .asistente-boton img {
@@ -1537,7 +1547,7 @@ button:focus-visible {
   border-radius: 18px;
   overflow: hidden;
   background: rgba(20, 20, 20, 0.97);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(161, 23, 53, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(140, 38, 67, 0.25);
   animation: asistente-entra 0.25s ease;
 }
 
@@ -1598,7 +1608,7 @@ button:focus-visible {
   max-width: 78%;
   padding: 0.6rem 0.8rem;
   border-radius: 14px 14px 14px 4px;
-  background: rgba(243, 238, 239, 0.08);
+  background: rgba(232, 220, 200, 0.08);
   border: 1px solid rgba(207, 204, 205, 0.1);
   font-size: 0.92rem;
   line-height: 1.45;
@@ -1652,7 +1662,7 @@ button:focus-visible {
   padding: 0.35rem 0.75rem;
   border: 1px solid rgba(207, 204, 205, 0.2);
   border-radius: 999px;
-  background: rgba(243, 238, 239, 0.05);
+  background: rgba(232, 220, 200, 0.05);
   color: var(--texto);
   font: inherit;
   font-size: 0.8rem;
@@ -1685,8 +1695,8 @@ button:focus-visible {
   flex-shrink: 0;
   border: none;
   border-radius: 50%;
-  background: var(--acento);
-  color: #fff;
+  background: var(--cta);
+  color: var(--texto-sobre-dorado);
   font-size: 1rem;
   cursor: pointer;
 }
@@ -1698,7 +1708,7 @@ button:focus-visible {
 .asistente-mensajes,
 .asistente-sugerencias {
   scrollbar-width: thin;
-  scrollbar-color: rgba(161, 23, 53, 0.75) transparent;
+  scrollbar-color: rgba(140, 38, 67, 0.75) transparent;
 }
 .asistente-mensajes::-webkit-scrollbar { width: 6px; }
 .asistente-sugerencias::-webkit-scrollbar { height: 4px; }
@@ -1706,7 +1716,7 @@ button:focus-visible {
 .asistente-sugerencias::-webkit-scrollbar-track { background: transparent; }
 .asistente-mensajes::-webkit-scrollbar-thumb,
 .asistente-sugerencias::-webkit-scrollbar-thumb {
-  background: rgba(161, 23, 53, 0.75);
+  background: rgba(140, 38, 67, 0.75);
   border-radius: 999px;
 }
 .asistente-mensajes::-webkit-scrollbar-thumb:hover,
@@ -1730,3 +1740,222 @@ button:focus-visible {
   .mensaje,
   .escribiendo span { animation: none; }
 }
+
+
+/* ---------- PÁGINA DE DETALLE DE UN SERVICIO (/servicios/...) ---------- */
+.detalle { padding-bottom: 4rem; }
+
+/* Cabecera: deja espacio arriba para la barra fija */
+.detalle-cabecera {
+  padding: 8rem 0 3rem;
+  background:
+    radial-gradient(ellipse 60% 70% at 15% 10%, rgba(94, 1, 20, 0.6), transparent 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent);
+}
+.detalle-volver {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-bottom: 1.6rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.detalle-volver:hover { color: var(--texto); }
+.detalle-titulo { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.detalle-titulo .tarjeta-icono { flex: none; width: 3.6rem; height: 3.6rem; }
+.detalle-titulo .tarjeta-icono svg { width: 1.9rem; height: 1.9rem; }
+.detalle h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); line-height: 1.1; }
+.detalle-resumen { max-width: 60ch; color: var(--texto-suave); font-size: 1.1rem; }
+
+/* Video (o su espacio reservado) a la izquierda y "¿Qué es?" a la derecha */
+.detalle-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+.detalle-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* proporción de video normal */
+  border-radius: var(--radio);
+  border: 1px solid rgba(232, 112, 138, 0.35);
+  background: #0c0b0d;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 50px rgba(140, 38, 67, 0.25);
+}
+/* Espacio reservado: Tanix a la izquierda y un botón de "play" apagado */
+.detalle-video-vacio {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 45%, rgba(140, 38, 67, 0.45), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(232, 220, 200, 0.03) 0 12px, transparent 12px 24px),
+    #121114;
+  border-style: dashed;
+}
+.detalle-video-tanix {
+  height: 88%;
+  width: auto;
+  margin-left: 4%;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6));
+}
+.detalle-video-texto {
+  position: absolute;
+  inset: 0 0 0 40%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 1rem;
+}
+.detalle-video-texto strong { font-size: clamp(1rem, 2vw, 1.25rem); }
+.detalle-video-texto > span:last-child { color: var(--texto-suave); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.detalle-play {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: rgba(140, 38, 67, 0.35);
+  border: 2px solid rgba(232, 112, 138, 0.6);
+}
+.detalle-play svg { width: 1.6rem; height: 1.6rem; fill: var(--texto); margin-left: 3px; }
+
+.detalle-que-es h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin-bottom: 1rem; }
+.detalle-que-es p { color: var(--texto-suave); font-size: 1.05rem; line-height: 1.7; }
+
+/* Las dos cajas: "¿Para qué sirve?" y "¿Por qué usarlo?" */
+.detalle-listas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 4rem;
+}
+.detalle-caja {
+  padding: 1.8rem;
+  border-radius: var(--radio);
+  border: 1px solid rgba(207, 204, 205, 0.14);
+  background: linear-gradient(160deg, rgba(94, 1, 20, 0.28), rgba(26, 26, 26, 0.6));
+}
+.detalle-caja h2 { font-size: 1.3rem; margin-bottom: 1.2rem; }
+.detalle-caja ul { display: grid; gap: 0.9rem; list-style: none; }
+.detalle-caja li { display: flex; gap: 0.7rem; color: var(--texto-suave); line-height: 1.5; }
+.detalle-check {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.1rem;
+  fill: none;
+  stroke: var(--acento-claro);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Llamado a la acción */
+.detalle-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding: 2rem;
+  border-radius: var(--radio);
+  background: linear-gradient(120deg, var(--vino-oscuro), rgba(140, 38, 67, 0.55));
+  border: 1px solid rgba(232, 112, 138, 0.35);
+}
+.detalle-cta h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+.detalle-cta p { color: var(--texto-suave); }
+
+/* Enlaces a los demás servicios */
+.detalle-otros { margin-top: 4rem; }
+.detalle-otros h2 { font-size: 1.3rem; margin-bottom: 1.2rem; }
+.detalle-otros ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.8rem;
+  list-style: none;
+}
+.detalle-otros a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  border-radius: var(--radio);
+  border: 1px solid rgba(207, 204, 205, 0.14);
+  background: rgba(26, 26, 26, 0.6);
+  color: var(--texto);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.detalle-otros a:hover { border-color: rgba(140, 38, 67, 0.8); transform: translateY(-3px); }
+.detalle-otros .tarjeta-icono { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 10px; }
+.detalle-otros .tarjeta-icono svg { width: 1.2rem; height: 1.2rem; }
+
+@media (max-width: 900px) {
+  .detalle-intro,
+  .detalle-listas { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ---------- BIENVENIDA (video de Tanix en la portada) ---------- */
+.bienvenida-video {
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: var(--radio);
+  overflow: hidden;   /* el video respeta las esquinas redondeadas */
+  border: 1px solid rgba(232, 112, 138, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 60px rgba(140, 38, 67, 0.25);
+}
+.bienvenida-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+
+/* ---------- AVISO DE TÉRMINOS (franja fija abajo, solo la primera visita) ---------- */
+.aviso-terminos {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  translate: -50% 0;
+  z-index: 300;                 /* por encima de Tanix (asistente) y de la barra */
+  width: min(960px, calc(100% - 2rem));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1rem 1.3rem;
+  border-radius: var(--radio);
+  background: rgba(20, 16, 18, 0.96);
+  border: 1px solid rgba(232, 112, 138, 0.35);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.6);
+  animation: aviso-sube 0.4s ease-out;
+}
+.aviso-terminos p { flex: 1 1 320px; color: var(--texto-suave); font-size: 0.92rem; line-height: 1.5; }
+.aviso-terminos p a { color: var(--texto); }
+.aviso-terminos-botones { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+@keyframes aviso-sube {
+  from { opacity: 0; translate: -50% 20px; }
+  to   { opacity: 1; translate: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aviso-terminos { animation: none; }
+}
+
+/* ---------- PÁGINA DE TÉRMINOS ---------- */
+.legal-texto { padding-top: 1rem; }
+.legal-texto > * { max-width: 75ch; }   /* líneas cómodas de leer, alineadas con el título */
+.legal-texto h2 { font-size: 1.2rem; margin: 2rem 0 0.6rem; }
+.legal-texto p { color: var(--texto-suave); line-height: 1.75; }
+.legal-texto a { color: var(--texto); }

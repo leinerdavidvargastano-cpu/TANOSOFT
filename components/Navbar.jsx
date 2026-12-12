@@ -15,11 +15,14 @@ const ENLACES = [
   { href: "#contacto", texto: "Contacto" },
 ];
 
-export default function Navbar() {
+// prefijo: en la portada los enlaces son "#servicios"; en otras páginas (como el detalle
+// de un servicio) se les antepone "/" para que lleven a la portada: "/#servicios".
+// activoInicial: qué enlace se marca al cargar en otras páginas ("" = ninguno)
+export default function Navbar({ prefijo = "", activoInicial = "" }) {
   // useState: una variable que, al cambiar, hace que React vuelva a dibujar el componente
   const [abierto, setAbierto] = useState(false);   // ¿menú del celular abierto?
   const [conFondo, setConFondo] = useState(false); // ¿ya bajó la página?
-  const [activo, setActivo] = useState("#inicio"); // sección visible ahora
+  const [activo, setActivo] = useState(prefijo ? activoInicial : "#inicio"); // sección visible ahora
 
   // ---------- BARRA: FONDO MÁS FIRME AL DESPLAZARSE ----------
   useEffect(() => {
@@ -67,7 +70,7 @@ export default function Navbar() {
       <JuegoBarra />
       <nav className="contenedor barra-interior" aria-label="Navegación principal">
 
-        <a href="#inicio" className="logo" aria-label="TANOSOFT, ir al inicio">
+        <a href={`${prefijo}#inicio`} className="logo" aria-label="TANOSOFT, ir al inicio">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/logo-icono.png" alt="Logo de TANOSOFT" className="logo-marca" width="40" height="40" />
           <span className="logo-texto">TANO<span>SOFT</span></span>
@@ -92,7 +95,7 @@ export default function Navbar() {
           {ENLACES.map((enlace) => (
             <li key={enlace.href}>
               <a
-                href={enlace.href}
+                href={prefijo + enlace.href}
                 className={activo === enlace.href ? "activo" : undefined}
                 // aria-current: le dice al lector de pantalla "estás en esta sección"
                 aria-current={activo === enlace.href ? "location" : undefined}
@@ -103,7 +106,7 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <a href="#contacto" className="boton" onClick={cerrar}>Crear mi página web</a>
+            <a href={`${prefijo}#contacto`} className="boton" onClick={cerrar}>Crear mi página web</a>
           </li>
         </ul>
 
