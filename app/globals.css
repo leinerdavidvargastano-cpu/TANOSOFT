@@ -399,7 +399,7 @@ button:focus-visible {
 .hero-estrellas { color: #ffc83d; letter-spacing: 0.1em; margin-right: 0.5rem; }
 
 @media (max-width: 900px) {
-  .hero-interior { grid-template-columns: minmax(0, 1fr); }   /* en celular: texto arriba, PC abajo */
+  .hero-interior { grid-template-columns: minmax(0, 1fr); }   /* en celular: una sola columna con el texto (el PC se oculta) */
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-texto { animation: none; }
@@ -694,13 +694,9 @@ button:focus-visible {
 /* --- Tamaño según la pantalla --- */
 @media (max-width: 1400px) { .pc3d-escena { --escala: 0.7; } }
 @media (max-width: 1100px) { .pc3d-escena { --escala: 0.6; } }
-@media (max-width: 900px)  { .pc3d-escena { --escala: 0.65; } }
-/* En celular: más pequeño y corrido a la izquierda, porque el celular y los paneles
-   de la derecha sobresalen más que los de la izquierda */
-@media (max-width: 600px)  {
-  .pc3d-escena { --escala: 0.38; margin-bottom: 5rem; }
-  .pc3d-escala { translate: -85px 0; }
-}
+/* En celular y tableta (900px o menos) el PC 3D no se muestra: solo en computador */
+@media (max-width: 900px)  { .pc3d-escena { display: none; } }
+
 
 /* --- Movimiento reducido: el PC queda quieto --- */
 @media (prefers-reduced-motion: reduce) {
