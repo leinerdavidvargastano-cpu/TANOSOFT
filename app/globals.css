@@ -297,44 +297,14 @@ button:focus-visible {
     linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);   /* semitransparente: deja ver el collage */
 }
 
-.hero-interior { width: min(100% - 2 * var(--margen), var(--ancho-maximo)); }
-.hero-contenido { max-width: 640px; }
-
-/* El lema: letras pequeñas, mayúsculas y separadas */
-.hero-lema {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  margin-bottom: 1.4rem;
-  border: 1px solid rgba(207, 204, 205, 0.25);
-  border-radius: 999px;
-  color: var(--texto-suave);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  /* clamp(mínimo, ideal, máximo): el tamaño crece con el ancho de la pantalla,
-     pero nunca baja de 2.2rem ni pasa de 3.8rem */
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  line-height: 1.12;
-  margin-bottom: 1.2rem;
-}
-
 /* Efecto "resaltador": una franja vino detrás de la palabra, sin tocar el color
-   de la letra (el texto sigue claro, así se lee bien) */
+   de la letra (el texto sigue claro, así se lee bien). Se usa en "Sobre mí" y "Contacto". */
 .resaltado {
   background: linear-gradient(transparent 62%, rgba(161, 23, 53, 0.75) 62%);
   padding: 0 0.15em;
 }
 
-.hero-descripcion {
-  color: var(--texto-suave);
-  font-size: 1.1rem;
-  max-width: 54ch;   /* "ch" = ancho de un carácter: limita el renglón a unos 54 caracteres */
-  margin-bottom: 2rem;
-}
-
+/* Fila de botones (se usa en "Sobre mí") */
 .hero-botones { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 /* Botón secundario: transparente con borde, para que el principal destaque más */
@@ -375,158 +345,370 @@ button:focus-visible {
   background: var(--acento);
 }
 
-/* ---------- ENTRADA SUAVE DEL HERO ---------- */
-/* Al cargar la página, el contenido sube y aparece poco a poco */
-@keyframes subir {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.hero-contenido { animation: subir 0.8s ease both; }
-
-/* Quien prefiere menos movimiento ve el hero aparecer sin animación */
-@media (prefers-reduced-motion: reduce) {
-  .hero-contenido { animation: none; }
-}
-
-/* ---------- HERO: DOS COLUMNAS ---------- */
+/* ---------- PC 3D DE LA PORTADA ---------- */
+/* Todo se diseña en una caja fija de 560 x 440 px (.pc3d) y luego se escala
+   con --escala según el tamaño de la pantalla.
+   Ejes 3D: x a la derecha, y hacia abajo, z hacia quien mira.
+   transform-style: preserve-3d hace que los hijos vivan en el mismo espacio 3D. */
+/* --- Portada en dos columnas: texto a la izquierda, PC a la derecha --- */
+/* overflow-x: clip recorta lo que el PC 3D sobresalga a los lados, sin crear barra de desplazamiento */
+.hero { overflow-x: clip; }
 .hero-interior {
   display: grid;
-  /* minmax(0, ...) deja que las columnas se encojan: sin esto, una línea de
-     código larga podría ensanchar la columna y romper el diseño */
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   align-items: center;
-  gap: 3rem;
+  gap: 2rem;
+}
+.hero-texto { animation: pc3d-entra 0.8s ease both; }
+.hero h1 {
+  /* 7.5vw en pantallas angostas: así "TRANSFORMAMOS" cabe completo en un celular pequeño */
+  font-size: clamp(1.6rem, min(7.5vw, 4vw + 0.5rem), 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 0 24px rgba(243, 238, 239, 0.25);
+}
+/* "SITIOS WEB QUE VENDEN": degradado rojo encendido con resplandor */
+.hero-brillo {
+  background: linear-gradient(180deg, #ff6b86, #e8233f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(232, 35, 63, 0.6));
+}
+.hero-descripcion {
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+  max-width: 52ch;
+  margin-bottom: 2rem;
+}
+.hero-texto .boton { box-shadow: 0 0 24px rgba(232, 35, 63, 0.45); }
+.hero-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin-top: 1.8rem;
+  list-style: none;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+/* Un puntito entre cada dato */
+.hero-datos li + li::before { content: "•"; margin-right: 0.8rem; opacity: 0.6; }
+.hero-estrellas { color: #ffc83d; letter-spacing: 0.1em; margin-right: 0.5rem; }
+
+@media (max-width: 900px) {
+  .hero-interior { grid-template-columns: minmax(0, 1fr); }   /* en celular: texto arriba, PC abajo */
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-texto { animation: none; }
 }
 
-/* ---------- VENTANA DE CÓDIGO ---------- */
-/* perspective: da profundidad para que el giro 3D de la ventana se vea real */
-.hero-visual {
-  perspective: 900px;
-  animation: subir 0.8s ease 0.25s both;   /* entra con el hero, un poco después */
+.pc3d-escena {
+  --escala: 0.82;
+  --mx: 0deg;            /* inclinación por el mouse (la cambia PC3D.jsx) */
+  --my: 0deg;
+  width: 100%;
+  height: calc(560px * var(--escala));
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+  pointer-events: none;  /* es decoración: no estorba clics */
+  animation: pc3d-entra 1s ease both;
+}
+@keyframes pc3d-entra {
+  from { opacity: 0; translate: 0 30px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+/* translate: corre el conjunto a la izquierda, porque el lado derecho (el más cercano)
+   se ve más grande y sobresale más */
+/* scale3d (y no scale): también achica la profundidad z; si no, las piezas que salen hacia
+   adelante quedarían pegadas a la "cámara" y se verían enormes */
+.pc3d-escala { transform: scale3d(var(--escala), var(--escala), var(--escala)); transform-style: preserve-3d; translate: calc(-60px * var(--escala)) 0; }
+
+.pc3d {
+  position: relative;
+  width: 560px;
+  height: 440px;
+  transform-style: preserve-3d;
+  /* El giro sale del centro del portátil (incluida su profundidad) */
+  transform-origin: 280px 320px 165px;
+  /* Vista desde arriba y un poco de lado, más lo que sume el mouse */
+  transform: rotateX(calc(-20deg + var(--my))) rotateY(calc(-32deg + var(--mx)));
+  transition: transform 0.4s ease-out;
+}
+.pc3d > * { position: absolute; transform-style: preserve-3d; }
+
+/* --- Base acostada: rotateX(90deg) la tumba hacia quien mira --- */
+.pc3d-base {
+  left: 20px; top: 320px;
+  width: 520px; height: 330px;
+  transform-origin: top;
+  transform: rotateX(90deg);
+  border-radius: 6px 6px 22px 22px;
+  background: linear-gradient(160deg, #6d6a70, #3a383d 60%, #2b292d);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.pc3d-teclado {
+  position: absolute;
+  left: 34px; right: 34px; top: 28px; height: 150px;
+  border-radius: 6px;
+  /* Teclas: una rejilla de franjas horizontales (filas) encima de franjas verticales (columnas) */
+  background:
+    repeating-linear-gradient(180deg, #2a292c 0 4px, transparent 4px 25px),
+    repeating-linear-gradient(90deg, transparent 0 4px, #1a191c 4px 32px);
+  background-color: #2a292c;
+  box-shadow: 0 0 22px rgba(161, 23, 53, 0.35), inset 0 0 0 1px rgba(232, 112, 138, 0.25);
+}
+.pc3d-touchpad {
+  position: absolute;
+  left: 50%; top: 200px;
+  width: 170px; height: 100px;
+  translate: -50% 0;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #57545a, #3b393e);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+/* Grosor de la base: el borde de adelante y el del lado izquierdo */
+.pc3d-borde-frente {
+  left: 20px; top: 320px;
+  width: 520px; height: 14px;
+  transform: translateZ(330px);
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(#4a484d, #1e1d20);
+}
+.pc3d-borde-lado {   /* lado derecho, que es el que queda hacia quien mira */
+  left: 210px; top: 320px;
+  width: 330px; height: 14px;
+  transform-origin: right top;
+  transform: rotateY(90deg);
+  background: linear-gradient(#3e3c41, #18171a);
+}
+/* Resplandor rojo vino que el portátil "proyecta" en el suelo */
+.pc3d-brillo {
+  left: -60px; top: 330px;
+  width: 680px; height: 420px;
+  transform-origin: top;
+  transform: rotateX(90deg) translateZ(-1px);
+  translate: 0 -30px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(161, 23, 53, 0.7), transparent);
+  filter: blur(18px);
 }
 
-.ventana-codigo {
-  /* Las variables --rx y --ry las cambia JavaScript según la posición del mouse */
-  --rx: 0deg;
-  --ry: 0deg;
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.15s ease-out;
-
-  background: rgba(10, 10, 10, 0.82);
-  border: 1px solid rgba(207, 204, 205, 0.18);
-  border-radius: var(--radio);
-  /* dos sombras: una negra de profundidad y un resplandor vino alrededor */
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 80px rgba(161, 23, 53, 0.22);
-  overflow: hidden;   /* recorta lo que se salga de las esquinas redondeadas */
+/* --- Tapa: de pie sobre el borde de atrás, un poco echada hacia atrás --- */
+.pc3d-tapa {
+  left: 20px; top: 0;
+  width: 520px; height: 320px;
+  transform-origin: bottom;
+  transform: rotateX(12deg);
+  padding: 12px 12px 18px;
+  border-radius: 16px 16px 6px 6px;
+  --g: 9px;
+  --g-color: #2a282c;
+  background: linear-gradient(160deg, #3a383d, #121114);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 60px rgba(161, 23, 53, 0.45);
+}
+.pc3d-pantalla {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #121114;
+  font-size: 11px;
 }
 
-/* Barra superior */
-.ventana-barra {
+/* --- Grosor de las piezas ---
+   Dos caras que salen hacia atrás desde el canto derecho y el de arriba (las que se ven
+   desde este ángulo). --g es el grosor y --g-color su color; cada pieza pone los suyos.
+   Van un poco hacia adentro de las esquinas para no asomar en los bordes redondeados. */
+.pc3d-tapa, .pc3d-tarjeta, .pc3d-panel, .pc3d-celular { transform-style: preserve-3d; }
+.grosor { position: absolute; pointer-events: none; background: var(--g-color, #333); }
+.grosor-der {
+  top: 8px; bottom: 8px; right: 0;
+  width: var(--g, 6px);
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+.grosor-arriba {
+  left: 8px; right: 8px; top: 0;
+  height: var(--g, 6px);
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+  box-shadow: inset 0 0 0 99px rgba(255, 255, 255, 0.12);   /* la cara de arriba recibe más luz */
+}
+
+/* --- Mini tienda que aparece en las pantallas --- */
+.mini-nav {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.6rem 0.9rem;
-  background: var(--gris-oscuro);
-  border-bottom: 1px solid rgba(207, 204, 205, 0.12);
+  gap: 10px;
+  padding: 8px 12px;
+  background: #0c0b0d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-.puntos { display: flex; gap: 6px; }
-.puntos i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--gris-claro);
-  opacity: 0.35;
-}
-.puntos i:first-child { background: var(--acento); opacity: 1; }
-
-/* Pestañas */
-.pestanas { display: flex; gap: 0.25rem; overflow-x: auto; }
-.pestana {
-  padding: 0.3rem 0.7rem;
-  background: transparent;
-  color: var(--texto-suave);
-  border: none;
+.mini-logo { font-weight: 700; letter-spacing: 0.1em; font-size: 10px; margin-right: auto; }
+.mini-nav i { width: 28px; height: 4px; border-radius: 2px; background: rgba(243, 238, 239, 0.25); }
+.mini-nav b { padding: 3px 8px; border-radius: 4px; background: var(--acento); font-size: 9px; }
+.mini-sitio { padding: 12px; }
+.mini-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
   border-radius: 8px;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  background: radial-gradient(circle at 80% 30%, rgba(161, 23, 53, 0.55), transparent 60%), #1d1b1f;
 }
-.pestana:hover { background: rgba(243, 238, 239, 0.08); color: var(--texto); }
-.pestana.activa { background: rgba(161, 23, 53, 0.35); color: var(--texto); }
+.mini-hero strong { display: block; font-size: 15px; line-height: 1.15; margin-bottom: 6px; }
+.mini-hero p { color: var(--texto-suave); font-size: 9px; margin-bottom: 8px; }
+.mini-boton { display: inline-block; padding: 4px 10px; border-radius: 4px; background: var(--acento); font-size: 9px; }
+.mini-foto {
+  height: 80px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 38%, var(--acento-claro) 0 14px, transparent 15px),
+    linear-gradient(160deg, #4a1220, #1a0a0e);
+  box-shadow: 0 6px 18px rgba(161, 23, 53, 0.4);
+}
+.mini-titulo { margin: 14px 0 8px; font-weight: 700; font-size: 12px; text-align: center; }
+.mini-productos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mini-producto { padding: 8px; border-radius: 6px; background: #f3eeef; color: #1a1a1a; }
+.mini-producto em { display: block; height: 4px; width: 70%; margin: 6px 0 4px; border-radius: 2px; background: #cfcccd; }
+.mini-producto b { font-size: 10px; }
+.mini-img { display: block; height: 52px; border-radius: 4px; background: #e6e1e2 no-repeat center; }
+/* Tres "productos" dibujados con degradados: camiseta, pantalón y bolso */
+.mini-img-1 { background-image: linear-gradient(#d8d2c8, #d8d2c8), linear-gradient(#d8d2c8, #d8d2c8); background-size: 22px 30px, 40px 10px; background-position: center 14px, center 10px; }
+.mini-img-2 { background-image: linear-gradient(90deg, #2b2a2e 0 45%, transparent 45% 55%, #2b2a2e 55%), linear-gradient(#2b2a2e, #2b2a2e); background-size: 26px 30px, 26px 8px; background-position: center 18px, center 10px; }
+.mini-img-3 { background-image: radial-gradient(circle at 50% 100%, transparent 7px, #b8875a 8px 10px, transparent 11px), linear-gradient(#c99a6b, #c99a6b); background-size: 30px 14px, 30px 24px; background-position: center 6px, center 20px; }
+.mini-banda { margin-top: 12px; padding: 8px; border-radius: 6px; background: var(--vino-oscuro); text-align: center; font-size: 9px; }
 
-/* Zona donde se escribe el código */
-.codigo {
-  padding: 1.1rem 1rem 1.3rem;
-  min-height: 17.5rem;   /* alto fijo: así la ventana no crece mientras se escribe */
-  overflow-x: auto;
+/* Desplazamiento automático: baja, se queda un rato, y vuelve a subir */
+.pc3d-desliza { animation: pc3d-desliza 9s ease-in-out infinite; }
+.pc3d-desliza-lento { animation-duration: 12s; animation-delay: -4s; }
+.pc3d-desliza-celular { animation-duration: 7s; animation-delay: -2s; }
+@keyframes pc3d-desliza {
+  0%, 20%   { translate: 0 0; }
+  45%, 70%  { translate: 0 -38%; }
+  95%, 100% { translate: 0 0; }
+}
+
+/* --- Tarjetas y paneles flotantes (vidrio oscuro con borde vino) --- */
+.flota { animation: pc3d-flota 5s ease-in-out infinite alternate; animation-delay: var(--retraso, 0s); }
+@keyframes pc3d-flota {
+  from { translate: 0 -7px; }
+  to   { translate: 0 7px; }
+}
+.pc3d-tarjeta,
+.pc3d-panel {
+  border-radius: 10px;
+  background: rgba(26, 22, 26, 0.82);
+  border: 1px solid rgba(232, 112, 138, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(161, 23, 53, 0.3);
+  /* Sin overflow: hidden ni backdrop-filter: cualquiera de los dos obliga al navegador
+     a "aplanar" la pieza y se perdería su grosor 3D */
+  --g: 5px;
+  --g-color: #4a1826;
+}
+.pc3d-metricas {
+  left: -90px; top: 20px;
+  display: grid;
+  gap: 12px;
+  transform: translateZ(140px);
+}
+.pc3d-tarjeta { position: relative; width: 130px; padding: 8px 12px; }
+.pc3d-tarjeta span { display: block; color: var(--texto-suave); font-size: 11px; }
+.pc3d-tarjeta strong { font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+.pc3d-panel-barra { display: flex; gap: 4px; padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.pc3d-panel-barra i { width: 6px; height: 6px; border-radius: 50%; background: rgba(243, 238, 239, 0.3); }
+.pc3d-panel-barra i:first-child { background: var(--acento-claro); }
+
+.pc3d-codigo {
+  right: 10px; top: -80px;
+  width: 200px;
+  padding-bottom: 8px;
+  transform: translateZ(-120px);
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 10px;
   line-height: 1.7;
-  white-space: pre;      /* respeta los espacios y la sangría del código */
-  counter-reset: linea;  /* empieza el contador de números de línea */
+  white-space: pre;
 }
-.linea { display: block; counter-increment: linea; }
-/* El número de cada línea, generado solo con CSS */
-.linea::before {
-  content: counter(linea);
-  display: inline-block;
-  width: 1.6em;
-  margin-right: 1.2em;
-  text-align: right;
-  color: var(--texto-suave);
-  opacity: 0.4;
-  user-select: none;
+/* Cada línea "se escribe" de izquierda a derecha, una tras otra, y el ciclo se repite */
+.pc3d-linea {
+  padding: 0 10px;
+  animation: pc3d-escribe 7s steps(16) infinite;
+  animation-delay: calc(var(--n) * 0.5s);
+}
+@keyframes pc3d-escribe {
+  0%       { clip-path: inset(0 100% 0 0); }
+  12%, 85% { clip-path: inset(0 0 0 0); }
+  100%     { clip-path: inset(0 100% 0 0); }
+}
+.t-p   { color: var(--texto-suave); }
+.t-tx  { color: var(--texto); }
+.t-tag { color: var(--acento-claro); }
+.t-str { color: var(--rosa-suave); }
+
+.pc3d-ventana {
+  right: -60px; top: 130px;
+  width: 210px;
+  transform: translateZ(40px);   /* mismo ángulo que el portátil */
+}
+.pc3d-ventana-vista { height: 140px; overflow: hidden; font-size: 8px; border-radius: 0 0 10px 10px; }
+.pc3d-ventana-vista .mini-hero strong { font-size: 11px; }
+
+.pc3d-snippet {
+  left: -190px; top: 300px;
+  width: 170px;
+  transform: translateZ(220px);
+}
+.pc3d-barras { display: grid; gap: 6px; padding: 10px; }
+.pc3d-barras i { height: 5px; border-radius: 3px; background: rgba(232, 112, 138, 0.55); }
+.pc3d-barras i:nth-child(2) { width: 70%; background: rgba(243, 238, 239, 0.3); }
+.pc3d-barras i:nth-child(3) { width: 85%; }
+.pc3d-barras i:nth-child(4) { width: 50%; background: rgba(243, 238, 239, 0.3); }
+
+.pc3d-celular {
+  left: 400px; top: 250px;
+  width: 92px; height: 176px;
+  padding: 6px;
+  transform: translateZ(360px) rotateX(6deg);   /* mismo ángulo que el portátil, un poco echado atrás */
+  border-radius: 16px;
+  --g: 8px;
+  --g-color: #2c2a2f;
+  background: linear-gradient(160deg, #4a484d, #141316);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(161, 23, 53, 0.4);
+}
+.pc3d-celular-pantalla { height: 100%; overflow: hidden; border-radius: 11px; background: #121114; font-size: 6px; }
+.pc3d-celular .mini-sitio { padding: 6px; }
+.pc3d-celular .mini-hero { grid-template-columns: 1fr; padding: 8px; }
+.pc3d-celular .mini-hero strong { font-size: 9px; }
+.pc3d-celular .mini-foto { height: 40px; }
+.pc3d-celular .mini-productos { grid-template-columns: 1fr 1fr; gap: 5px; }
+.pc3d-celular .mini-img { height: 30px; }
+
+/* --- Tamaño según la pantalla --- */
+@media (max-width: 1400px) { .pc3d-escena { --escala: 0.7; } }
+@media (max-width: 1100px) { .pc3d-escena { --escala: 0.6; } }
+@media (max-width: 900px)  { .pc3d-escena { --escala: 0.65; } }
+/* En celular: más pequeño y corrido a la izquierda, porque el celular y los paneles
+   de la derecha sobresalen más que los de la izquierda */
+@media (max-width: 600px)  {
+  .pc3d-escena { --escala: 0.38; margin-bottom: 5rem; }
+  .pc3d-escala { translate: -85px 0; }
 }
 
-/* Colores del código */
-.t-p    { color: var(--texto-suave); }
-.t-tx   { color: var(--texto); }
-.t-tag  { color: var(--acento-claro); }
-.t-attr { color: var(--texto); }
-.t-str  { color: var(--rosa-suave); }
-.t-com  { color: var(--texto-suave); opacity: 0.6; font-style: italic; }
-
-/* ---------- LETRAS ANIMADAS ---------- */
-/* Cada letra aparece "cayendo" desde arriba, grande y con un destello rojo vino
-   que se apaga al asentarse */
-.letra {
-  display: inline-block;   /* hace falta para que transform funcione sobre un <span> */
-  animation: letra-entra 0.4s ease-out;
-}
-@keyframes letra-entra {
-  0%   { opacity: 0; transform: translateY(6px) scale(1.5); text-shadow: 0 0 12px var(--acento-claro); }
-  100% { opacity: 1; transform: translateY(0) scale(1); text-shadow: 0 0 0 transparent; }
-}
-
-/* ---------- CURSOR PARPADEANTE ---------- */
-.cursor {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: var(--acento-claro);
-  animation: parpadeo 1s steps(1) infinite;   /* steps(1): salta, no se desvanece */
-}
-@keyframes parpadeo { 50% { opacity: 0; } }
-
-/* ---------- ADAPTACIÓN A CELULAR ---------- */
-@media (max-width: 900px) {
-  .hero-interior { grid-template-columns: 1fr; }   /* una sola columna: texto arriba, ventana abajo */
-}
-@media (max-width: 520px) {
-  .puntos { display: none; }
-  .codigo { font-size: 0.75rem; }
-}
-
-/* ---------- MOVIMIENTO REDUCIDO ---------- */
+/* --- Movimiento reducido: el PC queda quieto --- */
 @media (prefers-reduced-motion: reduce) {
-  .hero-visual,
-  .letra,
-  .cursor { animation: none; }
-  .ventana-codigo { transition: none; }
+  .pc3d-escena,
+  .pc3d-desliza,
+  .flota,
+  .pc3d-linea { animation: none; }
+  .pc3d { transition: none; }
 }
 
 

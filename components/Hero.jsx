@@ -1,35 +1,43 @@
-// HERO: la primera pantalla.
+// HERO: la primera pantalla. Texto a la izquierda y el PC 3D animado a la derecha.
 // No lleva "use client": es un componente de servidor (HTML fijo, sin interacción).
-// La parte animada vive en <VentanaCodigo />, que sí corre en el navegador.
-import VentanaCodigo from "./VentanaCodigo";
+// La parte animada vive en <PC3D />, que sí corre en el navegador.
+import PC3D from "./PC3D";
 
 export default function Hero() {
   return (
     <section className="hero" id="inicio">
       <div className="contenedor hero-interior">
 
-        <div className="hero-contenido">
-          <p className="hero-lema">Desarrollamos soluciones, construimos futuro</p>
-
+        <div className="hero-texto">
           {/* Solo debe haber UN h1 por página */}
           <h1>
-            Tu negocio merece una presencia digital{" "}
-            <span className="resaltado">extraordinaria</span>
+            Transformamos tus ideas en{" "}
+            <span className="hero-brillo">sitios web que venden</span>
           </h1>
 
           <p className="hero-descripcion">
-            Creamos páginas web modernas, rápidas y funcionales para empresas y
-            emprendedores que quieren crecer, destacar y aprovechar las
-            oportunidades del mundo digital.
+            Desarrollo web profesional, optimizado para conversión, velocidad y
+            SEO. Creamos la presencia digital que tu negocio necesita.
           </p>
 
           <div className="hero-botones">
-            <a href="#contacto" className="boton">Quiero mi página web</a>
-            <a href="#sobre-mi" className="boton boton-secundario">Conoce al desarrollador</a>
+            <a href="#contacto" className="boton">
+              Crear mi página web <span aria-hidden="true">→</span>
+            </a>
+            <a href="#proyectos" className="boton boton-secundario">Ver portafolio</a>
           </div>
+
+          <ul className="hero-datos">
+            <li>
+              <span className="hero-estrellas" aria-label="5 estrellas">★★★★★</span>
+              +100 proyectos entregados
+            </li>
+            <li>100% velocidad optimizada</li>
+            <li>Soporte 24/7</li>
+          </ul>
         </div>
 
-        <VentanaCodigo />
+        <PC3D />
       </div>
     </section>
   );
