@@ -1,6 +1,7 @@
 // HERO: la primera pantalla. Texto a la izquierda y el PC 3D animado a la derecha.
 // No lleva "use client": es un componente de servidor (HTML fijo, sin interacción).
 // La parte animada vive en <PC3D />, que sí corre en el navegador.
+import Link from "next/link";
 import PC3D from "./PC3D";
 
 export default function Hero() {
@@ -21,9 +22,9 @@ export default function Hero() {
           </p>
 
           <div className="hero-botones">
-            <a href="#contacto" className="boton">
-              Crear mi página web <span aria-hidden="true">→</span>
-            </a>
+            <Link href="/cotizador" className="boton">
+              Cotizar <span aria-hidden="true">→</span>
+            </Link>
             <a href="#proyectos" className="boton boton-secundario">Ver portafolio</a>
           </div>
 

@@ -127,19 +127,6 @@ export default function Contacto() {
     return () => document.removeEventListener("click", alHacerClic);
   }, []);
 
-  // Si viene del chat de Tanix (/asistente), el servicio elegido queda guardado en el navegador
-  useEffect(() => {
-    const espera = setTimeout(() => {
-      try {
-        const servicio = sessionStorage.getItem("servicio-interes");
-        if (!servicio) return;
-        sessionStorage.removeItem("servicio-interes");
-        setDatos((anterior) => ({ ...anterior, servicio }));
-      } catch {}
-    });
-    return () => clearTimeout(espera);
-  }, []);
-
   // ----- ENVIAR -----
   // "async": la función puede esperar (await) la respuesta del servidor sin congelar la página
   async function enviar(por, evento) {

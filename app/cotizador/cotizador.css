@@ -1,0 +1,196 @@
+/* COTIZADOR (/cotizador): fondo beige y blanco con el vinotinto de la marca.
+   Todo empieza por .cot para no afectar el resto del sitio. */
+.cot {
+  --vino: #701f36;
+  --tinta: #2b1d21;
+  --tinta-suave: #66565a;
+  --borde: #e2d5c3;
+  padding: 7.5rem 0 4rem;
+  background: #f6efe3;
+  color: var(--tinta);
+}
+.cot h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; color: var(--vino); }
+.cot h2 { margin-bottom: 1.2rem; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; scroll-margin-top: 6.5rem; outline: none; }
+.cot h3 { font-size: 1.1rem; }
+.cot-intro { margin: 0.6rem 0 2rem; font-size: 1.1rem; color: var(--tinta-suave); }
+.cot-suave { margin-bottom: 0.8rem; color: var(--tinta-suave); font-size: 0.92rem; }
+.cot button, .cot input, .cot select, .cot textarea { font: inherit; color: inherit; }
+.cot button { cursor: pointer; }
+.cot button:disabled { cursor: not-allowed; }
+.cot :focus-visible { outline: 3px solid var(--vino); outline-offset: 2px; }
+.cot .boton { border: 0; color: #1a1406; font-weight: 700; box-shadow: none; }
+.cot .boton-whatsapp { color: #fff; }
+
+/* Dos columnas: configurador y resumen fijo */
+.cot-columnas { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 2rem; align-items: start; }
+.cot-lateral {
+  position: sticky; top: 6.2rem;
+  max-height: calc(100dvh - 12.2rem); overflow-y: auto; /* deja libre abajo el botón de WhatsApp */
+  padding: 1.4rem; border: 1px solid var(--borde); border-radius: 16px; background: #fff;
+}
+.cot-lateral h2 { margin-bottom: 0.6rem; font-size: 1.25rem; color: var(--vino); }
+.cot-movil { display: none; }
+
+/* Progreso */
+.cot-progreso { display: flex; gap: 0.35rem; margin-bottom: 1.2rem; list-style: none; }
+.cot-progreso li { flex: 1; min-width: 0; }
+.cot-progreso button {
+  display: block; width: 100%; padding: 0.5rem 0 0; border: 0; border-top: 5px solid var(--borde); background: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: 0.78rem; color: var(--tinta-suave);
+  transition: border-color 0.3s ease;
+}
+.cot-progreso .hecha button, .cot-progreso .actual button { border-color: var(--vino); }
+.cot-progreso .actual button { font-weight: 700; color: var(--vino); }
+
+.cot-etapa { animation: cot-entra 0.3s ease; }
+@keyframes cot-entra { from { opacity: 0; transform: translateY(10px); } }
+
+/* Tarjetas */
+.cot-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.9rem; }
+.cot-tarjeta {
+  position: relative; display: flex; flex-direction: column; gap: 0.45rem; width: 100%; height: 100%;
+  padding: 1.1rem; border: 2px solid var(--borde); border-radius: 14px; background: #fff; text-align: left; overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.cot-tarjeta:not(:disabled):hover { border-color: #b98593; transform: translateY(-2px); }
+.cot-tarjeta[aria-pressed="true"] { border-color: var(--vino); background: #fdf5f1; box-shadow: 0 6px 18px rgba(112, 31, 54, 0.14); }
+.cot-tarjeta strong { font-size: 1.05rem; line-height: 1.25; }
+.cot-tarjeta > span:not(.cot-visto, .cot-circulo, .cot-estilo) { font-size: 0.92rem; line-height: 1.45; }
+.cot-tarjeta small, .cot-pregunta small { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--tinta-suave); }
+.cot-tarjeta ul { padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.5; }
+.cot small.cot-motivo { color: var(--vino); }
+.cot-precio { margin-top: auto; padding-top: 0.4rem; font-size: 0.92rem; color: var(--vino); }
+.con-foto img { width: calc(100% + 2.2rem); max-width: none; height: 115px; margin: -1.1rem -1.1rem 0.3rem; object-fit: cover; }
+.cot-nose img { object-fit: contain; padding-top: 0.5rem; background: var(--vino); }
+.cot-visto {
+  position: absolute; top: 0.6rem; right: 0.6rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem;
+  border-radius: 50%; background: var(--vino); color: #fff; scale: 0; transition: scale 0.25s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+[aria-pressed="true"] > .cot-visto { scale: 1; }
+.cot-icono { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cot-visto .cot-icono { width: 1rem; height: 1rem; stroke-width: 3; }
+.cot-circulo { display: grid; place-items: center; flex: none; width: 2.7rem; height: 2.7rem; border-radius: 12px; background: #f3e3e0; color: var(--vino); }
+.cot-circulo.chico { width: 2.2rem; height: 2.2rem; }
+.cot-funcion { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Grupos de funciones (acordeón) */
+.cot-grupo { margin-top: 0.7rem; border: 1px solid var(--borde); border-radius: 14px; background: #fbf7ef; }
+.cot-grupo h3 button { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.8rem 1rem; border: 0; background: none; font-weight: 700; text-align: left; }
+.cot-grupo h3 button::after { content: "+"; margin-left: auto; font-size: 1.5rem; line-height: 1; color: var(--vino); }
+.cot-grupo h3 button[aria-expanded="true"]::after { content: "−"; }
+.cot-grupo h3 small { font-size: 0.8rem; font-weight: 400; color: var(--vino); }
+.cot-grupo > .cot-rejilla { padding: 0.3rem 1rem 1rem; animation: cot-entra 0.25s ease; }
+
+/* Fichas, paneles y preguntas */
+.cot-fichas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+.cot-fichas button, .cot-sino button {
+  min-height: 2.75rem; padding: 0.5rem 1rem; border: 2px solid var(--borde); border-radius: 999px; background: #fff; transition: background 0.2s ease, border-color 0.2s ease;
+}
+.cot-fichas button:hover, .cot-sino button:hover { border-color: #b98593; }
+.cot-fichas [aria-pressed="true"], .cot-sino [aria-pressed="true"] { border-color: var(--vino); background: var(--vino); color: #fff !important; }
+.cot-sino { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
+.cot-panel { margin: 1.2rem 0; padding: 1.2rem; border: 1px solid var(--borde); border-radius: 14px; background: #fff; }
+.cot-panel h3 { margin-bottom: 0.8rem; }
+.cot-pregunta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; }
+.cot-pregunta + .cot-pregunta { border-top: 1px solid var(--borde); }
+.cot-pregunta > span { flex: 1; }
+.cot-pregunta .cot-sino { margin: 0; }
+.cot-pregunta > input { flex: 1; }
+.cot-contador { display: flex; }
+.cot-contador button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--borde); background: #f6efe3; font-size: 1.2rem; }
+.cot-contador button:first-child { border-radius: 10px 0 0 10px; }
+.cot-contador button:last-child { border-radius: 0 10px 10px 0; }
+.cot-contador button:disabled { opacity: 0.45; }
+.cot-contador input { width: 3.8rem; border: 1px solid var(--borde); border-inline: 0; background: #fff; text-align: center; appearance: textfield; }
+.cot-contador input::-webkit-inner-spin-button { display: none; }
+.cot-campo { display: grid; align-content: start; gap: 0.35rem; margin: 0.8rem 0; font-weight: 600; }
+.cot-campo input, .cot-campo textarea, .cot-pregunta > input, .cot-pregunta select {
+  width: 100%; min-height: 2.75rem; padding: 0.6rem 0.8rem; border: 1px solid #b9a893; border-radius: 10px; background: #fff; font-weight: 400;
+}
+.cot-pregunta select { width: auto; }
+.cot ::placeholder { color: #7a6a6d; opacity: 1; }
+.cot [aria-invalid="true"] { border-color: #b3261e; }
+.cot-error { font-size: 0.85rem; font-weight: 400; color: #b3261e; }
+.cot-formulario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.cot-nota { margin: 0.8rem 0; padding: 0.8rem 1rem; border-radius: 10px; background: #fbe9c0; font-size: 0.92rem; line-height: 1.45; }
+.cot-recomendacion { display: flex; gap: 1rem; margin: 1rem 0; padding: 1.2rem; border-radius: 14px; background: #f3e3e0; line-height: 1.5; }
+.cot-recomendacion img { flex: none; align-self: flex-start; object-fit: contain; }
+.cot-recomendacion ul { margin: 0.6rem 0 1rem; padding-left: 1.2rem; }
+.cot-recomendacion .boton { margin-top: 0.6rem; }
+div.cot-recomendacion:has(> p) { flex-direction: column; }
+
+/* Sección o página: dibujitos */
+.cot-comparar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; font-size: 0.92rem; line-height: 1.45; }
+.cot-dibujo { display: flex; gap: 0.4rem; height: 96px; margin-bottom: 0.6rem; }
+.cot-dibujo i { flex: 1; border-radius: 6px; background: #d9b9bf; }
+.cot-dibujo.una { flex-direction: column; width: 84px; padding: 0.4rem; border: 2px solid var(--vino); border-radius: 10px; }
+.cot-dibujo.varias { width: 200px; max-width: 100%; }
+.cot-dibujo.varias i { border: 2px solid var(--vino); border-top-width: 14px; background: #fff; }
+
+/* Muestras de estilo: una mini página con los colores de cada uno */
+.cot-estilo { display: grid; grid-template-columns: 2fr 1fr; gap: 0.4rem; height: 105px; padding: 0.7rem; border: 1px solid var(--borde); border-radius: 10px; background: var(--a); }
+.cot-estilo i { border-radius: 4px; background: var(--c); }
+.cot-estilo i:first-child { background: var(--b); }
+.cot-estilo i:last-child { width: 60%; height: 60%; background: var(--b); }
+.cot-estilo.minimalista { grid-template-columns: 1fr; padding: 1.1rem 2.2rem; }
+.cot-estilo.minimalista i { height: 5px; }
+.cot-estilo.elegante i { border-radius: 0; }
+.cot-estilo.creativo i { border-radius: 50% 20% 50% 20%; }
+.cot-estilo.tecnologico i:first-child { box-shadow: 0 0 14px var(--b); }
+
+.cot-diferencias { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.5rem; font-size: 0.9rem; }
+.cot-diferencias dt { font-weight: 700; color: var(--vino); }
+
+/* Botones y navegación */
+.cot-boton2 { min-height: 2.75rem; padding: 0.6rem 1.2rem; border: 2px solid var(--vino); border-radius: 999px; background: none; color: var(--vino) !important; font-weight: 700; }
+.cot-boton2:hover { background: #f3e3e0; }
+.cot-enlace { padding: 0.6rem 0; border: 0; background: none; color: var(--vino) !important; text-decoration: underline; text-underline-offset: 3px; }
+.cot-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin: 1rem 0; }
+.cot-acciones .boton { margin: 0; }
+.cot-aviso { visibility: hidden; min-height: 3rem; margin-top: 1rem; padding: 0.7rem 1rem; border-radius: 10px; background: #fbe9c0; font-size: 0.92rem; }
+.cot-aviso.visible { visibility: visible; position: sticky; bottom: 1rem; z-index: 5; box-shadow: 0 6px 20px rgba(43, 29, 33, 0.2); }
+.cot-navegar { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+.cot-navegar .boton { margin-left: auto; }
+
+/* Resumen */
+.cot-res-tipo { margin-bottom: 0.8rem; line-height: 1.4; }
+.cot-res-lista { list-style: none; font-size: 0.9rem; }
+.cot-res-lista li { display: grid; grid-template-columns: 1fr auto 1.8rem; align-items: start; gap: 0.4rem; padding: 0.5rem 0; border-bottom: 1px solid var(--borde); line-height: 1.35; animation: cot-entra 0.25s ease; }
+.cot-res-lista small { display: block; font-size: 0.78rem; color: var(--tinta-suave); }
+.cot-res-precio { max-width: 7.2rem; text-align: right; }
+.cot-res-lista button { width: 1.8rem; height: 1.8rem; border: 0; border-radius: 50%; background: #f3e3e0; color: var(--vino); line-height: 1; }
+.cot-res-incluido { padding: 0.6rem 0; border-bottom: 1px solid var(--borde); font-size: 0.88rem; line-height: 1.45; }
+.cot-res-incluido summary { cursor: pointer; color: var(--vino); }
+.cot-res-totales { margin: 0.9rem 0; font-size: 0.9rem; }
+.cot-res-totales > p { font-weight: 700; }
+.cot-res-totales div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; line-height: 1.35; }
+.cot-res-totales dd { text-align: right; font-weight: 600; }
+.cot-res-totales small { display: block; color: var(--tinta-suave); }
+.cot-res-totales .principal { padding: 0.8rem; border-radius: 10px; background: var(--vino); color: #fff; }
+.cot-res-totales .principal small { color: #f0d9d3; }
+.cot-res-totales .principal dd { font-size: 1.1rem; font-weight: 800; }
+
+@media (max-width: 1000px) {
+  .cot { padding-bottom: 7rem; }
+  .cot-columnas { grid-template-columns: minmax(0, 1fr); }
+  .cot-lateral { display: none; }
+  .cot-movil { position: fixed; inset: auto 0 0; z-index: 150; display: block; border-radius: 16px 16px 0 0; background: #fff; box-shadow: 0 -6px 24px rgba(43, 29, 33, 0.25); }
+  .cot-movil summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; padding: 0.7rem 1.1rem; cursor: pointer; border-radius: 16px 16px 0 0; background: var(--vino); color: #fff; }
+  .cot-movil summary::after { content: "▲"; font-size: 0.8rem; }
+  .cot-movil[open] summary::after { content: "▼"; }
+  .cot-movil summary strong { margin-left: auto; text-align: right; }
+  .cot-movil > div { max-height: 60dvh; padding: 1rem 1.1rem; overflow-y: auto; }
+  .cot-aviso.visible { bottom: 4.4rem; }
+  body:has(.cot) .whatsapp-flotante { display: none; }  /* en la última etapa hay un botón de WhatsApp */
+  .cot-progreso button { font-size: 0; }  /* el nombre va en "Etapa 2 de 8: ..." */
+}
+@media (max-width: 560px) {
+  .cot-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .cot-formulario { grid-template-columns: minmax(0, 1fr); }
+  .cot-pregunta { flex-wrap: wrap; }
+  .cot-pregunta > span { flex-basis: 100%; }
+  .cot-navegar { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cot *, .cot { animation: none !important; transition: none !important; }
+}

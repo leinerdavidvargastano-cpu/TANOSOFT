@@ -2,6 +2,7 @@
 // Corre en el navegador: usa estado (menú abierto, scroll, enlace activo).
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import JuegoBarra from "./JuegoBarra";
 
 // Los enlaces del menú. Cada href="#algo" apunta a una sección con ese id.
@@ -105,7 +106,8 @@ export default function Navbar({ prefijo = "", activoInicial = "" }) {
             </li>
           ))}
           <li>
-            <a href={`${prefijo}#contacto`} className="boton" onClick={cerrar}>Crear mi página web</a>
+            {/* El botón amarillo abre el cotizador */}
+            <Link href="/cotizador" className="boton" onClick={cerrar}>Cotizar</Link>
           </li>
         </ul>
 

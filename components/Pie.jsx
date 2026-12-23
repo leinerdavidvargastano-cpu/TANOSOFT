@@ -41,7 +41,8 @@ export default function Pie({ prefijo = "" }) {
               {ENLACES.map((e) => (
                 <li key={e.href}><a href={prefijo + e.href}>{e.texto}</a></li>
               ))}
-              <li><Link href="/asistente">Chat con Tanix</Link></li>
+              <li><Link href="/cotizador">Cotiza tu proyecto</Link></li>
+              <li><Link href="/chat">Chat en vivo</Link></li>
             </ul>
           </nav>
         </div>

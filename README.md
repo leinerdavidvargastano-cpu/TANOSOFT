@@ -53,6 +53,32 @@ Algunas de las tecnologías con las que podemos trabajar incluyen:
 
 *La selección tecnológica depende de los requisitos de cada solución.*
 
+## 🧮 Cotizador (`/cotizador`)
+
+El cliente arma su proyecto, ve el precio y descarga la cotización en PDF. No hay servidor ni se guardan cotizaciones.
+
+**Cambiar servicios y precios:** todo está en `datos/cotizador.js`, en pesos y sin puntos (`459000`).
+
+- `min` y `max`: el precio. Si son distintos, se muestra un rango.
+- `evaluar: true`: no suma nada y muestra "Requiere evaluación técnica".
+- `activo: false`: oculta la funcionalidad.
+- `requiere`: lo que se agrega solo porque hace falta. `incompatible`: lo que reemplaza.
+- `PRECIOS_DE_EJEMPLO`: ponlo en `false` cuando los precios sean los definitivos. Quita el aviso de la página y del PDF.
+
+| Archivo | Qué hace |
+|---|---|
+| `datos/cotizador.js` | Servicios, precios, planes y reglas de recomendación |
+| `lib/cotizador/precios.js` | Calcula precios, dependencias y etapas |
+| `lib/cotizador/recomendaciones.js` | Recomienda según lo que cuenta el cliente |
+| `lib/cotizador/documento.js` | PDF y mensaje de WhatsApp |
+| `components/cotizador/` | Pantallas y resumen |
+
+Después de cambiar precios o dependencias, corre las pruebas: `npm test`
+
+## 💬 Chat en vivo (`/chat` y `/panel`)
+
+Las personas entran con su cuenta de Google y escriben en `/chat`; TANOSOFT contesta en `/panel`. Las cuentas y los mensajes se guardan en Supabase. Los pasos para conectarlo están en [supabase/GUIA.md](supabase/GUIA.md), y las reglas de quién puede ver qué, en `supabase/chat.sql`.
+
 ## ▶️ Cómo correr el proyecto
 
 Hecho con **Next.js + React**. Necesitas [Node.js](https://nodejs.org) instalado.

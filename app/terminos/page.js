@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 // Fecha de la última actualización: cámbiala cada vez que modifiques el texto
-const ACTUALIZADO = "11 de diciembre de 2026";
+const ACTUALIZADO = "23 de diciembre de 2026";
 
 export default function Terminos() {
   const { correo } = CONFIG.contacto;
@@ -78,10 +78,19 @@ export default function Terminos() {
             )}
           </p>
 
+          <p>
+            Para usar el chat en vivo debes entrar con tu cuenta de Google y completar tu registro.
+            Google nos comparte tu nombre, tu correo y tu foto de perfil; nunca tu clave. Guardamos esos
+            datos, tu WhatsApp y los mensajes de la conversación, y los usamos solo para atenderte. La información se almacena en Supabase, nuestro proveedor de base de
+            datos, cuyos servidores pueden estar fuera de Colombia. Puedes pedir en cualquier momento
+            que eliminemos tu cuenta y tus mensajes.
+          </p>
+
           <h2>7. Almacenamiento en tu navegador</h2>
           <p>
             El sitio guarda en tu navegador un pequeño registro de que aceptaste estos términos, para
-            no volver a mostrarte el aviso. No usamos ese registro para rastrearte ni para publicidad.
+            no volver a mostrarte el aviso. También guarda tu sesión del chat y lo que elijas en el
+            cotizador, para que puedas continuar después. No usamos esa información para rastrearte ni para publicidad.
           </p>
 
           <h2>8. Enlaces externos</h2>

@@ -1,0 +1,56 @@
+/* CHAT EN VIVO (/chat) y PANEL (/panel). La ventana, las burbujas y el campo de texto
+   usan los estilos .asistente-* y .mensaje-* de globals.css */
+
+/* Entrar con Google y completar el registro */
+.acceso { align-self: center; max-width: 480px; width: 100%; }
+.panel-pagina .acceso { margin: 0 auto; }
+.acceso h2 { font-size: 1.35rem; }
+.acceso > p { line-height: 1.5; }
+.acceso-cuenta { overflow-wrap: anywhere; }
+.acceso-otra-app { padding: 0.8rem 1rem; border-left: 3px solid var(--cta); background: rgba(0, 0, 0, 0.35); }
+.acceso .boton { font: inherit; font-weight: 700; text-align: center; }
+.boton-google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 3rem; background: #fff; color: #1f1f1f; box-shadow: none; }
+.boton-google:hover { background: #f1f1f1; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4); }
+.campo label.acceso-acepta { display: flex; align-items: flex-start; gap: 0.6rem; font-weight: 400; line-height: 1.45; cursor: pointer; }
+.campo .acceso-acepta input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; padding: 0; accent-color: var(--rojo-vino); }
+.acceso-acepta a { color: var(--texto); }
+
+/* Detalles de la conversación */
+.chat-aviso { display: grid; justify-items: center; align-content: center; gap: 1rem; flex: 1; padding: 2.5rem 1rem; text-align: center; color: var(--texto-suave); }
+.chat-vacio { margin: auto; padding: 1rem; max-width: 36ch; text-align: center; line-height: 1.5; color: var(--texto-suave); }
+.chat-texto { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mensaje-burbuja time { display: block; margin-top: 0.25rem; font-size: 0.72rem; opacity: 0.8; }
+.chat-error { padding: 0 1rem; font-size: 0.88rem; color: var(--rosa-suave); }
+.chat-sub { display: block; font-size: 0.8rem; color: var(--rosa-suave); overflow-wrap: anywhere; }
+.chat-sub a { color: inherit; }
+.chat-salir { flex: none; margin-left: auto; min-height: 2.5rem; padding: 0.3rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.chat-salir:hover { background: rgba(255, 255, 255, 0.12); }
+.chat-legal { padding: 0 1rem 0.7rem; font-size: 0.78rem; text-align: center; }
+.chat-legal a { color: var(--texto-suave); }
+
+/* Panel: personas a la izquierda, conversación a la derecha */
+.panel-pagina { padding-block: 2rem; min-height: 100dvh; }
+.panel-pagina h1 { margin-bottom: 1.2rem; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.panel { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem; }
+.panel .asistente-panel { height: max(420px, calc(100dvh - 11rem)); }
+.panel-buscar { padding: 0.8rem; }
+.panel-buscar input { width: 100%; min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid rgba(207, 204, 205, 0.25); border-radius: 999px; background: rgba(0, 0, 0, 0.4); color: var(--texto); font: inherit; font-size: 0.92rem; }
+.panel-personas { flex: 1; overflow-y: auto; list-style: none; scrollbar-width: thin; scrollbar-color: rgba(140, 38, 67, 0.75) transparent; }
+.panel-personas button { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.6rem; width: 100%; padding: 0.8rem 1rem; border: 0; border-bottom: 1px solid rgba(207, 204, 205, 0.1); background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.panel-personas button:hover, .panel-personas [aria-current="true"] { background: rgba(140, 38, 67, 0.35); }
+.panel-personas span { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; color: var(--texto-suave); }
+.panel-personas b { min-width: 1.5rem; padding: 0 0.4rem; border-radius: 999px; background: var(--cta); color: var(--texto-sobre-dorado); font-size: 0.8rem; line-height: 1.5rem; text-align: center; }
+.panel-enlace { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.panel-volver { display: none; margin: 0; }
+
+/* El panel ya es para contestar: sobra el botón flotante de WhatsApp. En el chat no debe tapar "Enviar" */
+body:has(.panel-pagina) .whatsapp-flotante { display: none; }
+@media (max-width: 900px) {
+  body:has(.asistente-panel) .whatsapp-flotante { display: none; }
+  .acceso { justify-self: center; }
+  /* En celular se ve una cosa a la vez: la lista o el chat */
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .panel-chat, .panel.con-chat > :first-child { display: none; }
+  .panel.con-chat .panel-chat { display: flex; }
+  .panel-volver { display: block; }
+}

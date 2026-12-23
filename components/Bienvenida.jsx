@@ -29,7 +29,7 @@ export default function Bienvenida() {
         </div>
 
         <p className="bienvenida-chat">
-          <Link href="/asistente" className="boton boton-secundario">Pregúntale a Tanix en el chat</Link>
+          <Link href="/chat" className="boton boton-secundario">Habla con nosotros en el chat</Link>
         </p>
       </div>
     </section>

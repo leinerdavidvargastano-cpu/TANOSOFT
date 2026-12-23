@@ -5,10 +5,12 @@
 // "export": permite que los componentes lo importen con  import { CONFIG } from "@/datos/config";
 
 export const CONFIG = {
-  // ---------- ASISTENTE VIRTUAL ----------
-  // El personaje del chat (página /asistente). Sus poses están en public/img/asistente/
-  asistente: {
-    nombre: "Tanix",
+  // ---------- CHAT EN VIVO ----------
+  // Páginas /chat (clientes) y /panel (tú). Los pasos están en supabase/GUIA.md
+  // Los dos datos son públicos. NUNCA pegues aquí la llave que empieza por "sb_secret_".
+  chat: {
+    url: "https://mnchxotjjgjldqzpclbq.supabase.co",    // ej: "https://abcdefgh.supabase.co"
+    llave: "sb_publishable_UMElyItaJk0lok5HTZnlKQ_12PS8nht",  // ej: "sb_publishable_..."
   },
 
   // ---------- CONTACTO ----------

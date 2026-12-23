@@ -16,7 +16,7 @@ export default function RootLayout({ children }) {
   return (
     // suppressHydrationWarning: el script de abajo agrega la clase "js" antes de que
     // React cargue; esto le dice a React que esa diferencia es intencional.
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Marca que hay JavaScript, antes de pintar la página.
             El CSS solo oculta los elementos .revelar si existe esta clase. */}

@@ -151,7 +151,7 @@ button:focus-visible {
   list-style: none;   /* quita los puntos de la lista */
 }
 
-/* :not(.boton) = todos los enlaces EXCEPTO el botón "Crear mi página web" */
+/* :not(.boton) = todos los enlaces EXCEPTO el botón "Cotizar" */
 .menu a:not(.boton) {
   text-decoration: none;
   color: var(--texto-suave);
@@ -190,6 +190,13 @@ button:focus-visible {
 
 
 /* ---------- BOTÓN HAMBURGUESA ---------- */
+/* Computadores angostos: el menú se aprieta para que quepan todos los enlaces */
+@media (min-width: 901px) and (max-width: 1150px) {
+  .menu { gap: 0.9rem; }
+  .menu a:not(.boton) { font-size: 0.85rem; }
+  .menu .boton { padding-inline: 0.9rem; font-size: 0.85rem; }
+}
+
 /* En computador está oculto; el @media de abajo lo muestra en pantallas pequeñas */
 .hamburguesa {
   display: none;

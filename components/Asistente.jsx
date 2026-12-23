@@ -69,7 +69,7 @@ function responder(tema) {
       return {
         pose: "cartel",
         texto: "El precio depende de lo que necesite tu proyecto. Cuéntanos tu idea y te enviamos una propuesta clara, sin compromiso.",
-        accion: { texto: "Pedir cotización", href: "/#contacto" },
+        accion: { texto: "Calcular el precio", href: "/cotizador" },
       };
     case "tiempos":
       return {
