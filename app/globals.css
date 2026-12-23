@@ -189,6 +189,9 @@ button:focus-visible {
 }
 
 
+/* Los dos botones del menú no se parten en dos líneas */
+.menu .boton { white-space: nowrap; }
+
 /* ---------- BOTÓN HAMBURGUESA ---------- */
 /* Computadores angostos: el menú se aprieta para que quepan todos los enlaces */
 @media (min-width: 901px) and (max-width: 1150px) {
@@ -256,7 +259,7 @@ button:focus-visible {
   }
 
   .menu li { border-bottom: 1px solid rgba(207, 204, 205, 0.08); }
-  .menu li:last-child { border-bottom: none; padding-top: 1rem; }
+  .menu li:has(.boton) { border-bottom: none; padding-top: 1rem; }
   .menu a:not(.boton) { display: block; padding: 0.9rem 0; }
   .menu .boton { display: block; text-align: center; }
 }

@@ -45,7 +45,7 @@ En **Project Settings → API Keys** están los dos datos. Ponlos en `datos/conf
 
 ## 6. Darte permiso para contestar
 
-1. Abre `http://localhost:3000/panel` y entra con la cuenta de Google de TANOSOFT. Te dirá que no tienes permiso: es normal.
+1. Abre `http://localhost:3000/panel` y entra con la cuenta de Google de TANOSOFT. Te llevará al chat, porque todavía no tienes permiso: es normal.
 2. En el **SQL Editor** de Supabase, corre esto con ese correo:
 
 ```sql
@@ -53,7 +53,7 @@ insert into public.administradores (id)
 select id from auth.users where email = 'TU-CORREO';
 ```
 
-3. Debe decir que se agregó 1 fila. Recarga `/panel` y ya puedes contestar.
+3. Debe decir que se agregó 1 fila. Abre otra vez `/panel` y ya puedes contestar. Desde ahora, al iniciar sesión con esa cuenta llegas solo al panel.
 
 ## 7. Usarlo
 

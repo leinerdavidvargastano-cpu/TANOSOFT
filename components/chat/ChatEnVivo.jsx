@@ -8,6 +8,7 @@ import { useMensajes, usePerfil, useSesion } from "@/lib/chat/useChat";
 import Acceso from "./Acceso";
 import Completar from "./Completar";
 import Conversacion from "./Conversacion";
+import Llevar from "./Llevar";
 
 const { whatsapp, web3formsKey } = CONFIG.contacto;
 
@@ -40,7 +41,7 @@ export default function ChatEnVivo() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/img/asistente/${usuario ? "contigo" : "presentando"}.webp`} alt="" className="asistente-personaje" width="360" height="360" />
       {usuario ? <Entrada key={usuario.id} usuario={usuario} />
-        : <Acceso titulo="Entra para chatear" texto="Usa tu cuenta de Google. Solo nos comparte tu nombre, tu correo y tu foto; nunca tu clave." />}
+        : <Acceso titulo="Inicia sesión o regístrate" texto="Es el mismo botón si es tu primera vez o si ya tienes cuenta. Google solo nos comparte tu nombre, tu correo y tu foto; nunca tu clave." />}
     </div>
   );
 }
@@ -48,16 +49,7 @@ export default function ChatEnVivo() {
 // La primera vez pide completar el registro; después abre el chat
 function Entrada({ usuario }) {
   const [perfil, cargar] = usePerfil(usuario.id);
-  if (perfil?.admin) {
-    return (
-      <div className="formulario acceso">
-        <h2>Entraste como administrador</h2>
-        <p className="acceso-cuenta">Con <strong>{usuario.email}</strong> contestas desde el panel. Para probar el chat como cliente, entra con otra cuenta de Google en una ventana de incógnito.</p>
-        <Link className="boton" href="/panel">Ir al panel</Link>
-        <button type="button" className="boton boton-secundario" onClick={() => db.auth.signOut({ scope: "local" })}>Usar otra cuenta</button>
-      </div>
-    );
-  }
+  if (perfil?.admin) return <Llevar a="/panel" />; // el administrador contesta desde el panel
   if (perfil) return <MiChat perfil={perfil} />;
   if (perfil === null) return <Completar usuario={usuario} alTerminar={cargar} />;
   if (perfil === undefined) return <p className="chat-aviso" role="status">Cargando…</p>;

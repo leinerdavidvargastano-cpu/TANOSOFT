@@ -7,6 +7,7 @@ import { db } from "@/lib/chat/supabase";
 import { useMensajes, useSesion } from "@/lib/chat/useChat";
 import Acceso from "./Acceso";
 import Conversacion from "./Conversacion";
+import Llevar from "./Llevar";
 
 const salir = () => db.auth.signOut({ scope: "local" });
 const dia = (f) => new Date(f).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" });
@@ -17,7 +18,7 @@ export default function Panel() {
   const usuario = useSesion();
   if (!db) return <p className="chat-aviso">Falta conectar el chat: sigue los pasos de supabase/GUIA.md</p>;
   if (usuario === undefined) return <p className="chat-aviso" role="status">Cargando…</p>;
-  return usuario ? <Revisar key={usuario.id} usuario={usuario} /> : <Acceso titulo="Entra al panel" texto="Usa la cuenta de Google de TANOSOFT." />;
+  return usuario ? <Revisar key={usuario.id} usuario={usuario} /> : <Acceso titulo="Inicia sesión" texto="Entra con tu cuenta de Google." />;
 }
 
 // Pregunta a la base si esta cuenta puede contestar
@@ -30,11 +31,12 @@ function Revisar({ usuario }) {
   useEffect(() => { const t = setTimeout(revisar); return () => clearTimeout(t); }, [revisar]);
 
   if (permiso === "si") return <Bandeja miId={usuario.id} />;
+  if (permiso === "no") return <Llevar a="/chat" />; // no es administrador: su lugar es el chat
   if (permiso === "revisando") return <p className="chat-aviso" role="status">Cargando…</p>;
   return (
     <div className="chat-aviso">
-      <p>{permiso === "no" ? "Esta cuenta no tiene permiso para contestar el chat." : "No se pudo conectar."}</p>
-      {permiso === "error" && <button type="button" className="boton" onClick={revisar}>Reintentar</button>}
+      <p>No se pudo conectar.</p>
+      <button type="button" className="boton" onClick={revisar}>Reintentar</button>
       <button type="button" className="boton boton-secundario" onClick={salir}>Salir</button>
     </div>
   );
