@@ -8,7 +8,7 @@
 
 // ⚠️ Mientras sea true, la página y el PDF avisan que las tarifas son de ejemplo.
 // Cuando hayas puesto TUS precios, cámbialo a false.
-export const PRECIOS_DE_EJEMPLO = true;
+export const PRECIOS_DE_EJEMPLO = false;
 
 export const VALIDEZ_DIAS = 15; // cuántos días vale la cotización
 
