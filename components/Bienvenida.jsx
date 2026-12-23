@@ -2,6 +2,8 @@
 // El video vive en public/videos/. preload="none": no se descarga hasta que la persona
 // le da play (pesa unos 24 MB), mientras tanto se ve la imagen de portada (poster).
 
+import Link from "next/link";
+
 export default function Bienvenida() {
   return (
     <section className="seccion" id="bienvenida">
@@ -25,6 +27,10 @@ export default function Bienvenida() {
             Tu navegador no puede reproducir este video.
           </video>
         </div>
+
+        <p className="bienvenida-chat">
+          <Link href="/asistente" className="boton boton-secundario">Pregúntale a Tanix en el chat</Link>
+        </p>
       </div>
     </section>
   );

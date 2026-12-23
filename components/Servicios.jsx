@@ -1,7 +1,6 @@
 // SERVICIOS: los datos van en una lista y el HTML se escribe UNA sola vez (con .map()).
 // La lista vive en datos/servicios.jsx porque también la usa la página de detalle
 // de cada servicio (app/servicios/[slug]/page.js).
-import IlustracionServicio from "./IlustracionesServicios";
 import { SERVICIOS } from "@/datos/servicios";
 
 
@@ -20,9 +19,10 @@ export default function Servicios() {
           {SERVICIOS.map((servicio, i) => (
             // style con --i: el CSS lo usa para que las tarjetas aparezcan una tras otra
             <li key={servicio.titulo} className="tarjeta revelar" style={{ "--i": i }}>
-              {/* Ilustración según el tema del servicio */}
+              {/* Foto del servicio (decorativa: el título ya dice de qué trata) */}
               <div className="tarjeta-imagen">
-                <IlustracionServicio escena={servicio.escena} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={servicio.imagen} alt="" width="800" height="400" loading="lazy" />
               </div>
               <span className="tarjeta-icono" aria-hidden="true">
                 <svg viewBox="0 0 24 24">{servicio.icono}</svg>

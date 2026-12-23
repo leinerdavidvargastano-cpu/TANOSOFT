@@ -17,10 +17,9 @@ const SERVICIOS = [
   "Mantenimiento y optimización",
   "Otro",
 ];
-const PLANES = ["Básico", "Estándar", "Avanzado", "Aún no lo sé"];
 
 // Estado inicial del formulario: un objeto con un campo por cada input
-const VACIO = { nombre: "", correo: "", telefono: "", servicio: "", plan: "", mensaje: "" };
+const VACIO = { nombre: "", correo: "", telefono: "", servicio: "", mensaje: "" };
 
 // Revisa los datos y devuelve un objeto con los errores encontrados
 function validar(datos) {
@@ -41,7 +40,6 @@ function armarMensaje(d) {
     `Hola TANOSOFT, soy ${d.nombre.trim()}.`,
     "",
     `Tipo de proyecto: ${d.servicio || "Sin especificar"}`,
-    `Plan de interés: ${d.plan || "Sin especificar"}`,
     `Correo: ${d.correo.trim()}`,
   ];
   if (d.telefono.trim()) lineas.push(`Teléfono: ${d.telefono.trim()}`); // solo si lo escribió
@@ -49,8 +47,59 @@ function armarMensaje(d) {
   return lineas.join("\n"); // "\n" = salto de línea
 }
 
+// ----- LOS DOS CAMINOS DEL CORREO -----
+// Cada función devuelve true si el correo salió bien. "signal" permite cancelar el envío.
+
+// EmailJS: manda el correo con el diseño de correo/plantilla-correo.html
+async function enviarConDiseno(d, emailjs, signal) {
+  const respuesta = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    signal,
+    body: JSON.stringify({
+      service_id: emailjs.servicio,
+      template_id: emailjs.plantilla,
+      user_id: emailjs.llavePublica,
+      // Los nombres deben ser iguales a los que van entre llaves en la plantilla
+      template_params: {
+        nombre: d.nombre.trim(),
+        correo: d.correo.trim(),
+        telefono: d.telefono.trim() || "No lo escribió",
+        servicio: d.servicio || "Sin especificar",
+        mensaje: d.mensaje.trim(),
+      },
+    }),
+  });
+  if (!respuesta.ok) console.error("EmailJS:", await respuesta.text());
+  return respuesta.ok;
+}
+
+// Web3Forms: correo sencillo, sin diseño
+async function enviarSencillo(d, llave, signal) {
+  const respuesta = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    signal,
+    body: JSON.stringify({
+      access_key: llave,         // tu llave: le dice a Web3Forms a qué correo enviar
+      subject: `Nuevo proyecto: ${d.servicio || "consulta"} - ${d.nombre.trim()}`,
+      from_name: "Página web TANOSOFT",
+      replyto: d.correo.trim(),  // al darle "Responder", le respondes al cliente
+      // Estos campos salen en el correo tal cual:
+      Nombre: d.nombre.trim(),
+      Correo: d.correo.trim(),
+      Teléfono: d.telefono.trim() || "No lo escribió",
+      "Tipo de proyecto": d.servicio || "Sin especificar",
+      Mensaje: d.mensaje.trim(),
+    }),
+  });
+  const resultado = await respuesta.json();
+  if (!resultado.success) console.error("Web3Forms:", resultado.message);
+  return Boolean(resultado.success);
+}
+
 export default function Contacto() {
-  const { correo, whatsapp, web3formsKey } = CONFIG.contacto;
+  const { correo, whatsapp, web3formsKey, emailjs } = CONFIG.contacto;
   const [datos, setDatos] = useState(VACIO);
   const [errores, setErrores] = useState({});
   // "", "enviando", "exito", "error", "whatsapp" o "sin-config"
@@ -65,21 +114,30 @@ export default function Contacto() {
   }
 
   // ----- PRESELECCIÓN -----
-  // Los botones de Servicios y Planes tienen data-servicio y data-plan-interes.
+  // Los botones de Servicios tienen data-servicio.
   // Al hacer clic en uno, llenamos ese campo del formulario automáticamente.
   useEffect(() => {
     function alHacerClic(evento) {
-      const boton = evento.target.closest("[data-servicio], [data-plan-interes]");
+      const boton = evento.target.closest("[data-servicio]");
       if (!boton) return;
-      const { servicio, planInteres } = boton.dataset;
-      setDatos((anterior) => ({
-        ...anterior,
-        ...(servicio && { servicio }),
-        ...(planInteres && { plan: planInteres }),
-      }));
+      const { servicio } = boton.dataset;
+      setDatos((anterior) => ({ ...anterior, servicio }));
     }
     document.addEventListener("click", alHacerClic);
     return () => document.removeEventListener("click", alHacerClic);
+  }, []);
+
+  // Si viene del chat de Tanix (/asistente), el servicio elegido queda guardado en el navegador
+  useEffect(() => {
+    const espera = setTimeout(() => {
+      try {
+        const servicio = sessionStorage.getItem("servicio-interes");
+        if (!servicio) return;
+        sessionStorage.removeItem("servicio-interes");
+        setDatos((anterior) => ({ ...anterior, servicio }));
+      } catch {}
+    });
+    return () => clearTimeout(espera);
   }, []);
 
   // ----- ENVIAR -----
@@ -101,7 +159,8 @@ export default function Contacto() {
       return;
     }
 
-    if (!web3formsKey) {
+    const conDiseno = emailjs.servicio && emailjs.plantilla && emailjs.llavePublica;
+    if (!conDiseno && !web3formsKey) {
       setEstado("sin-config");
       return;
     }
@@ -120,35 +179,14 @@ export default function Contacto() {
     const temporizador = setTimeout(() => control.abort(), TIEMPO_LIMITE);
 
     try {
-      // fetch: envía los datos a Web3Forms, que los reenvía a tu correo
-      const respuesta = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        signal: control.signal,
-        body: JSON.stringify({
-          access_key: web3formsKey,     // tu llave: le dice a Web3Forms a qué correo enviar
-          subject: `Nuevo proyecto: ${datos.servicio || "consulta"} - ${datos.nombre.trim()}`,
-          from_name: "Página web TANOSOFT",
-          replyto: datos.correo.trim(), // al darle "Responder", le respondes al cliente
-          // Estos campos salen en el correo tal cual:
-          Nombre: datos.nombre.trim(),
-          Correo: datos.correo.trim(),
-          Teléfono: datos.telefono.trim() || "No lo escribió",
-          "Tipo de proyecto": datos.servicio || "Sin especificar",
-          "Plan de interés": datos.plan || "Sin especificar",
-          Mensaje: datos.mensaje.trim(),
-        }),
-      });
-      const resultado = await respuesta.json();
+      // Primero el correo con diseño; si EmailJS lo rechaza (por ejemplo, se acabó
+      // el cupo del mes), sale el sencillo para no perder el mensaje.
+      let enviado = false;
+      if (conDiseno) enviado = await enviarConDiseno(datos, emailjs, control.signal);
+      if (!enviado && web3formsKey) enviado = await enviarSencillo(datos, web3formsKey, control.signal);
 
-      // Web3Forms responde success: true cuando el correo salió bien
-      if (resultado.success) {
-        setEstado("exito");
-        setDatos(VACIO); // limpia el formulario
-      } else {
-        console.error("Web3Forms:", resultado.message);
-        setEstado("error");
-      }
+      setEstado(enviado ? "exito" : "error");
+      if (enviado) setDatos(VACIO); // limpia el formulario
     } catch {
       // Sin internet, el servicio no respondió o se pasó del tiempo límite
       setEstado("error");
@@ -219,21 +257,12 @@ export default function Contacto() {
             </div>
           </div>
 
-          <div className="campos-fila">
-            <div className="campo">
-              <label htmlFor="campo-servicio">Tipo de proyecto</label>
-              <select {...campo("servicio")}>
-                <option value="">Elige una opción</option>
-                {SERVICIOS.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </div>
-            <div className="campo">
-              <label htmlFor="campo-plan">Plan de interés</label>
-              <select {...campo("plan")}>
-                <option value="">Elige un plan</option>
-                {PLANES.map((p) => <option key={p} value={p}>{p}</option>)}
-              </select>
-            </div>
+          <div className="campo">
+            <label htmlFor="campo-servicio">Tipo de proyecto</label>
+            <select {...campo("servicio")}>
+              <option value="">Elige una opción</option>
+              {SERVICIOS.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
           </div>
 
           <div className="campo">

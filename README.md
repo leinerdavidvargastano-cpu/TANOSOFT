@@ -66,8 +66,8 @@ npm run build    # genera la versión final en la carpeta /out
 **Dónde editar:**
 
 - `app/page.js` → orden de las secciones
-- `components/` → una sección por archivo (Navbar, Hero, Servicios, Planes, Proyectos...)
-- `datos/config.js` → precios de los planes y lista de proyectos
+- `components/` → una sección por archivo (Navbar, Hero, Servicios, Proyectos...)
+- `datos/config.js` → datos de contacto y lista de proyectos
 - `app/globals.css` → estilos y paleta de colores
 
 **Render (sitio estático):** Build Command `npm install && npm run build` · Publish Directory `out`

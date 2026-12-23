@@ -846,103 +846,6 @@ button:focus-visible {
 
 
 
-/* ---------- PLANES ---------- */
-.planes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  align-items: stretch;   /* las tres tarjetas miden lo mismo de alto */
-}
-
-.plan {
-  position: relative;     /* para colocar la insignia "Recomendado" encima de la tarjeta */
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 2rem 1.6rem 1.6rem;
-  background: linear-gradient(160deg, rgba(94, 1, 20, 0.22), rgba(26, 26, 26, 0.7));
-  border: 1px solid rgba(207, 204, 205, 0.14);
-  border-radius: var(--radio);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-.plan:hover {
-  transform: translateY(-6px);
-  border-color: rgba(140, 38, 67, 0.8);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-}
-
-.plan-numero {
-  color: var(--acento-claro);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.plan h3 { font-size: 1.6rem; line-height: 1.2; }
-.plan-para { color: var(--texto-suave); font-size: 0.95rem; }
-
-/* Línea del precio, separada con bordes arriba y abajo */
-.plan-precio {
-  padding: 0.9rem 0;
-  border-top: 1px solid rgba(207, 204, 205, 0.14);
-  border-bottom: 1px solid rgba(207, 204, 205, 0.14);
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-/* flex: 1 empuja el botón al fondo: los tres botones quedan alineados
-   aunque las listas tengan distinta cantidad de elementos */
-.plan-lista { flex: 1; display: grid; gap: 0.6rem; list-style: none; font-size: 0.92rem; }
-.plan-lista li { position: relative; padding-left: 1.6rem; color: var(--texto-suave); }
-/* La palomita antes de cada ítem, generada con CSS */
-.plan-lista li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--acento-claro);
-  font-weight: 700;
-}
-
-.plan .boton { display: block; text-align: center; margin-top: 0.4rem; }
-
-/* ----- Plan recomendado: se ve más grande, con borde y resplandor vino ----- */
-.plan-recomendado {
-  background: linear-gradient(160deg, rgba(140, 38, 67, 0.35), rgba(26, 26, 26, 0.8));
-  border: 2px solid var(--acento);
-  box-shadow: 0 0 50px rgba(140, 38, 67, 0.25);
-  transform: scale(1.03);
-}
-.plan-recomendado:hover {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(140, 38, 67, 0.35);
-}
-
-/* La insignia "Recomendado": pegada al borde superior, centrada */
-.plan-insignia {
-  position: absolute;
-  top: -0.85rem;
-  left: 50%;
-  translate: -50% 0;      /* se centra con "translate" para no chocar con el transform del hover */
-  padding: 0.25rem 0.9rem;
-  background: var(--cta);
-  color: var(--texto-sobre-dorado);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* Tablet y celular: una columna, sin agrandar el recomendado */
-@media (max-width: 900px) {
-  .planes-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
-  .plan-recomendado,
-  .plan-recomendado:hover { transform: none; }
-  .plan-recomendado:hover { transform: translateY(-6px); }
-}
-
-
 /* ---------- PROYECTOS ---------- */
 .proyectos-grid {
   display: grid;
@@ -1195,60 +1098,36 @@ button:focus-visible {
 
 
 
-/* ---------- ILUSTRACIONES DE SERVICIOS ---------- */
+/* ---------- FOTOS DE SERVICIOS ---------- */
 /* La franja de arriba de cada tarjeta. Los márgenes negativos la estiran
    hasta los bordes, "comiéndose" el padding de la tarjeta. */
 .tarjeta-imagen {
   margin: -1.6rem -1.6rem 0;
-  height: 150px;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(140, 38, 67, 0.35), transparent 60%),
-    linear-gradient(160deg, #141414, #0b0b0b);
+  height: 170px;
+  overflow: hidden;            /* la foto no se sale al acercarse */
+  border-radius: calc(var(--radio) - 1px) calc(var(--radio) - 1px) 0 0;
+  background: #0b0b0b;
   border-bottom: 1px solid rgba(207, 204, 205, 0.1);
 }
-.ilustracion {
+.tarjeta-imagen img {
+  display: block;
   width: 100%;
   height: 100%;
-  max-width: 320px;
-  padding: 0.6rem;
+  object-fit: cover;           /* llena la franja sin deformarse */
   transition: scale 0.4s ease;
 }
-.tarjeta:hover .ilustracion { scale: 1.06; }
+.tarjeta:hover .tarjeta-imagen img { scale: 1.06; }
 
-/* El icono queda montado sobre el borde de la ilustración */
+/* El icono queda montado sobre el borde de la foto */
 .tarjeta-imagen + .tarjeta-icono {
+  position: relative;          /* por encima de la foto */
   margin-top: -2.3rem;
   box-shadow: 0 0 0 4px var(--fondo);
 }
 
-/* Colores de los dibujos: siempre de la paleta */
-.il-1 { fill: var(--rojo-vino); }
-.il-2 { fill: var(--vino-oscuro); }
-.il-3 { fill: var(--acento-claro); }
-.il-4 { fill: var(--rosa-suave); }
-.il-5 { fill: var(--blanco-rosado); }
-.il-7 { fill: rgba(207, 204, 205, 0.35); }
-.il-panel { fill: #232323; }
-.il-barra { fill: #343434; }
-.il-borde { stroke: var(--acento-claro); stroke-width: 1.5; }
-.il-linea { fill: none; stroke: var(--acento-claro); stroke-width: 2; stroke-dasharray: 5 4; }
-.il-trazo-claro { fill: none; stroke: var(--blanco-rosado); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.il-arco-fondo { fill: none; stroke: #343434; stroke-width: 14; stroke-linecap: round; }
-.il-arco { fill: none; stroke: var(--rojo-vino); stroke-width: 14; stroke-linecap: round; }
-.il-aguja { stroke: var(--blanco-rosado); stroke-width: 4; stroke-linecap: round; }
-.il-texto { font-family: var(--mono); font-size: 12px; font-weight: 700; }
-.il-texto-claro { fill: var(--blanco-rosado); }
-.il-texto-oscuro { fill: var(--vino-oscuro); }
-.il-texto-acento { fill: var(--acento-claro); }
-
-/* Las líneas punteadas "fluyen" como datos en movimiento */
-.il-linea { animation: flujo 1.2s linear infinite; }
-@keyframes flujo { to { stroke-dashoffset: -18; } }
 @media (prefers-reduced-motion: reduce) {
-  .il-linea { animation: none; }
-  .tarjeta:hover .ilustracion { scale: 1; }
+  .tarjeta-imagen img { transition: none; }
+  .tarjeta:hover .tarjeta-imagen img { scale: 1; }
 }
 
 
@@ -1310,14 +1189,8 @@ button:focus-visible {
 }
 
 .tec-numero { font-family: var(--mono); font-size: 0.75rem; color: var(--texto-suave); }
-.tec-simbolo {
-  font-family: var(--mono);
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--tec);
-}
-.tec-elemento:hover .tec-simbolo { text-shadow: 0 0 18px var(--tec); }
+.tec-logo { width: 2.9rem; height: 2.9rem; object-fit: contain; }
+.tec-elemento:hover .tec-logo { filter: drop-shadow(0 0 10px var(--tec)); }
 .tec-nombre { font-size: 1rem; align-self: end; }
 .tec-uso { font-size: 0.78rem; color: var(--texto-suave); }
 
@@ -1327,7 +1200,6 @@ button:focus-visible {
 }
 @media (max-width: 560px) {
   .tec-tabla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tec-simbolo { font-size: 2.2rem; }
 }
 
 
@@ -1469,78 +1341,32 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-/* Contenedor fijo en la esquina inferior derecha, encima de todo */
+/* Página /asistente: el personaje a la izquierda y el chat a la derecha */
 .asistente {
-  position: fixed;
-  right: clamp(0.75rem, 2vw, 1.5rem);
-  bottom: clamp(0.75rem, 2vw, 1.5rem);
-  z-index: 200;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: end;
+  gap: 2rem;
 }
-
-/* El personaje: sin fondo, con un círculo de luz detrás */
-.asistente-boton {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  border: none;
-  background: none;
-  cursor: pointer;
-  border-radius: 50%;
-  -webkit-tap-highlight-color: transparent;
-}
-.asistente-boton::before {
-  content: "";
-  position: absolute;
-  inset: 18% 10% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(140, 38, 67, 0.55), transparent 70%);
-  z-index: -1;
-}
-.asistente-boton img {
+.asistente-personaje {
   width: 100%;
-  height: 100%;
+  max-width: 360px;
+  height: auto;
+  justify-self: center;
   object-fit: contain;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
-  animation: asistente-entra 0.4s ease, asistente-flota 3.5s ease-in-out 0.4s infinite;
-  transition: transform 0.2s ease;
+  animation: asistente-entra 0.4s ease;
 }
-.asistente-boton:hover img { transform: scale(1.06) rotate(-3deg); }
 
 @keyframes asistente-entra {
   from { opacity: 0; transform: translateY(12px) scale(0.9); }
   to { opacity: 1; transform: none; }
 }
-@keyframes asistente-flota {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -6px; }
-}
-
-/* Globito de saludo sobre el personaje */
-.asistente-globo {
-  position: relative;
-  max-width: 230px;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(232, 112, 138, 0.4);
-  border-radius: var(--radio) var(--radio) 4px var(--radio);
-  background: var(--blanco-rosado);
-  color: var(--vino-oscuro);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  animation: asistente-entra 0.35s ease;
-}
 
 /* Ventana del chat */
 .asistente-panel {
-  width: min(380px, calc(100vw - 1.5rem));
-  height: min(560px, calc(100dvh - 10rem));
+  width: 100%;
+  height: clamp(380px, calc(100dvh - 19rem), 640px);
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(207, 204, 205, 0.15);
@@ -1577,19 +1403,6 @@ button:focus-visible {
   border-radius: 50%;
   background: #4ade80;
 }
-.asistente-cerrar {
-  margin-left: auto;
-  width: 34px;
-  height: 34px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.25);
-  color: #fff;
-  font-size: 1.4rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.asistente-cerrar:hover { background: rgba(0, 0, 0, 0.45); }
 
 /* Lista de mensajes */
 .asistente-mensajes {
@@ -1620,6 +1433,8 @@ button:focus-visible {
   color: #fff;
 }
 .mensaje-accion {
+  display: inline-block;
+  text-decoration: none;
   margin-top: 0.5rem;
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--acento-claro);
@@ -1724,18 +1539,17 @@ button:focus-visible {
 .asistente-mensajes::-webkit-scrollbar-button,
 .asistente-sugerencias::-webkit-scrollbar-button { display: none; } /* sin flechitas */
 
-/* Con el chat abierto, el personaje se achica para dejar espacio */
-.asistente.abierto .asistente-boton { width: 72px; height: 72px; }
+.asistente-pagina .detalle-cabecera { padding: 7rem 0 1.5rem; }
+.asistente-pagina .detalle-volver { margin-bottom: 0.8rem; }
 
-@media (max-width: 560px) {
-  .asistente-boton { width: 88px; height: 88px; }
-  .asistente-panel { height: min(520px, calc(100dvh - 7.5rem)); }
-  .asistente.abierto .asistente-boton { width: 60px; height: 60px; }
+/* En pantallas pequeñas solo queda el chat (Tanix sigue saliendo en cada mensaje) */
+@media (max-width: 900px) {
+  .asistente { grid-template-columns: minmax(0, 1fr); }
+  .asistente-personaje { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .asistente-boton img,
-  .asistente-globo,
+  .asistente-personaje,
   .asistente-panel,
   .mensaje,
   .escribiendo span { animation: none; }
@@ -1922,13 +1736,16 @@ button:focus-visible {
 }
 
 
+.bienvenida-chat { margin-top: 1.6rem; text-align: center; }
+
+
 /* ---------- AVISO DE TÉRMINOS (franja fija abajo, solo la primera visita) ---------- */
 .aviso-terminos {
   position: fixed;
   left: 50%;
   bottom: 1rem;
   translate: -50% 0;
-  z-index: 300;                 /* por encima de Tanix (asistente) y de la barra */
+  z-index: 300;                 /* por encima del botón de WhatsApp y de la barra */
   width: min(960px, calc(100% - 2rem));
   display: flex;
   flex-wrap: wrap;
@@ -1959,3 +1776,26 @@ button:focus-visible {
 .legal-texto h2 { font-size: 1.2rem; margin: 2rem 0 0.6rem; }
 .legal-texto p { color: var(--texto-suave); line-height: 1.75; }
 .legal-texto a { color: var(--texto); }
+
+/* ---------- BOTÓN FLOTANTE DE WHATSAPP (abajo a la derecha, en todas las páginas) ---------- */
+.whatsapp-flotante {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 190;                 /* debajo del aviso de términos */
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #1f8f4e;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.whatsapp-flotante:hover { background: #18733e; transform: scale(1.08); }
+.whatsapp-flotante:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-flotante { transition: none; }
+  .whatsapp-flotante:hover { transform: none; }
+}

@@ -1,47 +1,31 @@
 // ---------- CONFIGURACIÓN DE TANOSOFT ----------
-// Este es el único lugar donde cambias precios, plazos, condiciones y proyectos.
+// Este es el único lugar donde cambias los datos de contacto, el asistente y los proyectos.
 // Si un campo queda vacío ("") la página muestra un texto por defecto,
 // así no se promete nada que todavía no esté definido.
 // "export": permite que los componentes lo importen con  import { CONFIG } from "@/datos/config";
 
 export const CONFIG = {
   // ---------- ASISTENTE VIRTUAL ----------
-  // El personaje que aparece en la esquina. Sus poses están en public/img/asistente/
+  // El personaje del chat (página /asistente). Sus poses están en public/img/asistente/
   asistente: {
     nombre: "Tanix",
-  },
-
-  planes: {
-    basico: {
-      precio: "$459.000 COP",           // Ejemplo: "Desde $XXX.XXX COP"
-      plazo: "15 dias",            // Tiempo de entrega
-      dominioHosting: "no",   // Si incluye dominio y hosting
-      mantenimiento: "no",    // Si incluye mantenimiento y por cuánto tiempo
-      revisiones: "si"        // Cuántas rondas de cambios incluye
-    },
-    estandar: {
-      precio: "$1.290.000 COP",
-      plazo: "1 mes",
-      dominioHosting: "no",
-      mantenimiento: "si",
-      revisiones: "si"
-    },
-    avanzado: {
-      precio: "$2.490.000 COP",
-      plazo: "3 meces",
-      dominioHosting: "si",
-      mantenimiento: "si",
-      revisiones: "si"
-    }
   },
 
   // ---------- CONTACTO ----------
   contacto: {
     correo: "tanosoft2002@gmail.com",   // ej: "tucorreo@gmail.com" -> el formulario abre el correo con el mensaje escrito
-    whatsapp: "",    // con indicativo y sin "+", ej: "573001234567" -> aparece el botón de WhatsApp
+    whatsapp: "573243246500",    // con indicativo (57) y sin "+". Si lo dejas vacío "", se ocultan los botones de WhatsApp
     // Llave de Web3Forms (gratis): entra a https://web3forms.com, escribe tu correo
     // y te llega la llave. Pégala aquí. Es segura de poner en la página (es pública).
-    web3formsKey: "",
+    web3formsKey: "26c67977-2473-46d9-90eb-b40ea7c8d5a8",
+    // Correo con el diseño de TANOSOFT (EmailJS, gratis: https://www.emailjs.com).
+    // El diseño está en correo/plantilla-correo.html. Los tres datos son públicos.
+    // Mientras falte alguno, el correo sale por Web3Forms, sin diseño.
+    emailjs: {
+      servicio: "",      // Email Services  -> Service ID   (ej: "service_abc123")
+      plantilla: "",     // Email Templates -> Template ID  (ej: "template_abc123")
+      llavePublica: "",  // Account -> General -> Public Key
+    },
   },
 
   // ---------- SOBRE MÍ ----------

@@ -1,6 +1,7 @@
 // TECNOLOGÍAS: presentadas como una "tabla periódica".
-// Cada tecnología es un elemento con número, símbolo, nombre y categoría.
-// Para agregar una, suma un objeto a la lista TECNOLOGIAS.
+// Cada tecnología es un elemento con número, logo, nombre y categoría.
+// Para agregar una, suma un objeto a la lista TECNOLOGIAS y guarda su logo
+// en public/img/tecnologias/ (el nombre del archivo va en "logo", sin ".svg").
 
 const CATEGORIAS = {
   frontend: "Frontend",
@@ -10,20 +11,20 @@ const CATEGORIAS = {
 };
 
 const TECNOLOGIAS = [
-  { simbolo: "Ht", nombre: "HTML", uso: "Estructura", categoria: "frontend" },
-  { simbolo: "Cs", nombre: "CSS", uso: "Diseño", categoria: "frontend" },
-  { simbolo: "Js", nombre: "JavaScript", uso: "Interacción", categoria: "frontend" },
-  { simbolo: "Re", nombre: "React", uso: "Interfaces", categoria: "frontend" },
-  { simbolo: "Nx", nombre: "Next.js", uso: "Sitios rápidos", categoria: "frontend" },
-  { simbolo: "No", nombre: "Node.js", uso: "Servidor", categoria: "backend" },
-  { simbolo: "Ex", nombre: "Express", uso: "APIs", categoria: "backend" },
-  { simbolo: "Py", nombre: "Python", uso: "Lógica y scripts", categoria: "backend" },
-  { simbolo: "Sq", nombre: "SQL", uso: "Consultas", categoria: "datos" },
-  { simbolo: "Pg", nombre: "PostgreSQL", uso: "Base de datos", categoria: "datos" },
-  { simbolo: "Gi", nombre: "Git", uso: "Versiones", categoria: "herramientas" },
-  { simbolo: "Gh", nombre: "GitHub", uso: "Repositorios", categoria: "herramientas" },
-  { simbolo: "N8", nombre: "n8n", uso: "Automatización", categoria: "herramientas" },
-  { simbolo: "Rd", nombre: "Render", uso: "Publicación", categoria: "herramientas" },
+  { logo: "html", nombre: "HTML", uso: "Estructura", categoria: "frontend" },
+  { logo: "css", nombre: "CSS", uso: "Diseño", categoria: "frontend" },
+  { logo: "javascript", nombre: "JavaScript", uso: "Interacción", categoria: "frontend" },
+  { logo: "react", nombre: "React", uso: "Interfaces", categoria: "frontend" },
+  { logo: "nextjs", nombre: "Next.js", uso: "Sitios rápidos", categoria: "frontend" },
+  { logo: "nodejs", nombre: "Node.js", uso: "Servidor", categoria: "backend" },
+  { logo: "express", nombre: "Express", uso: "APIs", categoria: "backend" },
+  { logo: "python", nombre: "Python", uso: "Lógica y scripts", categoria: "backend" },
+  { logo: "sql", nombre: "SQL", uso: "Consultas", categoria: "datos" },
+  { logo: "postgresql", nombre: "PostgreSQL", uso: "Base de datos", categoria: "datos" },
+  { logo: "git", nombre: "Git", uso: "Versiones", categoria: "herramientas" },
+  { logo: "github", nombre: "GitHub", uso: "Repositorios", categoria: "herramientas" },
+  { logo: "n8n", nombre: "n8n", uso: "Automatización", categoria: "herramientas" },
+  { logo: "render", nombre: "Render", uso: "Publicación", categoria: "herramientas" },
 ];
 
 export default function Tecnologias() {
@@ -54,7 +55,8 @@ export default function Tecnologias() {
             >
               {/* padStart: 1 -> "01" */}
               <span className="tec-numero">{String(i + 1).padStart(2, "0")}</span>
-              <span className="tec-simbolo" aria-hidden="true">{tec.simbolo}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/img/tecnologias/${tec.logo}.svg`} alt="" className="tec-logo" width="48" height="48" loading="lazy" />
               <strong className="tec-nombre">{tec.nombre}</strong>
               <span className="tec-uso">{tec.uso}</span>
             </li>

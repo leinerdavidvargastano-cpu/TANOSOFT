@@ -1,0 +1,78 @@
+<!--
+  DISEÑO DEL CORREO que llega cuando alguien llena el formulario de contacto.
+  Se pega en EmailJS: Email Templates > tu plantilla > Edit Content > Code Editor.
+  Lo que va entre llaves dobles lo reemplaza EmailJS con los datos del cliente.
+  Los correos usan tablas y estilos en línea porque Gmail y Outlook no aceptan CSS moderno.
+-->
+<div style="margin:0;padding:24px 12px;background-color:#000000;">
+<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;border-collapse:separate;background-color:#1a1a1a;border:1px solid #701f36;border-radius:14px;overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
+
+  <!-- Marca -->
+  <tr>
+    <td style="padding:18px 28px;background-color:#1a1a1a;border-bottom:3px solid #701f36;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="padding-right:12px;"><img src="https://tanosoft.onrender.com/img/logo-icono.png" width="40" height="40" alt="" style="display:block;border:0;border-radius:50%;"></td>
+        <td style="color:#e8dcc8;font-size:18px;letter-spacing:2px;"><strong>TANO</strong>SOFT</td>
+      </tr></table>
+    </td>
+  </tr>
+
+  <!-- Tanix y el anuncio -->
+  <tr>
+    <td style="background-color:#3f0f1d;background-image:linear-gradient(135deg,#3f0f1d,#701f36);">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle" style="padding:28px 8px 28px 28px;">
+          <p style="margin:0 0 8px;color:#f2b5c3;font-size:12px;font-weight:700;letter-spacing:2px;">NUEVO MENSAJE</p>
+          <p style="margin:0 0 10px;color:#e8dcc8;font-size:25px;line-height:1.2;font-weight:800;">¡{{nombre}} quiere trabajar contigo!</p>
+          <p style="margin:0;color:#f3eeef;font-size:15px;line-height:1.5;">Soy Tanix. Te traigo los datos que dejó en la página.</p>
+        </td>
+        <td valign="bottom" width="170" align="right" style="padding:16px 16px 0 0;">
+          <img src="https://tanosoft.onrender.com/img/asistente/megafono.webp" width="150" alt="Tanix" style="display:block;border:0;width:150px;max-width:100%;height:auto;">
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+
+  <!-- Datos del cliente -->
+  <tr>
+    <td style="padding:26px 28px 6px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;line-height:1.5;">
+        <tr>
+          <td width="120" valign="top" style="padding:10px 0;color:#cfcccd;border-bottom:1px solid #333333;">Proyecto</td>
+          <td valign="top" style="padding:10px 0;color:#f2b705;font-weight:700;border-bottom:1px solid #333333;">{{servicio}}</td>
+        </tr>
+        <tr>
+          <td valign="top" style="padding:10px 0;color:#cfcccd;border-bottom:1px solid #333333;">Correo</td>
+          <td valign="top" style="padding:10px 0;border-bottom:1px solid #333333;word-break:break-word;"><a href="mailto:{{correo}}" style="color:#e8dcc8;">{{correo}}</a></td>
+        </tr>
+        <tr>
+          <td valign="top" style="padding:10px 0;color:#cfcccd;border-bottom:1px solid #333333;">Teléfono</td>
+          <td valign="top" style="padding:10px 0;color:#e8dcc8;border-bottom:1px solid #333333;">{{telefono}}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- Mensaje -->
+  <tr>
+    <td style="padding:18px 28px 8px;">
+      <p style="margin:0 0 8px;color:#cfcccd;font-size:15px;">Mensaje</p>
+      <div style="padding:16px 18px;background-color:#2a151c;border-radius:10px;color:#f3eeef;font-size:16px;line-height:1.6;white-space:pre-line;word-break:break-word;">{{mensaje}}</div>
+    </td>
+  </tr>
+
+  <!-- Botón -->
+  <tr>
+    <td align="center" style="padding:22px 28px 30px;">
+      <a href="mailto:{{correo}}?subject=Tu%20proyecto%20con%20TANOSOFT" style="display:inline-block;padding:14px 30px;background-color:#f2b705;border-radius:999px;color:#1a1406;font-size:16px;font-weight:700;text-decoration:none;">Responder a {{nombre}}</a>
+    </td>
+  </tr>
+
+  <!-- Pie -->
+  <tr>
+    <td align="center" style="padding:16px 28px;background-color:#000000;color:#cfcccd;font-size:12px;line-height:1.5;">
+      Enviado desde el formulario de <a href="https://tanosoft.onrender.com" style="color:#e8dcc8;">tanosoft.onrender.com</a>
+    </td>
+  </tr>
+</table>
+</div>

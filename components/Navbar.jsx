@@ -8,7 +8,6 @@ import JuegoBarra from "./JuegoBarra";
 const ENLACES = [
   { href: "#inicio", texto: "Inicio" },
   { href: "#servicios", texto: "Servicios" },
-  { href: "#planes", texto: "Planes" },
   { href: "#proyectos", texto: "Proyectos" },
   { href: "#sobre-mi", texto: "Sobre mí" },
   { href: "#tecnologias", texto: "Tecnologías" },

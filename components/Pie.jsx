@@ -4,7 +4,6 @@ import { CONFIG } from "@/datos/config";
 
 const ENLACES = [
   { href: "#servicios", texto: "Servicios" },
-  { href: "#planes", texto: "Planes" },
   { href: "#proyectos", texto: "Proyectos" },
   { href: "#sobre-mi", texto: "Sobre mí" },
   { href: "#tecnologias", texto: "Tecnologías" },
@@ -42,6 +41,7 @@ export default function Pie({ prefijo = "" }) {
               {ENLACES.map((e) => (
                 <li key={e.href}><a href={prefijo + e.href}>{e.texto}</a></li>
               ))}
+              <li><Link href="/asistente">Chat con Tanix</Link></li>
             </ul>
           </nav>
         </div>
