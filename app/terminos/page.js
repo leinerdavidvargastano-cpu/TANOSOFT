@@ -80,8 +80,9 @@ export default function Terminos() {
           </p>
 
           <p>
-            Para usar el chat en vivo debes entrar con tu cuenta de Google y completar tu registro.
-            Google nos comparte tu nombre, tu correo y tu foto de perfil; nunca tu clave. Guardamos esos
+            Para usar el chat en vivo debes entrar con tu cuenta de Google o con tu correo y una contraseña, y completar tu registro.
+            Google nos comparte tu nombre, tu correo y tu foto de perfil; nunca tu clave. Si creas una contraseña, se guarda
+            cifrada y nosotros no podemos verla. Guardamos esos
             datos, tu WhatsApp y los mensajes de la conversación, y los usamos solo para atenderte. La información se almacena en Supabase, nuestro proveedor de base de
             datos, cuyos servidores pueden estar fuera de Colombia. Puedes pedir en cualquier momento
             que eliminemos tu cuenta y tus mensajes.

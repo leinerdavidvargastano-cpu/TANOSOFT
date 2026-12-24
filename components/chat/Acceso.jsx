@@ -1,10 +1,12 @@
 "use client";
-// ACCESO: se entra con la cuenta de Google. Sirve para el chat y para el panel.
+// ACCESO: se entra con Google o con correo y contraseña. Sirve para el chat y para el panel.
+// soloGoogle: el panel no ofrece contraseña, porque la cuenta de Google ya tiene verificación en dos pasos.
 import { useEffect, useRef, useState } from "react";
 import { db, explicarError, volvioConError } from "@/lib/chat/supabase";
 import { botonGoogle } from "@/lib/chat/google";
+import ConCorreo from "./ConCorreo";
 
-export default function Acceso({ titulo, texto }) {
+export default function Acceso({ titulo, texto, soloGoogle = false }) {
   const [estado, setEstado] = useState(volvioConError ? "No se completó la entrada con Google. Inténtalo de nuevo." : "");
   const [abriendo, setAbriendo] = useState(false);
   // Google no deja entrar desde el navegador interno de estas aplicaciones
@@ -41,7 +43,7 @@ export default function Acceso({ titulo, texto }) {
       <img src="/img/logo-icono.png" alt="" className="acceso-logo" width="72" height="72" />
       <h2>{titulo}</h2>
       <p>{texto}</p>
-      {enOtraApp && <p className="acceso-otra-app">Abre esta página en Chrome o Safari: Google no permite entrar desde esta aplicación.</p>}
+      {enOtraApp && <p className="acceso-otra-app">Abre esta página en Chrome o Safari: Google no permite entrar desde esta aplicación.{!soloGoogle && " También puedes usar tu correo y contraseña."}</p>}
       {!falloBoton && <div ref={caja} className="acceso-google"><span>Cargando Google…</span></div>}
       {falloBoton && <button type="button" className="boton boton-google" disabled={abriendo} onClick={entrar}>
         <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
@@ -53,7 +55,8 @@ export default function Acceso({ titulo, texto }) {
         {abriendo ? "Abriendo Google…" : "Continuar con Google"}
       </button>}
       <p className="formulario-estado acceso-estado" role="status">{estado}</p>
-      {!falloBoton && <button type="button" className="acceso-otra-forma" disabled={abriendo} onClick={entrar}>¿No te abre? Entra de otra forma</button>}
+      {!falloBoton && <button type="button" className="acceso-otra-forma" disabled={abriendo} onClick={entrar}>¿No te abre Google? Entra de otra forma</button>}
+      {!soloGoogle && <><p className="acceso-o"><span>o con tu correo</span></p><ConCorreo /></>}
     </div>
   );
 }

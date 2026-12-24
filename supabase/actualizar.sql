@@ -1,4 +1,4 @@
--- ACTUALIZACIÓN: eliminar chats, fotos de perfil y números de WhatsApp válidos.
+-- ACTUALIZACIÓN: registro con correo, eliminar chats, fotos de perfil y números de WhatsApp válidos.
 -- Trae también lo de actualizar-fotos.sql: basta con correr este.
 -- Supabase -> SQL Editor -> pega TODO este archivo -> Run. Se puede correr más de una vez.
 -- Correrlo no borra nada: las personas y los chats que ya existen quedan igual.
@@ -27,10 +27,10 @@ begin
       from '^https://lh[0-9]+\.googleusercontent\.com/[A-Za-z0-9_./=-]+$'),
     now()
   from auth.users
-  where id = (select auth.uid()) and raw_app_meta_data -> 'providers' ? 'google'
+  where id = (select auth.uid()) and email_confirmed_at is not null  -- Google, o correo ya confirmado con el código
   on conflict (id) do nothing;
   if not exists (select 1 from public.perfiles where id = (select auth.uid())) then
-    raise exception 'entra_con_google';
+    raise exception 'confirma_tu_correo';
   end if;
 end $$;
 

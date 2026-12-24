@@ -1,5 +1,5 @@
 "use client";
-// CHAT EN VIVO: la persona entra con Google, completa su registro y habla con TANOSOFT. Está en /chat
+// CHAT EN VIVO: la persona entra con Google o con su correo, completa su registro y habla con TANOSOFT. Está en /chat
 import Link from "next/link";
 import { CONFIG } from "@/datos/config";
 import { db } from "@/lib/chat/supabase";

@@ -1,6 +1,6 @@
 "use client";
-// COMPLETAR REGISTRO: se muestra una sola vez, después de entrar con Google.
-// Pide lo que Google no entrega: el WhatsApp y la autorización para guardar los datos.
+// COMPLETAR REGISTRO: se muestra una sola vez, después de entrar.
+// Pide lo que falta: el WhatsApp y la autorización para guardar los datos.
 import { useState } from "react";
 import Link from "next/link";
 import { db, explicarError } from "@/lib/chat/supabase";
