@@ -1,4 +1,5 @@
 import "./globals.css";
+import { CONFIG } from "@/datos/config";
 import Cargador from "@/components/Cargador";
 import Revelador from "@/components/Revelador";
 import FondoSimbolos from "@/components/FondoSimbolos";
@@ -6,11 +7,11 @@ import AvisoTerminos from "@/components/AvisoTerminos";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
 import ChatFlotante from "@/components/ChatFlotante";
 
-// metadata: Next la convierte en <title> y <meta name="description"> automáticamente
+// Lo común a todas las páginas. El título y la descripción de cada una están en datos/seo.js
 export const metadata = {
-  title: "TANOSOFT | Desarrollamos soluciones, construimos futuro",
-  description:
-    "TANOSOFT crea páginas web modernas, rápidas y funcionales para empresas y emprendedores.",
+  metadataBase: new URL(CONFIG.sitio),
+  title: "TANOSOFT",
+  verification: CONFIG.verificacionGoogle ? { google: CONFIG.verificacionGoogle } : undefined,
 };
 
 // El layout envuelve TODAS las páginas. "children" es la página que se está mostrando.

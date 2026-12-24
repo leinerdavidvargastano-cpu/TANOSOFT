@@ -10,10 +10,15 @@ import Proyectos from "@/components/Proyectos";
 import SobreMi from "@/components/SobreMi";
 import Contacto from "@/components/Contacto";
 import Pie from "@/components/Pie";
+import Ficha from "@/components/Ficha";
+import { seo, FICHA_NEGOCIO } from "@/lib/seo";
+
+export const metadata = seo("/");
 
 export default function Inicio() {
   return (
     <>
+      <Ficha datos={FICHA_NEGOCIO} />
       <IntroLogo />
       <Navbar />
       <main>

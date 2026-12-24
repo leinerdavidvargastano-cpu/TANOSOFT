@@ -4,11 +4,12 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Pie from "@/components/Pie";
 import { CONFIG } from "@/datos/config";
+import { seo } from "@/lib/seo";
 
-export const metadata = {
-  title: "Términos y condiciones | TANOSOFT",
-  description: "Términos y condiciones de uso del sitio web de TANOSOFT y tratamiento de datos personales.",
-};
+export const metadata = seo("/terminos", {
+  titulo: "Términos y condiciones | TANOSOFT",
+  descripcion: "Términos y condiciones de uso del sitio web de TANOSOFT y tratamiento de datos personales.",
+});
 
 // Fecha de la última actualización: cámbiala cada vez que modifiques el texto
 const ACTUALIZADO = "23 de diciembre de 2026";

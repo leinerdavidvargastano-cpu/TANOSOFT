@@ -3,12 +3,10 @@
 import Navbar from "@/components/Navbar";
 import Pie from "@/components/Pie";
 import Cotizador from "@/components/cotizador/Cotizador";
+import { seo } from "@/lib/seo";
 import "./cotizador.css";
 
-export const metadata = {
-  title: "Cotiza tu proyecto | TANOSOFT",
-  description: "Arma tu página web, tienda o software paso a paso, conoce el precio estimado y descarga tu cotización en PDF.",
-};
+export const metadata = seo("/cotizador");
 
 export default function PaginaCotizador() {
   return (

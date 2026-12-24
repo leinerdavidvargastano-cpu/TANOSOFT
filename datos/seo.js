@@ -1,0 +1,46 @@
+// ---------- LO QUE SE VE EN GOOGLE ----------
+// Título y descripción de cada página, como salen en los resultados de búsqueda.
+//   titulo: hasta 60 letras. descripcion: entre 70 y 160 letras.
+// Las páginas de esta lista son también las del mapa del sitio (app/sitemap.js).
+export const PAGINAS = {
+  "/": {
+    titulo: "Páginas web y tiendas online en Colombia | TANOSOFT",
+    descripcion: "Creamos páginas web, tiendas online y sistemas para negocios en Colombia. Mira el precio estimado al instante y escríbenos por WhatsApp.",
+  },
+  "/cotizador": {
+    titulo: "¿Cuánto cuesta una página web? Cotiza gratis | TANOSOFT",
+    descripcion: "Elige lo que necesitas y mira el precio estimado de tu página web, tienda online o software en pesos colombianos. Descarga la cotización en PDF.",
+  },
+  "/chat": {
+    titulo: "Chat en vivo: cuéntanos tu proyecto | TANOSOFT",
+    descripcion: "Entra con Google y habla directamente con el equipo de TANOSOFT sobre tu página web, tienda online o sistema.",
+  },
+  "/servicios/paginas-web": {
+    titulo: "Diseño de páginas web para negocios | TANOSOFT",
+    descripcion: "Diseño de páginas web en Colombia para que te encuentren en internet, conozcan lo que haces y te escriban. Cotiza la tuya en línea.",
+  },
+  "/servicios/tiendas-online": {
+    titulo: "Crear tienda online en Colombia | TANOSOFT",
+    descripcion: "Creamos tu tienda online con productos, precios y pedidos en un solo lugar, para que vendas a cualquier hora. Mira el precio estimado.",
+  },
+  "/servicios/frontend": {
+    titulo: "Diseño web que atrae clientes | TANOSOFT",
+    descripcion: "Diseño web bonito y fácil de usar, que se ve bien en el celular y en el computador, para que tus visitantes se conviertan en clientes.",
+  },
+  "/servicios/backend": {
+    titulo: "Software a la medida para tu negocio | TANOSOFT",
+    descripcion: "Desarrollamos sistemas a la medida para manejar pedidos, reservas, pagos y cuentas de clientes de forma ordenada. Cuéntanos qué necesitas.",
+  },
+  "/servicios/bases-de-datos": {
+    titulo: "Sistema de inventario y clientes | TANOSOFT",
+    descripcion: "Ten tus clientes, productos y ventas en un solo lugar con un sistema de inventario hecho para tu negocio y fácil de consultar.",
+  },
+  "/servicios/automatizacion": {
+    titulo: "Automatización de tareas para negocios | TANOSOFT",
+    descripcion: "Ahorra tiempo con mensajes, recordatorios y reportes que salen solos. Automatizamos las tareas repetitivas de tu negocio.",
+  },
+  "/servicios/mantenimiento": {
+    titulo: "Mantenimiento de páginas web | TANOSOFT",
+    descripcion: "Mantenimiento de páginas web en Colombia: tu sitio siempre al día, rápido y sin errores, con planes según el tamaño de tu proyecto.",
+  },
+};

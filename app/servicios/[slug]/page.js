@@ -5,7 +5,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Pie from "@/components/Pie";
+import Ficha from "@/components/Ficha";
 import { SERVICIOS, buscarServicio } from "@/datos/servicios";
+import { seo, fichaServicio } from "@/lib/seo";
 
 // Crea una página por servicio al construir el sitio (quedan listas, cargan al instante)
 export function generateStaticParams() {
@@ -19,10 +21,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const servicio = buscarServicio(slug);
   if (!servicio) return {};
-  return {
-    title: `${servicio.titulo} | TANOSOFT`,
-    description: servicio.texto,
-  };
+  return seo(`/servicios/${slug}`);
 }
 
 // Ícono de "visto bueno" para las listas
@@ -43,6 +42,7 @@ export default async function PaginaServicio({ params }) {
 
   return (
     <>
+      <Ficha datos={fichaServicio(slug, servicio.titulo)} />
       {/* prefijo "/": los enlaces del menú y del pie llevan a las secciones de la portada */}
       <Navbar prefijo="/" activoInicial="#servicios" />
 

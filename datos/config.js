@@ -5,6 +5,12 @@
 // "export": permite que los componentes lo importen con  import { CONFIG } from "@/datos/config";
 
 export const CONFIG = {
+  // ---------- DIRECCIÓN Y GOOGLE ----------
+  // Si compras un dominio, cambia solo esta línea (sin "/" al final).
+  sitio: "https://tanosoft.onrender.com",
+  // Código de Google Search Console (opción "Etiqueta HTML"): solo lo que va dentro de content="..."
+  verificacionGoogle: "",
+
   // ---------- CHAT EN VIVO ----------
   // Páginas /chat (clientes) y /panel (tú). Los pasos están en supabase/GUIA.md
   // Los dos datos son públicos. NUNCA pegues aquí la llave que empieza por "sb_secret_".

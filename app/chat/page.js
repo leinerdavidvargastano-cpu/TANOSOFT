@@ -3,12 +3,10 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Pie from "@/components/Pie";
 import ChatEnVivo from "@/components/chat/ChatEnVivo";
+import { seo } from "@/lib/seo";
 import "./chat.css";
 
-export const metadata = {
-  title: "Chat en vivo | TANOSOFT",
-  description: "Entra con Google y habla directamente con el equipo de TANOSOFT sobre tu proyecto.",
-};
+export const metadata = seo("/chat");
 
 export default function PaginaChat() {
   return (
