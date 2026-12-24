@@ -1,9 +1,10 @@
 // BIENVENIDA: video de Tanix presentando TANOSOFT (qué construimos y cómo trabajamos).
-// El video vive en public/videos/. preload="none": no se descarga hasta que la persona
-// le da play (pesa unos 24 MB), mientras tanto se ve la imagen de portada (poster).
+// El video vive en public/videos/. No se descarga hasta que la persona le da play
+// (pesa unos 24 MB); mientras tanto se ve la imagen de portada (poster).
 
 import Link from "next/link";
 import Palabras from "./Palabras";
+import Video from "./Video";
 
 export default function Bienvenida() {
   return (
@@ -16,17 +17,7 @@ export default function Bienvenida() {
         </div>
 
         <div className="bienvenida-video revelar">
-          <video
-            src="/videos/tanosoft-bienvenida.mp4"
-            poster="/videos/tanosoft-bienvenida-portada.jpg"
-            controls
-            preload="none"
-            playsInline
-            width="1920"
-            height="1080"
-          >
-            Tu navegador no puede reproducir este video.
-          </video>
+          <Video src="/videos/tanosoft-bienvenida.mp4" poster="/videos/tanosoft-bienvenida-portada.jpg" titulo="Conoce TANOSOFT" />
         </div>
 
         <p className="bienvenida-chat">

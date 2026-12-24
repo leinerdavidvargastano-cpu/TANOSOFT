@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Pie from "@/components/Pie";
 import Ficha from "@/components/Ficha";
+import Video from "@/components/Video";
 import { SERVICIOS, buscarServicio } from "@/datos/servicios";
 import { seo, fichaServicio } from "@/lib/seo";
 
@@ -71,9 +72,7 @@ export default async function PaginaServicio({ params }) {
           {servicio.video ? (
             // Cuando el video exista: guárdalo en public/videos/ y pon su dirección en
             // datos/servicios.jsx, por ejemplo  video: "/videos/bases-de-datos.mp4"
-            <video className="detalle-video" src={servicio.video} controls preload="metadata">
-              Tu navegador no puede reproducir este video.
-            </video>
+            <Video className="detalle-video" src={servicio.video} titulo={servicio.titulo} />
           ) : (
             // Espacio reservado para el video de Tanix (todavía no existe)
             <div
