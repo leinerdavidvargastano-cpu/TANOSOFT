@@ -1,12 +1,15 @@
-// BOTÓN FLOTANTE DE WHATSAPP: fijo en la esquina inferior derecha de todas las páginas.
+"use client";
+// BOTÓN FLOTANTE DE WHATSAPP: fijo en la esquina inferior derecha de todas las páginas, menos la escuela.
 // El número se cambia en datos/config.js.
+import { usePathname } from "next/navigation";
 import { CONFIG } from "@/datos/config";
 
 const MENSAJE = "¡Hola! Vengo de la página de TANOSOFT y quiero más información.";
 
 export default function BotonWhatsApp() {
   const { whatsapp } = CONFIG.contacto;
-  if (!whatsapp) return null;
+  const ruta = usePathname();
+  if (!whatsapp || /^\/escuela(\/|$)/.test(ruta)) return null; // la escuela es solo para aprender
 
   return (
     <a

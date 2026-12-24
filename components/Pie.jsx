@@ -43,6 +43,7 @@ export default function Pie({ prefijo = "" }) {
               <li><Link href="/cuanto-cuesta-una-pagina-web">Precios</Link></li>
               <li><Link href="/cotizador">Cotiza tu proyecto</Link></li>
               <li><Link href="/chat">Chat en vivo</Link></li>
+              <li><Link href="/escuela">Escuela de programación</Link></li>
             </ul>
           </nav>
         </div>

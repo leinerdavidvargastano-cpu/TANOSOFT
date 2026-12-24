@@ -19,6 +19,11 @@ export const PAGINAS = {
     titulo: "Chat en vivo: cuéntanos tu proyecto | TANOSOFT",
     descripcion: "Entra con Google y habla directamente con el equipo de TANOSOFT sobre tu página web, tienda online o sistema.",
   },
+  "/escuela": {
+    titulo: "Escuela de programación: videos gratis | TANOSOFT",
+    descripcion: "Aprende programación con videos cortos en español: HTML, CSS, JavaScript, Python, React, Next.js, Angular, Node.js, Express, SQL, Git y GitHub.",
+    imagen: { url: "/img/compartir-escuela.jpg", width: 1200, height: 630, alt: "Escuela de programación de TANOSOFT" },
+  },
   "/servicios/paginas-web": {
     titulo: "Diseño de páginas web en Medellín | TANOSOFT",
     descripcion: "Diseño de páginas web en Medellín y toda Colombia: que te encuentren en internet, conozcan lo que haces y te escriban. Cotiza la tuya en línea.",

@@ -10,6 +10,6 @@ const MiniChat = dynamic(() => import("./chat/MiniChat"), { ssr: false });
 export default function ChatFlotante() {
   const haySesion = useHaySesion();
   const ruta = usePathname();
-  if (!haySesion || /^\/(chat|panel)(\/|$)/.test(ruta)) return null; // ahí ya está el chat completo
+  if (!haySesion || /^\/(chat|panel|escuela)(\/|$)/.test(ruta)) return null; // ahí ya está el chat completo; la escuela es solo para aprender
   return <MiniChat />;
 }

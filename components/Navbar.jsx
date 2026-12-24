@@ -11,6 +11,7 @@ const ICONOS = {
   inicio: <><path d="M3 11l9-8 9 8" /><path d="M5 9.5V21h14V9.5M10 21v-6h4v6" /></>,
   servicios: <><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" /></>,
   proyectos: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V4h6v3M3 12.5h18" /></>,
+  escuela: <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11.2V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.8M22 9v6" /></>,
   sobreMi: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
   contacto: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></>,
   entrar: <><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5" /><path d="M4 12h11M11 8l4 4-4 4" /></>,
@@ -20,11 +21,12 @@ const ICONOS = {
 // Decorativo: el texto de al lado ya dice a dónde lleva
 const Icono = ({ nombre }) => <svg viewBox="0 0 24 24" className="menu-icono" aria-hidden="true">{ICONOS[nombre]}</svg>;
 
-// Los enlaces del menú. Cada href="#algo" apunta a una sección con ese id.
+// Los enlaces del menú. Cada href="#algo" apunta a una sección con ese id; "/algo" es otra página.
 const ENLACES = [
   { href: "#inicio", texto: "Inicio", icono: "inicio" },
   { href: "#servicios", texto: "Servicios", icono: "servicios" },
   { href: "#proyectos", texto: "Proyectos", icono: "proyectos" },
+  { href: "/escuela", texto: "Escuela", icono: "escuela" },
   { href: "#sobre-mi", texto: "Sobre mí", icono: "sobreMi" },
   { href: "#contacto", texto: "Contacto", icono: "contacto" },
 ];
@@ -110,7 +112,7 @@ export default function Navbar({ prefijo = "", activoInicial = "" }) {
           {ENLACES.map((enlace) => (
             <li key={enlace.href}>
               <a
-                href={prefijo + enlace.href}
+                href={enlace.href.startsWith("#") ? prefijo + enlace.href : enlace.href}
                 className={activo === enlace.href ? "activo" : undefined}
                 // aria-current: le dice al lector de pantalla "estás en esta sección"
                 aria-current={activo === enlace.href ? "location" : undefined}

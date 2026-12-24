@@ -2003,7 +2003,7 @@ button:focus-visible {
 .menu a:not(.boton) .menu-icono { color: var(--acento-claro); transition: transform 0.2s ease; }
 .menu a:not(.boton):hover .menu-icono { transform: translateY(-2px); }
 /* Computador angosto: con iconos no caben todos los enlaces, quedan solo los textos */
-@media (min-width: 901px) and (max-width: 1150px) { .menu-icono { display: none; } }
+@media (min-width: 901px) and (max-width: 1250px) { .menu-icono { display: none; } }
 @media (min-width: 1151px) and (max-width: 1300px) { .menu { gap: 1.1rem; } }
 @media (max-width: 900px) {
   .menu a:not(.boton) { display: flex; justify-content: flex-start; gap: 0.9rem; }
@@ -2077,3 +2077,54 @@ button:focus-visible {
 .video:fullscreen { width: 100vw; height: 100vh; border-radius: 0; }
 .video:fullscreen video { object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .video-grande, .video-controles { transition: none; } .video-cargando { animation-duration: 3s; } }
+
+/* ---------- ESCUELA DE PROGRAMACIÓN (components/Escuela.jsx) ---------- */
+/* Computador: tecnologías y texto a la izquierda, video vertical a la derecha */
+.escuela {
+  display: grid;
+  grid-template: "lista video" auto "texto video" 1fr / minmax(0, 1fr) 22rem;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.escuela-lista { grid-area: lista; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; list-style: none; }
+.escuela-boton {
+  display: grid; justify-items: center; align-content: center; gap: 0.6rem;
+  width: 100%; min-height: 7rem; padding: 0.9rem 0.6rem;
+  border: 1px solid rgba(207, 204, 205, 0.16); border-radius: var(--radio);
+  background: linear-gradient(160deg, rgba(26, 26, 26, 0.9), rgba(10, 10, 10, 0.9));
+  color: var(--texto); font: 600 0.95rem var(--letra), system-ui, sans-serif; white-space: nowrap;
+  cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease;
+}
+.escuela-boton:hover { border-color: var(--acento-claro); }
+.escuela-boton[aria-pressed="true"] { border-color: var(--acento-claro); background: var(--vinotinto); }
+.escuela-boton:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+.escuela-logos { display: flex; gap: 0.35rem; }
+.escuela-logos img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.escuela-texto { grid-area: texto; }
+.escuela-texto h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.25; text-wrap: balance; }
+.escuela-texto p { max-width: 34rem; margin-top: 0.6rem; color: var(--texto-suave); }
+.escuela-video {
+  grid-area: video;
+  width: min(22rem, 100%); aspect-ratio: 9 / 16;
+  border: 1px solid rgba(232, 112, 138, 0.35); border-radius: var(--radio);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+@media (min-width: 901px) and (max-width: 1100px) { .escuela-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Celular y tablet: las tecnologías en una fila que se desliza y el video debajo */
+@media (max-width: 900px) {
+  .escuela { grid-template: "lista" "texto" "video" / minmax(0, 1fr); gap: 1.4rem; }
+  .escuela-lista { display: flex; gap: 0.7rem; margin-inline: calc(var(--margen) * -1); padding: 0.4rem var(--margen) 0.8rem; overflow-x: auto; }
+  .escuela-lista li { flex: 0 0 7.2rem; }
+  .escuela-boton { min-height: 6.2rem; }
+  .escuela-texto { text-align: center; }
+  .escuela-texto p { margin-inline: auto; }
+  .escuela-video { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .escuela-boton { transition: none; } }
+/* La página /escuela: barra y pie propios */
+.escuela-pagina { padding-top: 4.5rem; }
+.escuela-pagina h1 { margin-bottom: 1rem; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; text-wrap: balance; }
+.escuela-salir { padding: 0.6rem 0; color: var(--texto-suave); text-underline-offset: 0.3em; }
+.escuela-salir:hover { color: var(--texto); }
+.escuela-pie { padding: 1.5rem 0; border-top: 1px solid rgba(207, 204, 205, 0.12); color: var(--texto-suave); font-size: 0.9rem; text-align: center; }

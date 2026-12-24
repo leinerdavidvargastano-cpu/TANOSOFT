@@ -19,5 +19,5 @@ test("cada servicio tiene su texto para Google", () => {
 });
 
 test("la imagen para compartir existe", () => {
-  assert.ok(existsSync("public" + seo("/").openGraph.images[0].url));
+  for (const ruta of Object.keys(PAGINAS)) assert.ok(existsSync("public" + seo(ruta).openGraph.images[0].url), ruta);
 });
