@@ -5,13 +5,27 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import JuegoBarra from "./JuegoBarra";
 
+// Iconos del menú: dibujos de línea en una caja de 24 x 24
+const ICONOS = {
+  inicio: <><path d="M3 11l9-8 9 8" /><path d="M5 9.5V21h14V9.5M10 21v-6h4v6" /></>,
+  servicios: <><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" /></>,
+  proyectos: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V4h6v3M3 12.5h18" /></>,
+  sobreMi: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
+  contacto: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></>,
+  entrar: <><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5" /><path d="M4 12h11M11 8l4 4-4 4" /></>,
+  chat: <path d="M4 5h16v11H10l-5 4v-4H4z" />,
+  cotizar: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" /></>,
+};
+// Decorativo: el texto de al lado ya dice a dónde lleva
+const Icono = ({ nombre }) => <svg viewBox="0 0 24 24" className="menu-icono" aria-hidden="true">{ICONOS[nombre]}</svg>;
+
 // Los enlaces del menú. Cada href="#algo" apunta a una sección con ese id.
 const ENLACES = [
-  { href: "#inicio", texto: "Inicio" },
-  { href: "#servicios", texto: "Servicios" },
-  { href: "#proyectos", texto: "Proyectos" },
-  { href: "#sobre-mi", texto: "Sobre mí" },
-  { href: "#contacto", texto: "Contacto" },
+  { href: "#inicio", texto: "Inicio", icono: "inicio" },
+  { href: "#servicios", texto: "Servicios", icono: "servicios" },
+  { href: "#proyectos", texto: "Proyectos", icono: "proyectos" },
+  { href: "#sobre-mi", texto: "Sobre mí", icono: "sobreMi" },
+  { href: "#contacto", texto: "Contacto", icono: "contacto" },
 ];
 
 // ¿Esta persona ya entró al chat? Mira la sesión que Supabase deja guardada en el navegador,
@@ -112,16 +126,18 @@ export default function Navbar({ prefijo = "", activoInicial = "" }) {
                 aria-current={activo === enlace.href ? "location" : undefined}
                 onClick={cerrar}
               >
-                {enlace.texto}
+                <Icono nombre={enlace.icono} />{enlace.texto}
               </a>
             </li>
           ))}
           <li>
-            <Link href="/chat" className="boton boton-secundario" onClick={cerrar}>{conSesion ? "Mi chat" : "Iniciar sesión"}</Link>
+            <Link href="/chat" className="boton boton-secundario" onClick={cerrar}>
+              <Icono nombre={conSesion ? "chat" : "entrar"} />{conSesion ? "Mi chat" : "Iniciar sesión"}
+            </Link>
           </li>
           <li>
             {/* El botón amarillo abre el cotizador */}
-            <Link href="/cotizador" className="boton" onClick={cerrar}>Cotizar</Link>
+            <Link href="/cotizador" className="boton" onClick={cerrar}><Icono nombre="cotizar" />Cotizar</Link>
           </li>
         </ul>
 

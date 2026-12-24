@@ -1978,3 +1978,27 @@ button:focus-visible {
   .js .revelar .palabra, .hero h1 .palabra, .hero h1 .hero-brillo .palabra { opacity: 1; animation: none; }
   .js .revelar .resaltado { background-size: 100% 100%; transition: none; }
 }
+
+
+/* ---------- ICONOS DEL MENÚ ---------- */
+.menu a { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; white-space: nowrap; }
+.menu-icono {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;      /* toma el color del texto */
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.menu a:not(.boton) .menu-icono { color: var(--acento-claro); transition: transform 0.2s ease; }
+.menu a:not(.boton):hover .menu-icono { transform: translateY(-2px); }
+/* Computador angosto: con iconos no caben todos los enlaces, quedan solo los textos */
+@media (min-width: 901px) and (max-width: 1150px) { .menu-icono { display: none; } }
+@media (min-width: 1151px) and (max-width: 1300px) { .menu { gap: 1.1rem; } }
+@media (max-width: 900px) {
+  .menu a:not(.boton) { display: flex; justify-content: flex-start; gap: 0.9rem; }
+  .menu .boton { display: flex; }
+  .menu a:not(.boton) .menu-icono { width: 1.35rem; height: 1.35rem; }
+}
