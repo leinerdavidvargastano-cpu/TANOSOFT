@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Poppins } from "next/font/google";
 import { CONFIG } from "@/datos/config";
 import Cargador from "@/components/Cargador";
 import Revelador from "@/components/Revelador";
@@ -6,6 +7,9 @@ import FondoSimbolos from "@/components/FondoSimbolos";
 import AvisoTerminos from "@/components/AvisoTerminos";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
 import ChatFlotante from "@/components/ChatFlotante";
+
+// La letra de títulos, menú y botones (geométrica). Next la guarda en la página: no se le pide nada a Google al visitarla
+const letra = Poppins({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--letra" });
 
 // Lo común a todas las páginas. El título y la descripción de cada una están en datos/seo.js
 export const metadata = {
@@ -19,7 +23,7 @@ export default function RootLayout({ children }) {
   return (
     // suppressHydrationWarning: el script de abajo agrega la clase "js" antes de que
     // React cargue; esto le dice a React que esa diferencia es intencional.
-    <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="es" className={letra.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Marca que hay JavaScript, antes de pintar la página.
             El CSS solo oculta los elementos .revelar si existe esta clase. */}

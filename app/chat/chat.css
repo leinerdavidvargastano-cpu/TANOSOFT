@@ -8,7 +8,7 @@
 .acceso > p { line-height: 1.5; }
 .acceso-cuenta { overflow-wrap: anywhere; }
 .acceso-otra-app { padding: 0.8rem 1rem; border-left: 3px solid var(--cta); background: rgba(0, 0, 0, 0.35); }
-.acceso .boton { font: inherit; font-weight: 700; text-align: center; }
+.acceso .boton { font-size: inherit; font-weight: 700; line-height: inherit; text-align: center; }
 /* Entrar con Google. ".acceso" va delante para ganarle siempre al amarillo de .boton (globals.css) */
 .acceso-entrar { justify-items: center; max-width: 420px; padding-block: 2.4rem; text-align: center; }
 .acceso-logo { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(140, 38, 67, 0.45); }
@@ -21,11 +21,11 @@
 /* Correo y contraseña (components/chat/ConCorreo.jsx) */
 .acceso-o { display: flex; align-items: center; gap: 0.8rem; width: 100%; font-size: 0.9rem; }
 .acceso-o::before, .acceso-o::after { content: ""; flex: 1; height: 1px; background: rgba(207, 204, 205, 0.25); }
-.acceso-correo { display: grid; gap: 1rem; width: 100%; }
+.acceso-correo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; width: 100%; }
 .acceso-correo h3 { font-size: 1.15rem; }
 .acceso-correo > p { color: var(--texto-suave); font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere; }
 .acceso-correo .campo { text-align: left; }
-.acceso-caja { position: relative; display: grid; }
+.acceso-caja { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 .acceso-caja:has(.acceso-ver) input { padding-right: 5.2rem; }
 .acceso-ver { position: absolute; right: 0.3rem; top: 50%; min-width: 4.4rem; min-height: 2.5rem; transform: translateY(-50%); border: 0; background: none; color: var(--texto-suave); font: inherit; font-size: 0.85rem; cursor: pointer; }
 #acceso-codigo { font-size: 1.3rem; letter-spacing: 0.3em; }
