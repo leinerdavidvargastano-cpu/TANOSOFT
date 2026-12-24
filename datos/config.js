@@ -9,7 +9,7 @@ export const CONFIG = {
   // Si compras un dominio, cambia solo esta línea (sin "/" al final).
   sitio: "https://tanosoft.onrender.com",
   // Código de Google Search Console (opción "Etiqueta HTML"): solo lo que va dentro de content="..."
-  verificacionGoogle: "",
+  verificacionGoogle: "RvSSWNKGNQmQ272dWogBXarH8q4ZVWfLWltJ9UV44aQ",
 
   // ---------- CHAT EN VIVO ----------
   // Páginas /chat (clientes) y /panel (tú). Los pasos están en supabase/GUIA.md
