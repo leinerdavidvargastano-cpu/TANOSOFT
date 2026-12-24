@@ -4,6 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { db, explicarError } from "@/lib/chat/supabase";
+import { ERROR_WHATSAPP, esWhatsApp, formatearTelefono } from "@/lib/telefono";
 
 export default function Completar({ usuario, alTerminar }) {
   const [whatsapp, setWhatsapp] = useState("");
@@ -16,8 +17,7 @@ export default function Completar({ usuario, alTerminar }) {
     evento.preventDefault();
     if (enviando) return;
     const e = {};
-    const cifras = whatsapp.replace(/\D/g, "").length;
-    if (cifras < 7 || cifras > 15) e.whatsapp = "Revisa el número.";
+    if (!esWhatsApp(whatsapp)) e.whatsapp = ERROR_WHATSAPP;
     if (!acepta) e.acepta = "Necesitamos tu autorización para guardar tus datos.";
     setErrores(e);
     const primero = Object.keys(e)[0];
@@ -36,8 +36,8 @@ export default function Completar({ usuario, alTerminar }) {
       <p className="acceso-cuenta">Entraste como <strong>{usuario.email}</strong>. <button type="button" className="panel-enlace" onClick={() => db.auth.signOut({ scope: "local" })}>Usar otra cuenta</button></p>
       <div className="campo">
         <label htmlFor="registro-whatsapp">Tu WhatsApp</label>
-        <input id="registro-whatsapp" type="tel" autoComplete="tel" maxLength={25} placeholder="Ej: 300 123 4567" value={whatsapp}
-          onChange={(e) => { setWhatsapp(e.target.value); setErrores({ ...errores, whatsapp: undefined }); }}
+        <input id="registro-whatsapp" type="tel" autoComplete="tel" placeholder="Ej: 300 123 4567" value={whatsapp}
+          onChange={(e) => { setWhatsapp(formatearTelefono(e.target.value)); setErrores({ ...errores, whatsapp: undefined }); }}
           aria-invalid={Boolean(errores.whatsapp)} aria-describedby={errores.whatsapp ? "error-whatsapp" : undefined} />
         {errores.whatsapp && <span className="campo-error" id="error-whatsapp">{errores.whatsapp}</span>}
       </div>

@@ -4,6 +4,7 @@
 // su propio dispositivo (localStorage) para seguir después; sus datos personales, no.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CONFIG } from "@/datos/config";
+import { ERROR_WHATSAPP, esWhatsApp, formatearTelefono } from "@/lib/telefono";
 import { PRECIOS_DE_EJEMPLO } from "@/datos/cotizador";
 import { INICIAL, agregarFuncion, calcular, etapasDe, faltaEn, quitarFuncion, textoTotal } from "@/lib/cotizador/precios";
 import { crearCodigo, crearPDF, textoWhatsApp } from "@/lib/cotizador/documento";
@@ -134,6 +135,7 @@ function Final({ p, c, irA }) {
   function preparar() {
     const e = {};
     if (cliente.nombre.trim().length < 2) e.nombre = "Escribe tu nombre.";
+    if (cliente.whatsapp && !esWhatsApp(cliente.whatsapp)) e.whatsapp = ERROR_WHATSAPP;
     if (cliente.correo.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cliente.correo.trim())) e.correo = "Revisa el correo.";
     setErrores(e);
     const primero = Object.keys(e)[0];
@@ -163,7 +165,7 @@ function Final({ p, c, irA }) {
   const campo = (id, texto, resto = {}) => (
     <label className="cot-campo">{texto}
       <input id={`cot-${id}`} type="text" maxLength={100} value={cliente[id]} aria-invalid={Boolean(errores[id])}
-        onChange={(e) => { setCliente({ ...cliente, [id]: e.target.value }); setErrores({ ...errores, [id]: undefined }); }} {...resto} />
+        onChange={(e) => { setCliente({ ...cliente, [id]: id === "whatsapp" ? formatearTelefono(e.target.value) : e.target.value }); setErrores({ ...errores, [id]: undefined }); }} {...resto} />
       {errores[id] && <span className="cot-error">{errores[id]}</span>}
     </label>
   );

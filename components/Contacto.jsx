@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from "react";
 import { CONFIG } from "@/datos/config";
+import { esTelefono, formatearTelefono } from "@/lib/telefono";
 import Palabras from "./Palabras";
 
 const SERVICIOS = [
@@ -28,6 +29,8 @@ function validar(datos) {
   if (datos.nombre.trim().length < 2) errores.nombre = "Escribe tu nombre.";
   // Expresión regular: algo@algo.algo, sin espacios
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo.trim())) errores.correo = "Escribe un correo válido.";
+  // Es opcional, pero si lo escriben debe servir para llamar
+  if (datos.telefono && !esTelefono(datos.telefono)) errores.telefono = "Revisa el teléfono: son 10 números. Si es de otro país, empieza con +.";
   if (datos.mensaje.trim().length < 10) errores.mensaje = "Cuéntanos un poco más (mínimo 10 caracteres).";
   return errores;
 }
@@ -109,7 +112,7 @@ export default function Contacto() {
   // Un solo manejador para todos los campos: usa el atributo "name" del input
   function alEscribir(evento) {
     const { name, value } = evento.target;
-    setDatos((anterior) => ({ ...anterior, [name]: value }));
+    setDatos((anterior) => ({ ...anterior, [name]: name === "telefono" ? formatearTelefono(value) : value }));
     // Si el campo tenía error y ya lo están corrigiendo, quitamos el error
     if (errores[name]) setErrores((anterior) => ({ ...anterior, [name]: undefined }));
   }
@@ -242,6 +245,7 @@ export default function Contacto() {
             <div className="campo">
               <label htmlFor="campo-telefono">Teléfono <span>(opcional)</span></label>
               <input type="tel" autoComplete="tel" placeholder="300 000 0000" {...campo("telefono")} />
+              {error("telefono")}
             </div>
           </div>
 
