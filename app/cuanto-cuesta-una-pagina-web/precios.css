@@ -1,0 +1,21 @@
+/* PÁGINA DE PRECIOS (lo demás usa los estilos .detalle de globals.css) */
+.precios > section { margin-bottom: 3rem; }
+.precios > section > h2 { margin-bottom: 1.2rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+.precios .detalle-resumen { margin: 1rem 0 1.5rem; }
+.precios .detalle-resumen strong, .precios-ejemplo strong { color: var(--texto); }
+.precios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.2rem; list-style: none; }
+.precios .detalle-caja p { color: var(--texto-suave); line-height: 1.6; }
+.precios-grid h3 { font-size: 1.15rem; }
+.precios .detalle-caja .precios-valor { margin: 0.4rem 0 0; color: var(--cta); font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+.precios .precios-suave { margin-bottom: 0.9rem; font-size: 0.9rem; }
+.precios .precios-puntos { display: block; margin-top: 0.9rem; padding-left: 1.1rem; list-style: disc; }
+.precios .precios-puntos li { display: list-item; margin-bottom: 0.35rem; }
+.precios .precios-lista > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; padding: 0.7rem 0; border-top: 1px solid rgba(207, 204, 205, 0.15); }
+.precios-lista dt { color: var(--texto-suave); }
+.precios-lista dd { margin: 0; font-weight: 600; }
+.precios .detalle-listas h2 { margin-bottom: 0.3rem; }
+.precios-preguntas { display: grid; gap: 0.8rem; }
+.precios-preguntas .detalle-caja { padding: 0; }
+.precios-preguntas summary { padding: 1rem 1.2rem; font-weight: 600; cursor: pointer; }
+.precios-preguntas p { padding: 0 1.2rem 1.1rem; }
+.precios .precios-nota { margin-top: 0.8rem; font-size: 0.9rem; }

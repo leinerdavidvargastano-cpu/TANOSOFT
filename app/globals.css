@@ -1723,6 +1723,8 @@ button:focus-visible {
 .detalle-cta p { color: var(--texto-suave); }
 
 /* Enlaces a los demás servicios */
+.detalle-precio { margin-top: 0.6rem; }
+.detalle-precio a { color: var(--cta); }
 .detalle-otros { margin-top: 4rem; }
 .detalle-otros h2 { font-size: 1.3rem; margin-bottom: 1.2rem; }
 .detalle-otros ul {

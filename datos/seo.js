@@ -8,8 +8,12 @@ export const PAGINAS = {
     descripcion: "Creamos páginas web, tiendas online y sistemas para negocios en Medellín y toda Colombia. Mira el precio estimado y escríbenos por WhatsApp.",
   },
   "/cotizador": {
-    titulo: "¿Cuánto cuesta una página web? Cotiza gratis | TANOSOFT",
+    titulo: "Cotiza tu página web o tienda online gratis | TANOSOFT",
     descripcion: "Elige lo que necesitas y mira el precio estimado de tu página web, tienda online o software en pesos colombianos. Descarga la cotización en PDF.",
+  },
+  "/cuanto-cuesta-una-pagina-web": {
+    titulo: "¿Cuánto cuesta una página web en Medellín? | TANOSOFT",
+    descripcion: "Precios de páginas web y tiendas online en pesos colombianos: qué incluye cada una, qué se paga una sola vez y qué se paga cada mes o cada año.",
   },
   "/chat": {
     titulo: "Chat en vivo: cuéntanos tu proyecto | TANOSOFT",

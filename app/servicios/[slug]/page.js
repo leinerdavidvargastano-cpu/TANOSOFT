@@ -60,6 +60,9 @@ export default async function PaginaServicio({ params }) {
               <h1>{servicio.titulo}</h1>
             </div>
             <p className="detalle-resumen">{servicio.texto}</p>
+            {["paginas-web", "tiendas-online"].includes(slug) && (
+              <p className="detalle-resumen detalle-precio"><Link href="/cuanto-cuesta-una-pagina-web">Mira cuánto cuesta y qué incluye</Link></p>
+            )}
           </div>
         </section>
 
