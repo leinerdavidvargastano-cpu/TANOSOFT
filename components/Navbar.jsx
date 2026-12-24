@@ -11,7 +11,6 @@ const ENLACES = [
   { href: "#servicios", texto: "Servicios" },
   { href: "#proyectos", texto: "Proyectos" },
   { href: "#sobre-mi", texto: "Sobre mí" },
-  { href: "#tecnologias", texto: "Tecnologías" },
   { href: "#contacto", texto: "Contacto" },
 ];
 

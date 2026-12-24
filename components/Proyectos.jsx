@@ -1,5 +1,6 @@
 // PROYECTOS: tarjetas creadas desde la lista "proyectos" de datos/config.js
 import { CONFIG } from "@/datos/config";
+import Palabras from "./Palabras";
 
 // Tarjeta de un proyecto. Es un componente pequeño dentro del mismo archivo.
 function TarjetaProyecto({ proyecto, i }) {
@@ -28,20 +29,10 @@ function TarjetaProyecto({ proyecto, i }) {
         <h3>{proyecto.nombre}</h3>
         {proyecto.descripcion && <p>{proyecto.descripcion}</p>}
 
-        {proyecto.tecnologias?.length > 0 && (
-          <ul className="proyecto-tecnologias" aria-label="Tecnologías usadas">
-            {proyecto.tecnologias.map((tec) => <li key={tec}>{tec}</li>)}
-          </ul>
-        )}
-
-        {(proyecto.demo || proyecto.codigo) && (
+        {/* "tecnologias" y "codigo" siguen en config.js, pero no se muestran: al cliente no le dicen nada */}
+        {proyecto.demo && (
           <div className="proyecto-enlaces">
-            {proyecto.demo && (
-              <a href={proyecto.demo} className="boton" target="_blank" rel="noopener">Ver sitio</a>
-            )}
-            {proyecto.codigo && (
-              <a href={proyecto.codigo} className="boton boton-secundario" target="_blank" rel="noopener">Ver código</a>
-            )}
+            <a href={proyecto.demo} className="boton" target="_blank" rel="noopener">Ver sitio</a>
           </div>
         )}
       </div>
@@ -72,7 +63,7 @@ export default function Proyectos() {
 
         <div className="encabezado-seccion revelar">
           <span className="etiqueta">Proyectos</span>
-          <h2>Trabajos que hablan por nosotros</h2>
+          <h2><Palabras texto="Trabajos que" /> <span className="resaltado"><Palabras texto="hablan por nosotros" desde={2} /></span></h2>
           <p>Algunos de los proyectos que hemos construido. Cada uno resolvió una necesidad real.</p>
         </div>
 

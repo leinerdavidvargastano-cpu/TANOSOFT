@@ -20,7 +20,9 @@ export default function Acceso({ titulo, texto }) {
   }
 
   return (
-    <div className="formulario acceso">
+    <div className="formulario acceso acceso-entrar">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/img/logo-icono.png" alt="" className="acceso-logo" width="72" height="72" />
       <h2>{titulo}</h2>
       <p>{texto}</p>
       {enOtraApp && <p className="acceso-otra-app">Abre esta página en Chrome o Safari: Google no permite entrar desde esta aplicación.</p>}
@@ -33,7 +35,7 @@ export default function Acceso({ titulo, texto }) {
         </svg>
         {abriendo ? "Abriendo Google…" : "Continuar con Google"}
       </button>
-      <p className="formulario-estado" role="status">{estado}</p>
+      <p className="formulario-estado acceso-estado" role="status">{estado}</p>
     </div>
   );
 }

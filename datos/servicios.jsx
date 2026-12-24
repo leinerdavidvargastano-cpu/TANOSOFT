@@ -16,10 +16,10 @@ export const SERVICIOS = [
     slug: "paginas-web",
     titulo: "Desarrollo de páginas web",
     imagen: "/img/servicios/paginas-web.webp",
-    texto: "Sitios corporativos, páginas de presentación, landing pages y páginas para pequeños negocios.",
+    texto: "Que te encuentren en internet, conozcan lo que haces y te escriban.",
     icono: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /></>,
     queEs:
-      "Una página web es la casa de tu negocio en internet: el lugar donde la gente te encuentra, conoce lo que haces y decide contactarte. Puede ser una sola página de presentación (landing page) o un sitio con varias secciones como servicios, galería, preguntas frecuentes y contacto.",
+      "Una página web es la casa de tu negocio en internet: el lugar donde la gente te encuentra, conoce lo que haces y decide contactarte. Puede ser una sola página de presentación o un sitio con varias secciones como servicios, galería, preguntas frecuentes y contacto.",
     paraQue: [
       "Mostrar tus productos o servicios las 24 horas, todos los días.",
       "Aparecer en Google cuando alguien busca lo que ofreces.",
@@ -37,7 +37,7 @@ export const SERVICIOS = [
     slug: "tiendas-online",
     titulo: "Tiendas online",
     imagen: "/img/servicios/tiendas-online.webp",
-    texto: "Experiencias de comercio electrónico para mostrar productos y facilitar las ventas por internet.",
+    texto: "Vende a cualquier hora, con tus productos, precios y pedidos en un solo lugar.",
     icono: <><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /><path d="M3 4h2.5l2.2 11h10.3l2-7.5H6.2" /></>,
     queEs:
       "Una tienda online es una página web pensada para vender: muestra un catálogo de productos con fotos, precios y descripciones, y permite que el cliente los agregue a un carrito y haga su pedido o pague por internet.",
@@ -56,12 +56,12 @@ export const SERVICIOS = [
   },
   {
     slug: "frontend",
-    titulo: "Desarrollo frontend",
+    titulo: "Diseño que atrae clientes",
     imagen: "/img/servicios/frontend.webp",
-    texto: "Interfaces visuales atractivas, interactivas, rápidas y adaptables a computadoras, tabletas y celulares.",
+    texto: "Páginas bonitas y fáciles de usar, que se ven bien en el celular y en el computador.",
     icono: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></>,
     queEs:
-      "El frontend es todo lo que ves y tocas en una página o aplicación: los colores, los botones, los menús, las animaciones y la forma en que todo se acomoda en la pantalla. Es la cara de tu proyecto.",
+      "El diseño es todo lo que tus clientes ven y tocan en tu página: los colores, los botones, los menús, las animaciones y la forma en que todo se acomoda en la pantalla. Es la cara de tu proyecto.",
     paraQue: [
       "Que tu página se vea bien en computador, tableta y celular.",
       "Que la gente encuentre fácilmente lo que busca.",
@@ -70,23 +70,23 @@ export const SERVICIOS = [
     ],
     porQue: [
       "La primera impresión cuenta: un diseño claro hace que la gente se quede.",
-      "Una interfaz fácil de usar convierte más visitas en clientes.",
+      "Una página fácil de usar convierte más visitas en clientes.",
       "La mayoría de visitas llegan desde el celular, y tiene que verse perfecto ahí.",
     ],
     video: "",
   },
   {
     slug: "backend",
-    titulo: "Desarrollo backend",
+    titulo: "Sistemas para tu negocio",
     imagen: "/img/servicios/backend.webp",
-    texto: "Sistemas que procesan información, gestionan usuarios, conectan servicios y permiten que una aplicación funcione detrás de su interfaz.",
+    texto: "Pedidos, reservas, pagos y cuentas de clientes funcionando de forma ordenada.",
     icono: <><rect x="3" y="3" width="18" height="7" rx="2" /><rect x="3" y="14" width="18" height="7" rx="2" /><path d="M7 6.5h.01M7 17.5h.01" /></>,
     queEs:
-      "El backend es la parte que no se ve pero que hace que todo funcione: recibe la información que envías desde la página, la procesa, la guarda y responde. Es como la cocina de un restaurante: el cliente no la ve, pero de ahí sale todo.",
+      "Un sistema es la parte que no se ve pero que hace que todo funcione: recibe los pedidos, reservas o datos de tus clientes, los guarda y los organiza. Es como la cocina de un restaurante: el cliente no la ve, pero de ahí sale todo.",
     paraQue: [
       "Crear cuentas de usuario con inicio de sesión.",
       "Procesar pedidos, pagos y reservas.",
-      "Conectar tu página con otros servicios (correo, pasarelas de pago, WhatsApp).",
+      "Conectar tu página con otros servicios (correo, pagos en línea, WhatsApp).",
       "Proteger la información de tu negocio y de tus clientes.",
     ],
     porQue: [
@@ -98,12 +98,12 @@ export const SERVICIOS = [
   },
   {
     slug: "bases-de-datos",
-    titulo: "Bases de datos",
+    titulo: "Control de clientes e inventario",
     imagen: "/img/servicios/bases-de-datos.webp",
-    texto: "Organización, almacenamiento y consulta de información mediante bases de datos SQL.",
+    texto: "Tus clientes, productos y ventas en un solo lugar, fáciles de consultar.",
     icono: <><ellipse cx="12" cy="5.5" rx="8" ry="3" /><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>,
     queEs:
-      "Una base de datos es un lugar ordenado donde se guarda la información de tu negocio: clientes, productos, ventas, citas o inventario. Funciona como un archivador digital muy organizado, con tablas parecidas a una hoja de cálculo, pero mucho más rápido, seguro y capaz de manejar miles de registros sin enredarse.",
+      "Es un lugar ordenado donde se guarda toda la información de tu negocio: clientes, productos, ventas, citas o inventario. Funciona como un archivador digital muy organizado, con tablas parecidas a una hoja de cálculo, pero mucho más rápido, seguro y capaz de manejar miles de registros sin enredarse.",
     paraQue: [
       "Guardar los datos de tus clientes y su historial de compras.",
       "Llevar el control del inventario y saber qué tienes disponible.",
@@ -120,12 +120,12 @@ export const SERVICIOS = [
   },
   {
     slug: "automatizacion",
-    titulo: "Automatización de procesos",
+    titulo: "Tareas que se hacen solas",
     imagen: "/img/servicios/automatizacion.webp",
-    texto: "Flujos automatizados para reducir tareas repetitivas e integrar herramientas mediante n8n.",
+    texto: "Ahorra tiempo: mensajes, recordatorios y reportes que salen sin que nadie los haga a mano.",
     icono: <><circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.5 6h7M6 8.5V12a3 3 0 0 0 3 3h6.5" /></>,
     queEs:
-      "Automatizar es hacer que las tareas repetitivas se hagan solas. Con herramientas como n8n conectamos tus aplicaciones (formularios, correo, hojas de cálculo, WhatsApp, tu tienda) para que la información pase de una a otra sin que nadie tenga que copiarla a mano.",
+      "Automatizar es hacer que las tareas repetitivas se hagan solas. Conectamos tus aplicaciones (formularios, correo, hojas de cálculo, WhatsApp, tu tienda) para que la información pase de una a otra sin que nadie tenga que copiarla a mano.",
     paraQue: [
       "Enviar un correo o mensaje automático cuando alguien llena un formulario.",
       "Pasar los pedidos de tu tienda a una hoja de cálculo o a tu sistema.",
@@ -141,9 +141,9 @@ export const SERVICIOS = [
   },
   {
     slug: "mantenimiento",
-    titulo: "Mantenimiento y optimización",
+    titulo: "Mantenimiento de tu página",
     imagen: "/img/servicios/mantenimiento.webp",
-    texto: "Actualización, corrección de errores y mejora continua de sitios web existentes.",
+    texto: "Tu página siempre al día, rápida y sin errores.",
     icono: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />,
     queEs:
       "Una página web necesita cuidados, igual que un carro. El mantenimiento consiste en revisarla, actualizarla, corregir errores y mejorar su velocidad para que siga funcionando bien y segura con el paso del tiempo.",

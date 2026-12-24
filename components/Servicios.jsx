@@ -2,6 +2,7 @@
 // La lista vive en datos/servicios.jsx porque también la usa la página de detalle
 // de cada servicio (app/servicios/[slug]/page.js).
 import { SERVICIOS } from "@/datos/servicios";
+import Palabras from "./Palabras";
 
 
 export default function Servicios() {
@@ -11,7 +12,7 @@ export default function Servicios() {
 
         <div className="encabezado-seccion revelar">
           <span className="etiqueta">Servicios</span>
-          <h2>Lo que podemos construir para tu negocio</h2>
+          <h2><Palabras texto="Lo que podemos construir para" /> <span className="resaltado"><Palabras texto="tu negocio" desde={5} /></span></h2>
           <p>Desde tu primera página web hasta sistemas a la medida. Cuéntanos tu idea y definimos juntos el alcance.</p>
         </div>
 

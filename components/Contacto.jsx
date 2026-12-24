@@ -6,15 +6,16 @@
 
 import { useEffect, useState } from "react";
 import { CONFIG } from "@/datos/config";
+import Palabras from "./Palabras";
 
 const SERVICIOS = [
   "Desarrollo de páginas web",
   "Tiendas online",
-  "Desarrollo frontend",
-  "Desarrollo backend",
-  "Bases de datos",
-  "Automatización de procesos",
-  "Mantenimiento y optimización",
+  "Diseño que atrae clientes",
+  "Sistemas para tu negocio",
+  "Control de clientes e inventario",
+  "Tareas que se hacen solas",
+  "Mantenimiento de tu página",
   "Otro",
 ];
 
@@ -202,7 +203,7 @@ export default function Contacto() {
         {/* Columna 1: invitación y datos */}
         <div className="contacto-info revelar">
           <span className="etiqueta">Contacto</span>
-          <h2>Hablemos de tu <span className="resaltado">proyecto</span></h2>
+          <h2><Palabras texto="Hablemos de tu" /> <span className="resaltado"><Palabras texto="proyecto" desde={3} /></span></h2>
           <p>
             Cuéntanos qué necesitas y te respondemos con una propuesta clara:
             alcance, tiempos y precio. Sin compromiso.

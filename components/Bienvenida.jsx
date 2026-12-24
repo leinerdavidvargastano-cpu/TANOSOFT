@@ -3,6 +3,7 @@
 // le da play (pesa unos 24 MB), mientras tanto se ve la imagen de portada (poster).
 
 import Link from "next/link";
+import Palabras from "./Palabras";
 
 export default function Bienvenida() {
   return (
@@ -10,7 +11,7 @@ export default function Bienvenida() {
       <div className="contenedor">
         <div className="encabezado-seccion revelar">
           <span className="etiqueta">Bienvenido</span>
-          <h2>Conoce TANOSOFT en un minuto</h2>
+          <h2><Palabras texto="Conoce" /> <span className="resaltado"><Palabras texto="TANOSOFT" desde={1} /></span> <Palabras texto="en un minuto" desde={2} /></h2>
           <p>Tanix te cuenta qué construimos, cómo trabajamos y por qué cada proyecto es hecho a la medida.</p>
         </div>
 

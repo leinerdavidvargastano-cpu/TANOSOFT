@@ -1,4 +1,5 @@
 import "./globals.css";
+import Cargador from "@/components/Cargador";
 import Revelador from "@/components/Revelador";
 import FondoSimbolos from "@/components/FondoSimbolos";
 import AvisoTerminos from "@/components/AvisoTerminos";
@@ -23,8 +24,19 @@ export default function RootLayout({ children }) {
         <script
           dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }}
         />
+        {/* Intro del logo (components/IntroLogo.jsx): solo al entrar al sitio por la portada.
+            "tanosoft-visita" queda guardado mientras la pestaña siga abierta: así no se repite al navegar
+            ni al recargar. En los demás casos pone la pantalla de carga (components/Cargador.jsx); si algo falla,
+            se quita sola a los 8 segundos. La presentación no sale si la persona pidió menos movimiento o viene directo a una sección (#contacto) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var n=!sessionStorage.getItem("tanosoft-visita");sessionStorage.setItem("tanosoft-visita","1");if(n&&location.pathname==="/"&&(!location.hash||location.hash==="#inicio")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro")}else{document.documentElement.classList.add("cargando");setTimeout(function(){document.documentElement.classList.remove("cargando")},8000)}}catch(e){}',
+          }}
+        />
       </head>
       <body>
+        <Cargador />
         <FondoSimbolos />
         {children}
         <Revelador />

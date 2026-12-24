@@ -19,7 +19,7 @@ export default function PaginaChat() {
           <div className="contenedor">
             <Link href="/" className="detalle-volver"><span aria-hidden="true">←</span> Volver al inicio</Link>
             <h1>Habla con nosotros</h1>
-            <p className="detalle-resumen">Entra con tu cuenta de Google y tu conversación queda guardada.</p>
+            <p className="detalle-resumen">Cuéntanos tu idea y te respondemos aquí mismo.</p>
           </div>
         </section>
         <div className="contenedor"><ChatEnVivo /></div>

@@ -76,7 +76,7 @@ export const CONFIG = {
     },
     {
       nombre: "App de notas",
-      descripcion: "Aplicación web con API para guardar notas, con registro, inicio de sesión y reacciones.",
+      descripcion: "Aplicación para guardar tus notas en internet, con cuenta propia para cada persona.",
       imagen: "/img/notas.jpg",
       tecnologias: ["Node.js", "Express", "PostgreSQL", "JavaScript"],
       demo: "https://maylen.onrender.com",

@@ -18,7 +18,7 @@ export default function Panel() {
   const usuario = useSesion();
   if (!db) return <p className="chat-aviso">Falta conectar el chat: sigue los pasos de supabase/GUIA.md</p>;
   if (usuario === undefined) return <p className="chat-aviso" role="status">Cargando…</p>;
-  return usuario ? <Revisar key={usuario.id} usuario={usuario} /> : <Acceso titulo="Inicia sesión" texto="Entra con tu cuenta de Google." />;
+  return usuario ? <Revisar key={usuario.id} usuario={usuario} /> : <Acceso titulo="Inicia sesión" texto="Entra para ver tus conversaciones." />;
 }
 
 // Pregunta a la base si esta cuenta puede contestar

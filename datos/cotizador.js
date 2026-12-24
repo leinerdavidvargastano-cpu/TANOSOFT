@@ -49,7 +49,7 @@ export const TIPOS = [
 // ---------- 2. MODALIDADES ----------
 // requiere: lo que esa modalidad necesita para funcionar (se agrega y se explica al cliente)
 export const MODALIDADES = [
-  { id: "online", nombre: "Online", texto: "Se abre en el navegador, como Chrome o Edge. No se instala nada.", ejemplos: "Inventario para varias sucursales, reservas, CRM de clientes.", requiere: [] },
+  { id: "online", nombre: "Online", texto: "Se abre en el navegador, como Chrome o Edge. No se instala nada.", ejemplos: "Inventario para varias sucursales, reservas, registro de clientes.", requiere: [] },
   { id: "escritorio", nombre: "De escritorio", texto: "Se instala en tus computadores y puede trabajar sin internet.", ejemplos: "Sistema de caja, inventario local, programa de cotizaciones.", requiere: ["instalador", "bd-local"] },
   { id: "hibrido", nombre: "Híbrido", texto: "Un programa instalado que además guarda y muestra datos en internet.", ejemplos: "Vendes desde la caja y ves los reportes desde tu casa.", requiere: ["instalador", "bd-local", "sin-conexion", "sincronizacion"] },
 ];
@@ -175,7 +175,7 @@ export const FUNCIONES = [
   f("panel", "Panel administrativo", "Tu oficina privada para manejar todo.", "Entras con tu clave y haces cambios.", 450000, 750000, 6, { requiere: ["base-datos", "login"] }),
   f("login", "Inicio de sesión", "Solo entra quien tú autorices.", "Usuario y contraseña.", 200000, 300000, 2, { requiere: ["base-datos"] }),
   f("registro-usuarios", "Cuentas de clientes", "Tus clientes crean su cuenta.", "Perfil con sus datos.", 300000, 500000, 4, { requiere: ["base-datos", "login"] }),
-  f("clientes", "Registro de clientes (CRM)", "Todos tus clientes organizados.", "Teléfono, compras y notas.", 400000, 700000, 5, { requiere: ["base-datos"] }),
+  f("clientes", "Registro de clientes", "Todos tus clientes organizados.", "Teléfono, compras y notas.", 400000, 700000, 5, { requiere: ["base-datos"] }),
   f("empleados", "Registro de empleados", "La información de tu equipo.", "Cargo, horario y contacto.", 300000, 500000, 4, { requiere: ["base-datos"] }),
   f("base-datos", "Base de datos", "Donde queda guardada tu información, segura y ordenada.", "Clientes, productos y ventas.", 250000, 400000, 3),
   f("documentos", "Guardar documentos", "Archivos y fotos en un solo sitio.", "Contratos y facturas.", 250000, 450000, 3, { requiere: ["base-datos"] }),
@@ -214,7 +214,7 @@ export const FUNCIONES = [
   f("tareas", "Automatizar una tarea repetitiva", "Dejamos en automático algo que haces a mano.", "Copiar pedidos a Excel.", 350000, 650000, 4, { unidad: "tareas" }),
   f("flujos", "Flujo de trabajo personalizado", "Varios pasos conectados, a tu manera.", "Pedido, aprobación, compra y aviso.", 0, 0, 0, evaluar),
   // Posicionamiento
-  f("seo", "Aparecer en Google (SEO inicial)", "Preparamos la página para que los buscadores la entiendan.", "Títulos, descripciones y mapa del sitio.", 150000, 250000, 2),
+  f("seo", "Preparar tu página para Google", "Preparamos la página para que los buscadores la entiendan.", "Títulos, descripciones y mapa del sitio.", 150000, 250000, 2),
   f("analitica", "Estadísticas de visitas", "Cuánta gente entra y qué mira.", "Tus páginas más vistas.", 80000, 120000, 0.5),
   f("buscadores", "Registro en buscadores", "Avisamos a Google que tu página existe.", "Google Search Console.", 60000, 100000, 0.5),
   f("campanas", "Conectar publicidad", "Mide si tus anuncios traen clientes.", "Anuncios de Facebook o Google.", 120000, 200000, 1, { externo: "Inversión en publicidad" }),
@@ -236,7 +236,7 @@ export const GRUPOS = [
 // ---------- 6. PROBLEMAS Y RECOMENDACIONES ----------
 // Nada de esto se suma al precio hasta que el cliente lo acepta.
 export const PROBLEMAS = [
-  { id: "clientes", texto: "Pierdo información de mis clientes", solucion: "Registro de clientes (CRM) y base de datos", tipo: "empresarial", funciones: ["clientes"] },
+  { id: "clientes", texto: "Pierdo información de mis clientes", solucion: "Registro y control de clientes", tipo: "empresarial", funciones: ["clientes"] },
   { id: "excel", texto: "Llevo mis inventarios en Excel", solucion: "Sistema de inventario", tipo: "empresarial", funciones: ["inventario", "excel"] },
   { id: "citas", texto: "Se me olvidan las citas", solucion: "Agenda y recordatorios", tipo: "web", nivel: "administrable", funciones: ["citas", "recordatorios"] },
   { id: "mensajes", texto: "Pierdo ventas por no responder mensajes", solucion: "Bot de atención", tipo: "bot", funciones: ["auto-whatsapp"] },
@@ -308,7 +308,7 @@ export const DIFERENCIAS = [
 // cuando: respuesta que genera el costo. en: "red" (algo en internet), "local" (programa instalado)
 export const INFRAESTRUCTURA = [
   { id: "dominio", en: "red", tipos: ["web", "tienda"], pregunta: "¿Ya tienes un dominio?", ayuda: "Es tu dirección en internet: tunegocio.com", cuando: "no", costo: { nombre: "Dominio", min: 60000, max: 120000, periodo: "al año" } },
-  { id: "hosting", en: "red", pregunta: "¿Ya tienes alojamiento web?", ayuda: "Es el “terreno” donde vive tu página para estar siempre disponible.", cuando: "no", costo: { nombre: "Alojamiento (hosting)", min: 30000, max: 90000, periodo: "al mes" } },
+  { id: "hosting", en: "red", pregunta: "¿Ya tienes alojamiento web?", ayuda: "Es el “terreno” donde vive tu página para estar siempre disponible.", cuando: "no", costo: { nombre: "Alojamiento de la página", min: 30000, max: 90000, periodo: "al mes" } },
   { id: "correos", en: "red", pregunta: "¿Necesitas correos empresariales?", ayuda: "Como ventas@tunegocio.com. Se cobra por cada correo.", cuando: "si", costo: { nombre: "Correo empresarial (por cuenta)", min: 15000, max: 35000, periodo: "al mes" } },
   { id: "bd", en: "red", necesita: "base-datos", pregunta: "¿Quieres que nos encarguemos de alojar la base de datos?", ayuda: "Un servicio en internet que guarda y protege tu información.", cuando: "si", costo: { nombre: "Base de datos administrada", min: 40000, max: 120000, periodo: "al mes" } },
   { id: "almacenamiento", en: "red", pregunta: "¿Vas a guardar muchos archivos o fotos?", ayuda: "Espacio extra, como un Google Drive para tu sistema.", cuando: "si", costo: { nombre: "Almacenamiento de archivos", min: 20000, max: 80000, periodo: "al mes" } },

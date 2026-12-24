@@ -9,8 +9,14 @@
 .acceso-cuenta { overflow-wrap: anywhere; }
 .acceso-otra-app { padding: 0.8rem 1rem; border-left: 3px solid var(--cta); background: rgba(0, 0, 0, 0.35); }
 .acceso .boton { font: inherit; font-weight: 700; text-align: center; }
-.boton-google { display: flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 3rem; background: #fff; color: #1f1f1f; box-shadow: none; }
-.boton-google:hover { background: #f1f1f1; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4); }
+/* Entrar con Google. ".acceso" va delante para ganarle siempre al amarillo de .boton (globals.css) */
+.acceso-entrar { justify-items: center; max-width: 420px; padding-block: 2.4rem; text-align: center; }
+.acceso-logo { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(140, 38, 67, 0.45); }
+.acceso-entrar h2 { font-size: 1.5rem; }
+.acceso-entrar > p { color: var(--texto-suave); }
+.acceso .acceso-estado:empty { display: none; }
+.acceso .boton-google { display: flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; min-height: 3.25rem; background: #fff; color: #1f1f1f; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.acceso .boton-google:hover { background: #f1f1f1; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
 .campo label.acceso-acepta { display: flex; align-items: flex-start; gap: 0.6rem; font-weight: 400; line-height: 1.45; cursor: pointer; }
 .campo .acceso-acepta input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; padding: 0; accent-color: var(--rojo-vino); }
 .acceso-acepta a { color: var(--texto); }

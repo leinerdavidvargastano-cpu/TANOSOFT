@@ -41,7 +41,7 @@ export default function ChatEnVivo() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/img/asistente/${usuario ? "contigo" : "presentando"}.webp`} alt="" className="asistente-personaje" width="360" height="360" />
       {usuario ? <Entrada key={usuario.id} usuario={usuario} />
-        : <Acceso titulo="Inicia sesión o regístrate" texto="Es el mismo botón si es tu primera vez o si ya tienes cuenta. Google solo nos comparte tu nombre, tu correo y tu foto; nunca tu clave." />}
+        : <Acceso titulo="Inicia sesión o regístrate" texto="Entra y empieza a chatear con nosotros." />}
     </div>
   );
 }
