@@ -4,8 +4,8 @@
 // Las páginas de esta lista son también las del mapa del sitio (app/sitemap.js).
 export const PAGINAS = {
   "/": {
-    titulo: "Páginas web y tiendas online en Colombia | TANOSOFT",
-    descripcion: "Creamos páginas web, tiendas online y sistemas para negocios en Colombia. Mira el precio estimado al instante y escríbenos por WhatsApp.",
+    titulo: "Páginas web y tiendas online en Medellín | TANOSOFT",
+    descripcion: "Creamos páginas web, tiendas online y sistemas para negocios en Medellín y toda Colombia. Mira el precio estimado y escríbenos por WhatsApp.",
   },
   "/cotizador": {
     titulo: "¿Cuánto cuesta una página web? Cotiza gratis | TANOSOFT",
@@ -16,8 +16,8 @@ export const PAGINAS = {
     descripcion: "Entra con Google y habla directamente con el equipo de TANOSOFT sobre tu página web, tienda online o sistema.",
   },
   "/servicios/paginas-web": {
-    titulo: "Diseño de páginas web para negocios | TANOSOFT",
-    descripcion: "Diseño de páginas web en Colombia para que te encuentren en internet, conozcan lo que haces y te escriban. Cotiza la tuya en línea.",
+    titulo: "Diseño de páginas web en Medellín | TANOSOFT",
+    descripcion: "Diseño de páginas web en Medellín y toda Colombia: que te encuentren en internet, conozcan lo que haces y te escriban. Cotiza la tuya en línea.",
   },
   "/servicios/tiendas-online": {
     titulo: "Crear tienda online en Colombia | TANOSOFT",

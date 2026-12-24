@@ -11,7 +11,7 @@ const ENLACES = [
 
 // prefijo: "/" en páginas que no son la portada, para que los enlaces lleven a ella
 export default function Pie({ prefijo = "" }) {
-  const { correo } = CONFIG.contacto;
+  const { correo, ciudad } = CONFIG.contacto;
   const { github } = CONFIG.sobreMi;
   // Se calcula al construir la página: siempre muestra el año actual
   const anio = new Date().getFullYear();
@@ -32,7 +32,7 @@ export default function Pie({ prefijo = "" }) {
 
           <div className="pie-marca">
             <strong>TANOSOFT</strong>
-            <p>Desarrollamos soluciones, impulsamos tu negocio. Páginas web modernas, rápidas y hechas a la medida.</p>
+            <p>Desarrollamos soluciones, impulsamos tu negocio. Páginas web modernas, rápidas y hechas a la medida en {ciudad} y toda Colombia.</p>
           </div>
 
           <nav aria-label="Enlaces del pie de página">
