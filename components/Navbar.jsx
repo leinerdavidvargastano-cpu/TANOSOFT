@@ -1,9 +1,10 @@
 "use client";
 // Corre en el navegador: usa estado (menú abierto, scroll, enlace activo).
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import JuegoBarra from "./JuegoBarra";
+import { useHaySesion } from "@/lib/chat/haySesion";
 
 // Iconos del menú: dibujos de línea en una caja de 24 x 24
 const ICONOS = {
@@ -27,17 +28,6 @@ const ENLACES = [
   { href: "#sobre-mi", texto: "Sobre mí", icono: "sobreMi" },
   { href: "#contacto", texto: "Contacto", icono: "contacto" },
 ];
-
-// ¿Esta persona ya entró al chat? Mira la sesión que Supabase deja guardada en el navegador,
-// sin cargar Supabase en todas las páginas. Solo cambia el texto del botón.
-const haySesion = () => {
-  try { return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { return false; }
-};
-function alCambiarSesion(avisar) {
-  window.addEventListener("storage", avisar);        // entró o salió en otra pestaña
-  window.addEventListener("sesion-chat", avisar);    // entró o salió aquí (lib/chat/useChat.js)
-  return () => { window.removeEventListener("storage", avisar); window.removeEventListener("sesion-chat", avisar); };
-}
 
 // prefijo: en la portada los enlaces son "#servicios"; en otras páginas (como el detalle
 // de un servicio) se les antepone "/" para que lleven a la portada: "/#servicios".
@@ -86,7 +76,7 @@ export default function Navbar({ prefijo = "", activoInicial = "" }) {
   }, []);
 
   const cerrar = () => setAbierto(false);
-  const conSesion = useSyncExternalStore(alCambiarSesion, haySesion, () => false);
+  const conSesion = useHaySesion();
 
   return (
     // className con plantilla `${}`: agrega "con-fondo" solo si conFondo es true

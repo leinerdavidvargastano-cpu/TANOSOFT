@@ -15,6 +15,7 @@ create table public.perfiles (
   nombre text not null,
   correo text not null,
   whatsapp text not null,
+  foto text,                             -- la de su cuenta de Google, si tiene
   acepto_datos timestamptz not null,     -- cuándo autorizó el uso de sus datos (Ley 1581)
   creado timestamptz not null default now()
 );
@@ -48,13 +49,17 @@ begin
   if limpio !~ '^(\+57)?3[0-9]{9}$' and (limpio !~ '^\+[1-9][0-9]{7,14}$' or limpio like '+57%') then
     raise exception 'whatsapp_invalido';
   end if;
-  insert into public.perfiles (id, nombre, correo, whatsapp, acepto_datos)
+  insert into public.perfiles (id, nombre, correo, whatsapp, foto, acepto_datos)
   select id,
     coalesce(
       nullif(left(btrim(raw_user_meta_data ->> 'full_name'), 80), ''),
       nullif(left(btrim(raw_user_meta_data ->> 'name'), 80), ''),
       'Sin nombre'),
-    email, limpio, now()
+    email, limpio,
+    -- Solo se aceptan fotos alojadas en Google, para que nadie ponga otra dirección
+    substring(coalesce(raw_user_meta_data ->> 'avatar_url', raw_user_meta_data ->> 'picture')
+      from '^https://lh[0-9]+\.googleusercontent\.com/[A-Za-z0-9_./=-]+$'),
+    now()
   from auth.users
   where id = (select auth.uid()) and raw_app_meta_data -> 'providers' ? 'google'
   on conflict (id) do nothing;

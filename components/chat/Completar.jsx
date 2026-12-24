@@ -46,7 +46,7 @@ export default function Completar({ usuario, alTerminar }) {
           <input id="registro-acepta" type="checkbox" checked={acepta}
             onChange={(e) => { setAcepta(e.target.checked); setErrores({ ...errores, acepta: undefined }); }}
             aria-invalid={Boolean(errores.acepta)} aria-describedby={errores.acepta ? "error-acepta" : undefined} />
-          <span>Autorizo que TANOSOFT guarde mi nombre, correo, WhatsApp y mensajes para atenderme, según los <Link href="/terminos" target="_blank">términos</Link>.</span>
+          <span>Autorizo que TANOSOFT guarde mi nombre, foto, correo, WhatsApp y mensajes para atenderme, según los <Link href="/terminos" target="_blank">términos</Link>.</span>
         </label>
         {errores.acepta && <span className="campo-error" id="error-acepta">{errores.acepta}</span>}
       </div>

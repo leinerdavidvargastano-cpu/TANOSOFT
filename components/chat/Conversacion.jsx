@@ -1,11 +1,13 @@
 "use client";
 // CONVERSACIÓN: la lista de mensajes y el campo para escribir. La usan el cliente y el panel.
 import { useEffect, useRef, useState } from "react";
+import Foto from "./Foto";
 
 const hora = (fecha) => new Date(fecha).toLocaleString("es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
+// foto y nombre: los de la otra persona; salen junto a lo que ella escribe.
 // soyAdmin: de qué lado de la conversación está quien mira. alEnviar devuelve "" o un error
-export default function Conversacion({ mensajes, soyAdmin = false, vacio, alEnviar }) {
+export default function Conversacion({ mensajes, foto, nombre, soyAdmin = false, vacio, alEnviar }) {
   const [texto, setTexto] = useState("");
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -32,6 +34,7 @@ export default function Conversacion({ mensajes, soyAdmin = false, vacio, alEnvi
         {mensajes.length === 0 && <li className="chat-vacio">{vacio}</li>}
         {mensajes.map((m) => (
           <li key={m.id} className={`mensaje ${m.de_admin === soyAdmin ? "mensaje-persona" : ""}`}>
+            {m.de_admin !== soyAdmin && <Foto key={foto} src={foto} nombre={nombre} />}
             <div className="mensaje-burbuja">
               <p className="chat-texto">{m.texto}</p>
               <time dateTime={m.creado}>{hora(m.creado)}{m.de_admin === soyAdmin && m.leido && " · Visto"}</time>

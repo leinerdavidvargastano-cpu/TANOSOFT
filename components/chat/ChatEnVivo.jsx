@@ -1,29 +1,17 @@
 "use client";
 // CHAT EN VIVO: la persona entra con Google, completa su registro y habla con TANOSOFT. Está en /chat
-import { useEffect } from "react";
 import Link from "next/link";
 import { CONFIG } from "@/datos/config";
 import { db } from "@/lib/chat/supabase";
-import { useMensajes, usePerfil, useSesion } from "@/lib/chat/useChat";
+import { usePerfil, useSesion } from "@/lib/chat/useChat";
+import { useMiChat } from "@/lib/chat/useMiChat";
 import Acceso from "./Acceso";
+import Foto from "./Foto";
 import Completar from "./Completar";
 import Conversacion from "./Conversacion";
 import Llevar from "./Llevar";
 
-const { whatsapp, web3formsKey } = CONFIG.contacto;
-
-// Avisa al correo de TANOSOFT que alguien escribió. No lleva el mensaje: ese se lee en el panel
-function avisarPorCorreo(nombre) {
-  if (!web3formsKey) return;
-  fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      access_key: web3formsKey, from_name: "Chat de TANOSOFT", subject: `Chat: ${nombre} te escribió`,
-      message: `${nombre} te escribió en el chat. Contesta en ${location.origin}/panel`,
-    }),
-  }).catch(() => {}); // si el aviso falla, el mensaje igual quedó en el panel
-}
+const { whatsapp } = CONFIG.contacto;
 
 export default function ChatEnVivo() {
   const usuario = useSesion();
@@ -56,31 +44,18 @@ function Entrada({ usuario }) {
   return <div className="chat-aviso"><p>No se pudo abrir el chat.</p><button type="button" className="boton" onClick={cargar}>Reintentar</button></div>;
 }
 
-function MiChat({ perfil: { id, nombre } }) {
-  const { mensajes, estado, mirando, cargar, enviar, marcarLeidos } = useMensajes(id);
-  const sinLeer = mensajes.filter((m) => m.de_admin && !m.leido).length;
-
-  useEffect(() => { if (sinLeer && mirando) marcarLeidos(id, false); }, [sinLeer, mirando, id, marcarLeidos]);
-
-  async function alEnviar(texto) {
-    // Un solo correo por tanda: si ya hay algo sin leer, el aviso ya se envió
-    const yaAvisado = mensajes.some((m) => !m.de_admin && !m.leido);
-    const problema = await enviar(id, texto, false);
-    if (!problema && !yaAvisado) avisarPorCorreo(nombre);
-    return problema;
-  }
-
+function MiChat({ perfil }) {
+  const { mensajes, estado, cargar, alEnviar } = useMiChat(perfil);
   return (
     <section className="asistente-panel" aria-label="Chat con TANOSOFT">
       <div className="asistente-cabecera">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/logo-icono.png" alt="" className="asistente-cara" width="48" height="48" />
+        <Foto src={CONFIG.chat.foto} nombre="TANOSOFT" />
         <div><strong>TANOSOFT</strong><span className="chat-sub">Te contesta una persona del equipo</span></div>
         <button type="button" className="chat-salir" onClick={() => db.auth.signOut({ scope: "local" })}>Salir</button>
       </div>
       {estado === "listo" ? (
-        <Conversacion mensajes={mensajes} alEnviar={alEnviar}
-          vacio={`¡Hola, ${nombre.split(" ")[0]}! Cuéntanos qué necesitas. Si no estamos en este momento, tu mensaje queda guardado y la respuesta te aparece aquí.`} />
+        <Conversacion mensajes={mensajes} foto={CONFIG.chat.foto} nombre="TANOSOFT" alEnviar={alEnviar}
+          vacio={`¡Hola, ${perfil.nombre.split(" ")[0]}! Cuéntanos qué necesitas. Si no estamos en este momento, tu mensaje queda guardado y la respuesta te aparece aquí.`} />
       ) : estado === "error" ? (
         <div className="chat-aviso"><p>No se pudo abrir el chat.</p><button type="button" className="boton" onClick={() => cargar()}>Reintentar</button></div>
       ) : <p className="chat-aviso" role="status">Cargando…</p>}

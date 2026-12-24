@@ -11,6 +11,7 @@ export const CONFIG = {
   chat: {
     url: "https://mnchxotjjgjldqzpclbq.supabase.co",    // ej: "https://abcdefgh.supabase.co"
     llave: "sb_publishable_UMElyItaJk0lok5HTZnlKQ_12PS8nht",  // ej: "sb_publishable_..."
+    foto: "/img/foto-chat.webp",   // tu foto junto a tus mensajes (cuadrada, está en public/img)
   },
 
   // ---------- CONTACTO ----------

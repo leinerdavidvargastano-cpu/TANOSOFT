@@ -7,6 +7,7 @@ import { db } from "@/lib/chat/supabase";
 import { useMensajes, useSesion } from "@/lib/chat/useChat";
 import Acceso from "./Acceso";
 import Conversacion from "./Conversacion";
+import Foto from "./Foto";
 import Llevar from "./Llevar";
 
 const salir = () => db.auth.signOut({ scope: "local" });
@@ -50,7 +51,7 @@ function Bandeja({ miId }) {
 
   // ----- PERSONAS REGISTRADAS -----
   const cargarPersonas = useCallback(async () => {
-    const { data } = await db.from("perfiles").select("id, nombre, correo, whatsapp, creado").neq("id", miId).order("creado", { ascending: false }).limit(1000);
+    const { data } = await db.from("perfiles").select("*").neq("id", miId).order("creado", { ascending: false }).limit(1000);
     if (data) setPersonas(data);
   }, [miId]);
   const ultimoId = mensajes.at(-1)?.id;
@@ -100,6 +101,7 @@ function Bandeja({ miId }) {
           {visibles.map((p) => (
             <li key={p.id}>
               <button type="button" aria-current={p.id === elegida} onClick={() => abrir(p.id)}>
+                <Foto key={p.foto} src={p.foto} nombre={p.nombre} />
                 <strong>{p.nombre}</strong>
                 {p.sinLeer > 0 && <b aria-label={`${p.sinLeer} sin leer`}>{p.sinLeer}</b>}
                 <span>{p.ultimo ? `${p.ultimo.de_admin ? "Tú: " : ""}${p.ultimo.texto}` : "Se registró, no ha escrito"}</span>
@@ -115,6 +117,7 @@ function Bandeja({ miId }) {
           <>
             <div className="asistente-cabecera">
               <button type="button" className="chat-salir panel-volver" onClick={() => setElegida("")}>← Volver</button>
+              <Foto key={persona.foto ?? persona.id} src={persona.foto} nombre={persona.nombre} />
               <div>
                 <strong>{persona.nombre}</strong>
                 <span className="chat-sub">
@@ -124,7 +127,7 @@ function Bandeja({ miId }) {
                 </span>
               </div>
             </div>
-            <Conversacion key={persona.id} soyAdmin mensajes={mensajes.filter((m) => m.persona === persona.id)} vacio="Todavía no hay mensajes. Puedes escribir primero."
+            <Conversacion key={persona.id} soyAdmin foto={persona.foto} nombre={persona.nombre} mensajes={mensajes.filter((m) => m.persona === persona.id)} vacio="Todavía no hay mensajes. Puedes escribir primero."
               alEnviar={(texto) => enviar(persona.id, texto, true)} />
           </>
         ) : <p className="chat-aviso">Elige una persona para ver su chat.</p>}

@@ -4,6 +4,7 @@ import Revelador from "@/components/Revelador";
 import FondoSimbolos from "@/components/FondoSimbolos";
 import AvisoTerminos from "@/components/AvisoTerminos";
 import BotonWhatsApp from "@/components/BotonWhatsApp";
+import ChatFlotante from "@/components/ChatFlotante";
 
 // metadata: Next la convierte en <title> y <meta name="description"> automáticamente
 export const metadata = {
@@ -41,6 +42,8 @@ export default function RootLayout({ children }) {
         {children}
         <Revelador />
         <BotonWhatsApp />
+        {/* Solo aparece para quien ya entró al chat */}
+        <ChatFlotante />
         {/* Franja de abajo para aceptar términos (solo la primera visita) */}
         <AvisoTerminos />
       </body>

@@ -42,9 +42,10 @@
 .panel-buscar { padding: 0.8rem; }
 .panel-buscar input { width: 100%; min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid rgba(207, 204, 205, 0.25); border-radius: 999px; background: rgba(0, 0, 0, 0.4); color: var(--texto); font: inherit; font-size: 0.92rem; }
 .panel-personas { flex: 1; overflow-y: auto; list-style: none; scrollbar-width: thin; scrollbar-color: rgba(140, 38, 67, 0.75) transparent; }
-.panel-personas button { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.6rem; width: 100%; padding: 0.8rem 1rem; border: 0; border-bottom: 1px solid rgba(207, 204, 205, 0.1); background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.panel-personas button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.15rem 0.7rem; width: 100%; padding: 0.8rem 1rem; border: 0; border-bottom: 1px solid rgba(207, 204, 205, 0.1); background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
 .panel-personas button:hover, .panel-personas [aria-current="true"] { background: rgba(140, 38, 67, 0.35); }
-.panel-personas span { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; color: var(--texto-suave); }
+.panel-personas .chat-foto { grid-row: 1 / 3; }
+.panel-personas span:not(.chat-foto) { grid-column: 2 / -1; grid-row: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; color: var(--texto-suave); }
 .panel-personas b { min-width: 1.5rem; padding: 0 0.4rem; border-radius: 999px; background: var(--cta); color: var(--texto-sobre-dorado); font-size: 0.8rem; line-height: 1.5rem; text-align: center; }
 .panel-enlace { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .panel-volver { display: none; margin: 0; }
@@ -60,3 +61,33 @@ body:has(.panel-pagina) .whatsapp-flotante { display: none; }
   .panel.con-chat .panel-chat { display: flex; }
   .panel-volver { display: block; }
 }
+
+/* Foto de perfil, o la inicial si no hay */
+.chat-foto { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--rojo-vino); color: #fff; font-size: 1.1rem; font-weight: 700; }
+.asistente-cabecera .chat-foto { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+.asistente-cabecera > div { min-width: 0; }
+.mensaje .chat-foto { width: 32px; height: 32px; font-size: 0.85rem; }
+
+/* ---------- MINI CHAT FLOTANTE (components/chat/MiniChat.jsx) ---------- */
+/* La burbuja va encima del botón de WhatsApp; la ventana abierta ocupa el lugar de los dos */
+.mini-burbuja, .mini-aviso, .mini-chat { position: fixed; right: clamp(0.75rem, 2vw, 1.5rem); z-index: 195; }
+.mini-burbuja { bottom: calc(clamp(0.75rem, 2vw, 1.5rem) + 72px); display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; background: var(--rojo-vino); color: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); cursor: pointer; transition: transform 0.2s ease; }
+.mini-burbuja:hover { transform: scale(1.08); }
+.mini-burbuja:focus-visible, .mini-x:focus-visible, .mini-aviso-abrir:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.mini-burbuja b { position: absolute; top: -4px; right: -4px; min-width: 1.5rem; padding: 0 0.35rem; border-radius: 999px; background: var(--cta); color: var(--texto-sobre-dorado); font-size: 0.8rem; line-height: 1.5rem; text-align: center; }
+
+.mini-aviso { bottom: calc(clamp(0.75rem, 2vw, 1.5rem) + 144px); display: flex; align-items: flex-start; width: min(330px, calc(100vw - 1.5rem)); border: 1px solid rgba(207, 204, 205, 0.2); border-left: 4px solid var(--cta); border-radius: 14px; background: rgba(20, 20, 20, 0.98); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6); animation: mini-entra 0.35s ease; }
+.mini-aviso-abrir { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 0 0.8rem 0.8rem; border: 0; background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.mini-aviso-abrir > span { min-width: 0; }
+.mini-aviso strong { display: block; font-size: 0.92rem; }
+.mini-aviso-texto { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 0.88rem; line-height: 1.4; color: var(--texto-suave); }
+.mini-x { flex: none; width: 2.75rem; height: 2.75rem; margin-left: auto; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; }
+.mini-x:hover { background: rgba(255, 255, 255, 0.12); }
+
+.mini-chat { bottom: clamp(0.75rem, 2vw, 1.5rem); z-index: 310; width: min(370px, calc(100vw - 1.5rem)); height: min(540px, calc(100dvh - 7rem)); }
+.mini-chat:focus { outline: none; }
+.mini-chat .asistente-mensajes { overscroll-behavior: contain; } /* al llegar al final no se mueve la página */
+body:has(.mini-chat) .whatsapp-flotante { display: none; }
+@keyframes mini-entra { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 900px) { .mini-chat input { font-size: 1rem; } } /* menos de 16px hace que el iPhone acerque la pantalla */
+@media (prefers-reduced-motion: reduce) { .mini-aviso { animation: none; } .mini-burbuja { transition: none; } }
