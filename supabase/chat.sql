@@ -93,6 +93,7 @@ revoke all on public.administradores, public.perfiles, public.mensajes from anon
 grant select on public.perfiles, public.mensajes to authenticated;
 grant insert (persona, de_admin, texto) on public.mensajes to authenticated;  -- la fecha la pone la base
 grant update (leido) on public.mensajes to authenticated;                     -- nadie edita un texto enviado
+grant delete on public.mensajes to authenticated;                             -- la regla de abajo lo deja solo al admin
 
 alter table public.administradores enable row level security;
 alter table public.perfiles enable row level security;
@@ -113,6 +114,9 @@ create policy "escribir en mi chat, o contestar si soy admin" on public.mensajes
 create policy "marcar como leido lo que recibo" on public.mensajes for update to authenticated
   using ((persona = (select auth.uid()) and de_admin) or (not de_admin and (select public.es_admin())))
   with check ((persona = (select auth.uid()) and de_admin) or (not de_admin and (select public.es_admin())));
+
+create policy "eliminar chats si soy admin" on public.mensajes for delete to authenticated
+  using ((select public.es_admin()));
 
 -- ---------- 4. EN VIVO ----------
 -- Avisa a la página cuando hay un mensaje nuevo (respeta los permisos de arriba)

@@ -49,6 +49,10 @@
 .panel-personas b { min-width: 1.5rem; padding: 0 0.4rem; border-radius: 999px; background: var(--cta); color: var(--texto-sobre-dorado); font-size: 0.8rem; line-height: 1.5rem; text-align: center; }
 .panel-enlace { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .panel-volver { display: none; margin: 0; }
+.panel-eliminar { display: flex; align-items: center; gap: 0.4rem; }
+.panel-eliminar:disabled { opacity: 0.6; cursor: default; }
+.panel-aviso { padding: 0.6rem 1rem; font-size: 0.88rem; color: var(--rosa-suave); }
+.panel-aviso:empty { display: none; }
 
 /* El panel ya es para contestar: sobra el botón flotante de WhatsApp. En el chat no debe tapar "Enviar" */
 body:has(.panel-pagina) .whatsapp-flotante { display: none; }
@@ -60,6 +64,10 @@ body:has(.panel-pagina) .whatsapp-flotante { display: none; }
   .panel-chat, .panel.con-chat > :first-child { display: none; }
   .panel.con-chat .panel-chat { display: flex; }
   .panel-volver { display: block; }
+  .panel-eliminar span { display: none; } /* solo la caneca */
+  /* Los botones arriba y los datos de la persona en su propia fila */
+  .panel-chat .asistente-cabecera { flex-wrap: wrap; }
+  .panel-chat .asistente-cabecera > div { order: 1; flex-basis: 100%; }
 }
 
 /* Foto de perfil, o la inicial si no hay */

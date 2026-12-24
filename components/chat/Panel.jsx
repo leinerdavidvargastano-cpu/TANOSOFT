@@ -44,10 +44,12 @@ function Revisar({ usuario }) {
 }
 
 function Bandeja({ miId }) {
-  const { mensajes, estado, mirando, cargar, enviar, marcarLeidos } = useMensajes(null);
+  const { mensajes, estado, mirando, cargar, enviar, marcarLeidos, eliminarChat } = useMensajes(null);
   const [personas, setPersonas] = useState([]);
   const [elegida, setElegida] = useState("");
   const [buscar, setBuscar] = useState("");
+  const [aviso, setAviso] = useState(""); // resultado de eliminar
+  const [eliminando, setEliminando] = useState(false);
 
   // ----- PERSONAS REGISTRADAS -----
   const cargarPersonas = useCallback(async () => {
@@ -83,7 +85,14 @@ function Bandeja({ miId }) {
   const pendientes = persona?.sinLeer ?? 0;
   useEffect(() => { if (pendientes && mirando) marcarLeidos(elegida, true); }, [pendientes, mirando, elegida, marcarLeidos]);
 
-  function abrir(id) { setElegida(id); cargar(id); } // trae también los mensajes más viejos de esa persona
+  async function eliminar() {
+    if (!window.confirm(`¿Eliminar todo el chat con ${persona.nombre}?\n\nSe borra para los dos y no se puede recuperar. La persona sigue registrada y puede volver a escribirte.`)) return;
+    setEliminando(true);
+    setAviso(await eliminarChat(persona.id) || "Chat eliminado.");
+    setEliminando(false);
+  }
+
+  function abrir(id) { setElegida(id); setAviso(""); cargar(id); } // trae también los mensajes más viejos de esa persona
 
   return (
     <div className={`panel ${persona ? "con-chat" : ""}`}>
@@ -104,7 +113,7 @@ function Bandeja({ miId }) {
                 <Foto key={p.foto} src={p.foto} nombre={p.nombre} />
                 <strong>{p.nombre}</strong>
                 {p.sinLeer > 0 && <b aria-label={`${p.sinLeer} sin leer`}>{p.sinLeer}</b>}
-                <span>{p.ultimo ? `${p.ultimo.de_admin ? "Tú: " : ""}${p.ultimo.texto}` : "Se registró, no ha escrito"}</span>
+                <span>{p.ultimo ? `${p.ultimo.de_admin ? "Tú: " : ""}${p.ultimo.texto}` : "Sin mensajes"}</span>
               </button>
             </li>
           ))}
@@ -126,7 +135,14 @@ function Bandeja({ miId }) {
                   {" "}· Desde el {dia(persona.creado)}
                 </span>
               </div>
+              {persona.ultimo && (
+                <button type="button" className="chat-salir panel-eliminar" onClick={eliminar} disabled={eliminando} aria-label={`Eliminar el chat con ${persona.nombre}`}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" /></svg>
+                  <span>{eliminando ? "Eliminando…" : "Eliminar chat"}</span>
+                </button>
+              )}
             </div>
+            <p className="panel-aviso" role="status">{aviso}</p>
             <Conversacion key={persona.id} soyAdmin foto={persona.foto} nombre={persona.nombre} mensajes={mensajes.filter((m) => m.persona === persona.id)} vacio="Todavía no hay mensajes. Puedes escribir primero."
               alEnviar={(texto) => enviar(persona.id, texto, true)} />
           </>
