@@ -21,7 +21,7 @@ Se hace una sola vez y en este orden. Los nombres de los menús pueden cambiar u
 4. En **Clients → Create client** elige **Web application** y llena:
    - **Authorized JavaScript origins:** `https://tanosoft.onrender.com` y `http://localhost:3000`
    - **Authorized redirect URIs:** la Callback URL que copiaste de Supabase
-5. Google te da un **Client ID** y un **Client secret**. Déjalos a mano para el paso 4.
+5. Google te da un **Client ID** y un **Client secret**. Déjalos a mano para el paso 4. Pega también el Client ID en `datos/config.js` → `chat.google` (el secret no).
 6. En **Audience** dale **Publish app**, para que pueda entrar cualquier persona y no solo cuentas de prueba.
 
 ## 4. Encender Google en Supabase

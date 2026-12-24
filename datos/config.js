@@ -17,6 +17,8 @@ export const CONFIG = {
   chat: {
     url: "https://mnchxotjjgjldqzpclbq.supabase.co",    // ej: "https://abcdefgh.supabase.co"
     llave: "sb_publishable_UMElyItaJk0lok5HTZnlKQ_12PS8nht",  // ej: "sb_publishable_..."
+    // Client ID de Google (es público). El "Client secret" NUNCA va aquí: solo en Supabase.
+    google: "935467890524-mhhqiqo3s18n9ol1e2hip0if2lkonmap.apps.googleusercontent.com",
     foto: "/img/foto-chat.webp",   // tu foto junto a tus mensajes (cuadrada, está en public/img)
   },
 
