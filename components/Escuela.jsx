@@ -3,6 +3,7 @@
 // Las lecciones están en datos/escuela.js y la página en app/escuela/page.js. Estilos: "ESCUELA" en globals.css.
 import { useState } from "react";
 import { LECCIONES, rutaPortada, rutaVideo } from "@/datos/escuela";
+import Palabras from "./Palabras";
 import Video from "./Video";
 
 export default function Escuela() {
@@ -14,7 +15,7 @@ export default function Escuela() {
 
         <div className="encabezado-seccion revelar">
           <span className="etiqueta">Escuela de programación</span>
-          <h1>Aprende a programar <span className="resaltado">paso a paso</span></h1>
+          <h1>Aprende a programar <span className="resaltado signo-suma"><Palabras texto="paso a paso" /></span></h1>
           <p>Elige una tecnología y mira su video: explicaciones cortas, con ejemplos de la vida diaria.</p>
         </div>
 

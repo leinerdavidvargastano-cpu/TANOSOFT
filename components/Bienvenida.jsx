@@ -12,7 +12,7 @@ export default function Bienvenida() {
       <div className="contenedor">
         <div className="encabezado-seccion revelar">
           <span className="etiqueta">Bienvenido</span>
-          <h2><Palabras texto="Conoce" /> <span className="resaltado"><Palabras texto="TANOSOFT" desde={1} /></span> <Palabras texto="en un minuto" desde={2} /></h2>
+          <h2><Palabras texto="Conoce" /> <span className="resaltado signo-etiqueta"><Palabras texto="TANOSOFT" desde={1} /></span> <Palabras texto="en un minuto" desde={2} /></h2>
           <p>Tanix te cuenta qué construimos, cómo trabajamos y por qué cada proyecto es hecho a la medida.</p>
         </div>
 

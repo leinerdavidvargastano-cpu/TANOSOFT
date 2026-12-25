@@ -63,7 +63,7 @@ export default function Proyectos() {
 
         <div className="encabezado-seccion revelar">
           <span className="etiqueta">Proyectos</span>
-          <h2><Palabras texto="Trabajos que" /> <span className="resaltado"><Palabras texto="hablan por nosotros" desde={2} /></span></h2>
+          <h2><Palabras texto="Trabajos que" /> <span className="resaltado signo-comillas"><Palabras texto="hablan por nosotros" desde={2} /></span></h2>
           <p>Algunos de los proyectos que hemos construido. Cada uno resolvió una necesidad real.</p>
         </div>
 

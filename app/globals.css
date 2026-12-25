@@ -319,12 +319,27 @@ button:focus-visible {
     linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);   /* semitransparente: deja ver el collage */
 }
 
-/* Efecto "resaltador": una franja vino detrás de la palabra, sin tocar el color
-   de la letra (el texto sigue claro, así se lee bien). Se usa en "Sobre mí" y "Contacto". */
-.resaltado {
-  background: linear-gradient(transparent 62%, rgba(140, 38, 67, 0.75) 62%);
-  padding: 0 0.15em;
+/* La palabra clave de cada título va escrita como código: <TANOSOFT/>, {tu negocio}...
+   Los signos van pegados a la primera y a la última palabra, así nunca quedan solos en otro
+   renglón. La segunda línea de "content" (con / "") evita que el lector de pantalla los lea.
+   Para cambiar un signo, edita --abre y --cierra. */
+.resaltado { --abre: ""; --cierra: ""; }
+.signo-etiqueta { --abre: "<"; --cierra: "/>"; }   /* un componente: TANOSOFT */
+.signo-llaves { --abre: "{"; --cierra: "}"; }      /* lo que va adentro: tu negocio */
+.signo-comillas { --abre: "\201C"; --cierra: "\201D"; }   /* un texto: los trabajos "hablan" */
+.signo-corchetes { --abre: "["; --cierra: "]"; }   /* el nombre en Sobre mí */
+.signo-funcion { --cierra: "();"; }                /* una orden que se ejecuta: proyecto(); */
+.signo-suma { --cierra: "++"; }                    /* sumar uno: paso a paso++ */
+.resaltado .palabra:first-child::before,
+.resaltado .palabra:last-child::after {
+  display: inline-block;
+  color: var(--acento-claro);
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: -0.1em;
 }
+.resaltado .palabra:first-child::before { content: var(--abre); content: var(--abre) / ""; margin-right: 0.06em; }
+.resaltado .palabra:last-child::after { content: var(--cierra); content: var(--cierra) / ""; margin-left: 0.06em; }
 
 /* Fila de botones (se usa en "Sobre mí") */
 .hero-botones { display: flex; flex-wrap: wrap; gap: 1rem; }
@@ -1957,10 +1972,10 @@ button:focus-visible {
 .intro .hero h1 { --base: 4.7s; }   /* espera a que termine la presentación del logo */
 @keyframes palabra-entra { from { opacity: 0; transform: translateY(0.7em) rotate(4deg); filter: blur(6px); } }
 
-/* La franja vino se pinta de izquierda a derecha cuando la palabra ya llegó */
-.resaltado { -webkit-box-decoration-break: clone; box-decoration-break: clone; background-repeat: no-repeat; }
-.js .revelar .resaltado { background-size: 0% 100%; }
-.js .revelar.visible .resaltado { background-size: 100% 100%; transition: background-size 0.8s ease 0.65s; }
+/* Los signos salen de la palabra hacia los lados cuando ella ya llegó */
+.js .revelar.visible .resaltado .palabra:first-child::before { --sale: 0.5em; animation: signo-abre 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both; }
+.js .revelar.visible .resaltado .palabra:last-child::after { --sale: -0.5em; animation: signo-abre 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both; }
+@keyframes signo-abre { from { opacity: 0; transform: translateX(var(--sale)); } }
 
 /* "SITIOS WEB QUE VENDEN": un destello cruza las palabras cada 6 segundos.
    El degradado va en cada palabra (y no en el conjunto) porque cada una se mueve por su cuenta. */
@@ -1984,7 +1999,8 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .js .revelar .palabra, .hero h1 .palabra, .hero h1 .hero-brillo .palabra { opacity: 1; animation: none; }
-  .js .revelar .resaltado { background-size: 100% 100%; transition: none; }
+  .js .revelar.visible .resaltado .palabra:first-child::before,
+  .js .revelar.visible .resaltado .palabra:last-child::after { animation: none; }
 }
 
 

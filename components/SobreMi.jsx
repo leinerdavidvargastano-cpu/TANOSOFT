@@ -40,7 +40,7 @@ export default function SobreMi() {
         {/* Columna 2: texto */}
         <div className="sobre-mi-texto revelar" style={{ "--i": 1 }}>
           <span className="etiqueta">Sobre mí</span>
-          <h2><span className="resaltado"><Palabras texto={nombre} /></span></h2>
+          <h2><span className="resaltado signo-corchetes"><Palabras texto={nombre} /></span></h2>
           <p className="sobre-mi-cargo">Ingeniero de sistemas y desarrollador web</p>
 
           <p>
